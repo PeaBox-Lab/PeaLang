@@ -674,3 +674,16 @@ __all__ = [
     'security_soak_capabilities', 'security_soak_report',
     'security_soak_gate', 'build_security_soak_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': SECURITY_SOAK_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

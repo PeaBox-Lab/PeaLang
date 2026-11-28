@@ -676,3 +676,16 @@ __all__ = [
     'support_operations_capabilities', 'support_operations_report',
     'support_operations_gate', 'build_support_operations_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': SUPPORT_OPERATIONS_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

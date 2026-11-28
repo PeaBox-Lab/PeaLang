@@ -675,3 +675,16 @@ __all__ = [
     'artifact_attestation_capabilities', 'artifact_attestation_report',
     'artifact_attestation_gate', 'build_artifact_attestation_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': ARTIFACT_ATTESTATION_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

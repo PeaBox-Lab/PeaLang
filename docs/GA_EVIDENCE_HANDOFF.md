@@ -1,6 +1,6 @@
 # PeaLang GA evidence handoff
 
-Current release: 5.30.0. Phase 130 maintains the handoff boundary
+Current release: 5.31.0. Phase 131 maintains the handoff boundary
 between deterministic gates and real external evidence. The gates validate
 evidence shape and fail closed; they do not produce evidence.
 
@@ -34,15 +34,23 @@ Strict validation fails closed on zero discovery: an empty evidence root reports
 
 These modules are historical library APIs with no standalone discovery. The
 `python -m` invocations below exit `NO-GO`; they are retained as doc pins, not
-as validators that can produce GA evidence.
+as validators that can produce GA evidence. The seven Wave 8 capability modules
+also exit `NO-GO`/`FAIL` when invoked directly; use the CLI validators above.
 
 ```bash
 python -m pealang.final_release_gate_v099
 python -m pealang.pre_v1_evidence_v0992
+python -m pealang.ci_evidence
+python -m pealang.artifact_attestation
+python -m pealang.license_review
+python -m pealang.live_integration
+python -m pealang.security_soak
+python -m pealang.support_operations
+python -m pealang.stable_declaration
 ```
 
-Use `final_go_no_go()` and `pre_v1_gate()` with explicit genuine evidence and
-named approvals when the dossier is complete.
+Use `final_go_no_go()`, `pre_v1_gate()`, and the capability `*_gate()` functions
+with explicit genuine evidence and named approvals when the dossier is complete.
 
 Status remains **NO-GO** until genuine evidence is retained. Do not create
 synthetic PASS records; synthetic fixtures in tests validate gate logic only.
@@ -54,7 +62,7 @@ Wave 10, Wave 11, and Wave 12 workflows retain `pytest-report.xml`, `baseline.js
 `typescript-report.txt`, `react-report.txt`, `browser-report.txt`,
 `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, and
 `secrets.json`. The performance baseline is produced by the pinned
-`v5.29.0` `perf-baseline` job and only consumed by the compare job. Node
+`v5.30.0` `perf-baseline` job and only consumed by the compare job. Node
 installs are lockfile-backed with `npm ci`. These are genuine CI artifacts,
 never synthetic PASS records. Manual evidence and named approvals are still
 required.

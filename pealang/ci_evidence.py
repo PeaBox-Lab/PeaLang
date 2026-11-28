@@ -674,3 +674,16 @@ __all__ = [
     'ci_evidence_capabilities', 'ci_evidence_report',
     'ci_evidence_gate', 'build_ci_evidence_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': CI_EVIDENCE_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

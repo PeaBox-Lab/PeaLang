@@ -677,3 +677,16 @@ __all__ = [
     'live_integration_capabilities', 'live_integration_report',
     'live_integration_gate', 'build_live_integration_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': LIVE_INTEGRATION_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

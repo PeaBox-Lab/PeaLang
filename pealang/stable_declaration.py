@@ -676,3 +676,16 @@ __all__ = [
     'stable_declaration_capabilities', 'stable_declaration_report',
     'stable_declaration_gate', 'build_stable_declaration_namespace',
 ]
+
+
+if __name__ == '__main__':
+    result = {
+        'version': STABLE_DECLARATION_VERSION,
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'reason': ('library-only historical evidence gate; supply genuine '
+                   'evidence and named approvals through the CLI'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

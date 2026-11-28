@@ -1,11 +1,11 @@
 {
-  "version": "5.30.0",
-  "previous_version": "5.29.0",
-  "release_line": "tagged release v5.30.0",
+  "version": "5.31.0",
+  "previous_version": "5.30.0",
+  "release_line": "tagged release v5.31.0",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 130 advances release readiness while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 131 advances release readiness while preserving fixed release metrics and the frozen 3.0 core."
 }

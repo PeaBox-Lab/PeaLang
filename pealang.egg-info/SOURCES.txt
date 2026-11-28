@@ -269,6 +269,7 @@ tests/test_build_system_v2_v286.py
 tests/test_bytecode_jit_v273.py
 tests/test_bytecode_optimizer_v271.py
 tests/test_bytecode_v020.py
+tests/test_capability_gate_invocation_v331.py
 tests/test_capacity_pack_v304.py
 tests/test_causal_v117.py
 tests/test_certified_pack_v300.py

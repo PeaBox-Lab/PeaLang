@@ -56,3 +56,4 @@ missing-release-checklist detection.
  Phase 128 continues Wave 11 with ga handoff and ci evidence hardening while preserving the frozen core surface.
  Phase 129 continues Wave 12 with release integrity and evidence boundary consolidation while preserving the frozen core surface.
  Phase 130 continues Wave 12 with version residual hygiene and baseline refresh while preserving the frozen core surface.
+ Phase 131 continues Wave 12 with capability gate invocation hardening while preserving the frozen core surface.
