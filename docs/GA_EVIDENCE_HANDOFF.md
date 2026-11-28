@@ -1,6 +1,6 @@
 # PeaLang GA evidence handoff
 
-Current release: 5.31.0. Phase 131 maintains the handoff boundary
+Current release: 5.32.0. Phase 132 maintains the handoff boundary
 between deterministic gates and real external evidence. The gates validate
 evidence shape and fail closed; they do not produce evidence.
 
@@ -52,6 +52,11 @@ python -m pealang.stable_declaration
 Use `final_go_no_go()`, `pre_v1_gate()`, and the capability `*_gate()` functions
 with explicit genuine evidence and named approvals when the dossier is complete.
 
+All nine direct module invocations emit a common fail-closed JSON contract:
+`version`, `target`, `decision: NO-GO`, `gate: FAIL`, a non-empty `reason`, and
+an empty `approvals` list. This contract is documentation only; it does not
+create evidence or replace named approvals.
+
 Status remains **NO-GO** until genuine evidence is retained. Do not create
 synthetic PASS records; synthetic fixtures in tests validate gate logic only.
 
@@ -62,7 +67,7 @@ Wave 10, Wave 11, and Wave 12 workflows retain `pytest-report.xml`, `baseline.js
 `typescript-report.txt`, `react-report.txt`, `browser-report.txt`,
 `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, and
 `secrets.json`. The performance baseline is produced by the pinned
-`v5.30.0` `perf-baseline` job and only consumed by the compare job. Node
+`v5.31.0` `perf-baseline` job and only consumed by the compare job. Node
 installs are lockfile-backed with `npm ci`. These are genuine CI artifacts,
 never synthetic PASS records. Manual evidence and named approvals are still
 required.

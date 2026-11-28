@@ -683,6 +683,7 @@ if __name__ == '__main__':
         'target': '1.0.0',
         'decision': 'NO-GO',
         'gate': 'FAIL',
+        'approvals': [],
         'reason': ('library-only historical evidence gate; supply genuine '
                    'evidence and named approvals through the CLI'),
     }

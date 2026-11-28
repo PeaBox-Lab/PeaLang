@@ -1,4 +1,10 @@
 # Changelog
+## 5.32.0 - Phase 132: Fail-closed gate output normalization (2026-11-28)
+- Continue Wave 12 with fail-closed gate output normalization
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add a normative maintenance spec and regression checks for the phase invariants
+- Update current release metadata to 5.32.0
+
 ## 5.31.0 - Phase 131: Capability gate invocation hardening (2026-11-28)
 - Continue Wave 12 with capability gate invocation hardening
 - Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged

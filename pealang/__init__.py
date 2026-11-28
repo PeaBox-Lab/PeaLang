@@ -1,4 +1,4 @@
-__version__ = "5.31.0"
+__version__ = "5.32.0"
 from .bytecode import BytecodeModule,CodeObject,Instruction,Op
 from .compiler import Compiler,CompileError,compile_source_to_bytecode,compile_source_with_macros
 from .vm import VirtualMachine,VMError,AsyncSuspension

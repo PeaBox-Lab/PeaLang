@@ -1,6 +1,6 @@
 {
   "name": "@pealang/browser",
-  "version": "5.31.0",
+  "version": "5.32.0",
   "type": "module",
   "exports": "./pealang-wasm.js"
 }

@@ -316,6 +316,7 @@ tests/test_embedded_pack_v297.py
 tests/test_embedding_v018.py
 tests/test_enterprise_v048.py
 tests/test_evaluation_v118.py
+tests/test_fail_closed_gate_output_v332.py
 tests/test_fast_interpreter_v272.py
 tests/test_fastapi_v025.py
 tests/test_final_release_gate_v099.py

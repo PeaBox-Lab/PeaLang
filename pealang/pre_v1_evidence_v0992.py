@@ -22,6 +22,8 @@ if __name__ == '__main__':
         'version': '0.99.2',
         'target': '1.0.0',
         'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'approvals': [],
         'required': len(REQUIRED),
         'reason': ('library-only historical inventory; supply genuine evidence '
                    'and named approvals through pre_v1_gate()'),

@@ -34,6 +34,8 @@ if __name__ == '__main__':
         'version': '0.99.0-rc1',
         'target': '1.0.0',
         'decision': 'NO-GO',
+        'gate': 'FAIL',
+        'approvals': [],
         'reason': ('library-only historical gate; supply explicit dossier and '
                    'named approvals through final_go_no_go()'),
     }
