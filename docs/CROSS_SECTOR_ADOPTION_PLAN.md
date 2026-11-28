@@ -505,6 +505,8 @@ release evidence reviewable and reproducible in CI through
 
 **Phase 129 — Release integrity and evidence boundary consolidation** continues Wave 12 with release integrity and evidence boundary consolidation and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
+**Phase 130 — Version residual hygiene and baseline refresh** continues Wave 12 with version residual hygiene and baseline refresh and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
+
 ## Sector packs
 
 | Sector | Current PeaLang evidence | Required additions | Acceptance gate |

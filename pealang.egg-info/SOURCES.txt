@@ -534,6 +534,7 @@ tests/test_validation_v132.py
 tests/test_vector_rag_v170.py
 tests/test_verification_metadata_hygiene_v326.py
 tests/test_verification_stability_v323.py
+tests/test_version_residual_hygiene_v330.py
 tests/test_version_v220.py
 tests/test_versioned_docs_v287.py
 tests/test_visualization_v131.py

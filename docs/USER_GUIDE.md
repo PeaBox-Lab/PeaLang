@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.29.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.30.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1257,6 +1257,12 @@ for release metadata and evidence handoff as described in `spec/71-ga-handoff-ev
 Phase 129 at `5.29.0` is a Wave 12 maintenance release. It
 preserves the stable language surface and existing gates while adding checks
 for release metadata and evidence handoff as described in `spec/72-release-integrity-evidence-boundary.md`.
+
+### Version residual hygiene and baseline refresh
+
+Phase 130 at `5.30.0` is a Wave 12 maintenance release. It
+preserves the stable language surface and existing gates while adding checks
+for release metadata and evidence handoff as described in `spec/73-version-residual-hygiene.md`.
 
 ### Optional chaining and null coalescing
 ```pea

@@ -1,3 +1,8 @@
+## 5.30.0 - Phase 130: Version residual hygiene and baseline refresh (2026-11-28)
+- Continue Wave 12 with version residual hygiene and baseline refresh
+- Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
+- Add regression checks for the maintenance invariants defined by this phase
+
 ## 5.29.0 - Phase 129: Release integrity and evidence boundary consolidation (2026-11-28)
 - Continue Wave 12 with release integrity and evidence boundary consolidation
 - Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot

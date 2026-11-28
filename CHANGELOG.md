@@ -1,4 +1,10 @@
 # Changelog
+## 5.30.0 - Phase 130: Version residual hygiene and baseline refresh (2026-11-28)
+- Continue Wave 12 with version residual hygiene and baseline refresh
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add a normative maintenance spec and regression checks for the phase invariants
+- Update current release metadata to 5.30.0
+
 ## 5.29.0 - Phase 129: Release integrity and evidence boundary consolidation (2026-11-28)
 - Continue Wave 12 with release integrity and evidence boundary consolidation
 - Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
