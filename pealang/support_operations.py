@@ -223,12 +223,17 @@ class SupportOperationsAppV2:
 
 
 def _decision(error_count: int, incomplete_count: int,
-              profile: SupportOperationsProfileV2) -> dict[str, Any]:
+              profile: SupportOperationsProfileV2, plan_count: int = 1) -> dict[str, Any]:
     issues: list[str] = []
     if error_count:
         issues.append('errors')
     if profile.fail_on_incomplete and incomplete_count:
         issues.append('incomplete')
+    strict = (getattr(profile, 'fail_on_incomplete', False)
+              or getattr(profile, 'fail_on_dirty', False)
+              or getattr(profile, 'fail_on_drift', False))
+    if strict and plan_count == 0:
+        issues.append('no-evidence')
     return {'gate': 'FAIL' if issues else 'PASS', 'issues': issues}
 
 
@@ -439,7 +444,7 @@ def plan_support_operations(root: str | Path,
     ordered_issues = tuple(sorted(
         issues, key=lambda item: (item.code, item.path, item.message),
     ))
-    gate = _decision(len(ordered_issues), len(incomplete), active)['gate']
+    gate = _decision(len(ordered_issues), len(incomplete), active, len(paths))['gate']
     payload = {
         'version': SUPPORT_OPERATIONS_VERSION,
         'format': SUPPORT_OPERATIONS_FORMAT,
@@ -577,7 +582,7 @@ def support_operations_report(plans: Iterable[SupportOperationsPackPlanV2],
         'incomplete_count': incomplete_count,
         'error_count': error_count,
         'plans': [item.to_dict() for item in items],
-        'gate': _decision(error_count, incomplete_count, active)['gate'],
+        'gate': _decision(error_count, incomplete_count, active, app_count)['gate'],
     }
     payload['digest'] = _report_digest(payload)
     return payload
@@ -627,7 +632,7 @@ def support_operations_gate(report: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         issues.append('profile')
         profile = DEFAULT_SUPPORT_OPERATIONS_PROFILE
-    expected = _decision(error_count, incomplete_count, profile)
+    expected = _decision(error_count, incomplete_count, profile, int(report.get('app_count', 1)))
     if report.get('gate') != expected['gate']:
         issues.append('gate')
     issues.extend(expected['issues'])

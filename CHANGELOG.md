@@ -1,4 +1,10 @@
 # Changelog
+## 5.28.0 - Phase 128: GA handoff and CI evidence hardening (2026-11-28)
+- Continue Wave 11 with ga handoff and ci evidence hardening
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add a normative maintenance spec and regression checks for the phase invariants
+- Update current release metadata to 5.28.0
+
 ## 5.27.0 - Phase 127: Release packaging and SDK metadata alignment (2026-11-28)
 - Continue Wave 11 with release packaging and sdk metadata alignment
 - Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged

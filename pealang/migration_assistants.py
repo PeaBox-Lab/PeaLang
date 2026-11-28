@@ -190,12 +190,17 @@ class MigrationNodeV2:
 
 
 def _decision(error_count: int, dirty_count: int,
-              profile: MigrationProfileV2) -> dict[str, Any]:
+              profile: MigrationProfileV2, plan_count: int = 1) -> dict[str, Any]:
     issues: list[str] = []
     if error_count:
         issues.append('errors')
     if profile.fail_on_dirty and dirty_count:
         issues.append('dirty')
+    strict = (getattr(profile, 'fail_on_incomplete', False)
+              or getattr(profile, 'fail_on_dirty', False)
+              or getattr(profile, 'fail_on_drift', False))
+    if strict and plan_count == 0:
+        issues.append('no-evidence')
     return {'gate': 'FAIL' if issues else 'PASS', 'issues': issues}
 
 
@@ -359,7 +364,7 @@ def plan_migration_v2(root: str | Path, profile: MigrationProfileV2 | None = Non
     ordered_issues = tuple(sorted(
         issues, key=lambda item: (item.code, item.path, item.message),
     ))
-    gate = _decision(len(ordered_issues), len(dirty), active)['gate']
+    gate = _decision(len(ordered_issues), len(dirty), active, len(paths))['gate']
     payload = {
         'version': MIGRATION_ASSISTANTS_VERSION,
         'format': MIGRATION_ASSISTANTS_FORMAT,
@@ -493,7 +498,7 @@ def migration_v2_report(plans: Iterable[MigrationPlanV2],
         'dirty_count': dirty_count,
         'error_count': error_count,
         'plans': [item.to_dict() for item in items],
-        'gate': _decision(error_count, dirty_count, active)['gate'],
+        'gate': _decision(error_count, dirty_count, active, node_count)['gate'],
     }
     payload['digest'] = _report_digest(payload)
     return payload
@@ -542,7 +547,7 @@ def migration_v2_gate(report: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         issues.append('profile')
         profile = DEFAULT_MIGRATION_PROFILE
-    expected = _decision(error_count, dirty_count, profile)
+    expected = _decision(error_count, dirty_count, profile, int(report.get('node_count', 1)))
     if report.get('gate') != expected['gate']:
         issues.append('gate')
     issues.extend(expected['issues'])

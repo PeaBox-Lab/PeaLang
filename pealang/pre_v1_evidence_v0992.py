@@ -15,3 +15,16 @@ def pre_v1_gate(*,audit_closure,final_gate,evidence,approvals):
  approvals=dict(approvals); sections={"audit_closure":audit_closure,"final_gate":final_gate,"evidence":evidence}; owners={"release-owner","security-owner","operations-owner"}; passed=all(x.get("passed") is True for x in sections.values()) and owners.issubset({k for k,v in approvals.items() if v}); out={"version":"0.99.2","target":"1.0.0","passed":passed,"decision":"READY-FOR-1.0" if passed else "NO-GO","sections":sections,"approvals":approvals};out["digest"]=digest(out);return out
 def local_evidence_template(root):
  root=Path(root); return {"version":"0.99.2","policy":"fail-closed","required_evidence":list(REQUIRED),"note":"Populate only with genuine retained CI/scanner/signing/approval evidence."}
+
+
+if __name__ == '__main__':
+    result = {
+        'version': '0.99.2',
+        'target': '1.0.0',
+        'decision': 'NO-GO',
+        'required': len(REQUIRED),
+        'reason': ('library-only historical inventory; supply genuine evidence '
+                   'and named approvals through pre_v1_gate()'),
+    }
+    print(json.dumps(result, sort_keys=True))
+    raise SystemExit(1)

@@ -1,3 +1,6 @@
+> Maintained at 5.28.0 by Phase 128. Strict validation now
+> fails closed on zero discovery; see `spec/71-ga-handoff-evidence-hardening.md`.
+
 # GA evidence ingest and handoff
 
 Phase 122 at version 5.22.0 is a Wave 9 maintenance release.

@@ -1,8 +1,8 @@
 # PeaLang GA evidence handoff
 
-Phase 122 defines the handoff boundary between deterministic gates and real
-external evidence. The gates already shipped in Phases 114-120 validate evidence
-shape and fail closed; they do not produce evidence.
+Current release: 5.28.0. Phase 128 maintains the handoff boundary
+between deterministic gates and real external evidence. The gates validate
+evidence shape and fail closed; they do not produce evidence.
 
 ## Required retained evidence
 
@@ -18,24 +18,43 @@ shape and fail closed; they do not produce evidence.
 ## Validators to run
 
 ```bash
-pea ci-evidence . --check
-pea artifact-attestation . --check
-pea license-review . --check
-pea live-integration . --check
-pea security-soak . --check
-pea support-operations . --check
-pea stable-declaration . --check
+pea ci-evidence . --check --fail-on-incomplete
+pea artifact-attestation . --check --fail-on-incomplete
+pea license-review . --check --fail-on-incomplete
+pea live-integration . --check --fail-on-incomplete
+pea security-soak . --check --fail-on-incomplete
+pea support-operations . --check --fail-on-incomplete
+pea stable-declaration . --check --fail-on-incomplete
+```
+
+Strict validation fails closed on zero discovery: an empty evidence root reports
+`no-evidence` and `FAIL` instead of a vacuous `PASS`.
+
+## Historical library-only gates
+
+These modules are historical library APIs with no standalone discovery. The
+`python -m` invocations below exit `NO-GO`; they are retained as doc pins, not
+as validators that can produce GA evidence.
+
+```bash
 python -m pealang.final_release_gate_v099
 python -m pealang.pre_v1_evidence_v0992
 ```
+
+Use `final_go_no_go()` and `pre_v1_gate()` with explicit genuine evidence and
+named approvals when the dossier is complete.
 
 Status remains **NO-GO** until genuine evidence is retained. Do not create
 synthetic PASS records; synthetic fixtures in tests validate gate logic only.
 
 ## Retained CI report contract
 
-Wave 10 Phase 124 workflows retain `pytest-report.xml`, `perf_report.json`,
-`conformance_report.json`, Java `surefire-reports`, `typescript-report.txt`,
-`react-report.txt`, `bandit.json`, `pip-audit.json`, `semgrep.sarif`,
-`trivy.sarif`, and `secrets.json`. These are genuine CI artifacts, never
-synthetic PASS records. Manual evidence and named approvals are still required.
+Wave 10 and Wave 11 workflows retain `pytest-report.xml`, `baseline.json`,
+`perf_report.json`, `conformance_report.json`, Java `surefire-reports`,
+`typescript-report.txt`, `react-report.txt`, `browser-report.txt`,
+`bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, and
+`secrets.json`. The performance baseline is produced by the pinned
+`v5.27.0` `perf-baseline` job and only consumed by the compare job. Node
+installs are lockfile-backed with `npm ci`. These are genuine CI artifacts,
+never synthetic PASS records. Manual evidence and named approvals are still
+required.

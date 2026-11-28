@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install --upgrade pip pip-audit
+      - run: python -m pip install --upgrade pip pip-audit==2.9.0
       - run: python -m pip install -e .
       - name: Save pip-audit report
         run: pip-audit --format json > pip-audit.json
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install bandit
+      - run: python -m pip install bandit==1.8.6
       - name: Save Bandit report
         run: bandit -r pealang -f json -o bandit.json
       - name: Upload Bandit report
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install semgrep
+      - run: python -m pip install semgrep==1.145.0
       - name: Save Semgrep report
         run: semgrep scan --config p/default --sarif --output semgrep.sarif .
       - name: Upload Semgrep report
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: aquasecurity/trivy-action@master
+      - uses: aquasecurity/trivy-action@0.30.0
         with:
           scan-type: fs
           format: sarif
@@ -91,7 +91,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install detect-secrets
+      - run: python -m pip install detect-secrets==0.13.3
       - name: Save secret-scan report
         run: detect-secrets scan --all-files > secrets.json
       - name: Upload secret-scan report

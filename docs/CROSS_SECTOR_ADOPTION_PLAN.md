@@ -501,6 +501,8 @@ release evidence reviewable and reproducible in CI through
 
 **Phase 127 — Release packaging and SDK metadata alignment** continues Wave 11 with release packaging and sdk metadata alignment and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
+**Phase 128 — GA handoff and CI evidence hardening** continues Wave 11 with ga handoff and ci evidence hardening and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
+
 ## Sector packs
 
 | Sector | Current PeaLang evidence | Required additions | Acceptance gate |

@@ -219,12 +219,17 @@ class IOSAppV2:
 
 
 def _decision(error_count: int, incomplete_count: int,
-              profile: IOSProfileV2) -> dict[str, Any]:
+              profile: IOSProfileV2, plan_count: int = 1) -> dict[str, Any]:
     issues: list[str] = []
     if error_count:
         issues.append('errors')
     if profile.fail_on_incomplete and incomplete_count:
         issues.append('incomplete')
+    strict = (getattr(profile, 'fail_on_incomplete', False)
+              or getattr(profile, 'fail_on_dirty', False)
+              or getattr(profile, 'fail_on_drift', False))
+    if strict and plan_count == 0:
+        issues.append('no-evidence')
     return {'gate': 'FAIL' if issues else 'PASS', 'issues': issues}
 
 
@@ -464,7 +469,7 @@ def plan_ios_pack(root: str | Path, profile: IOSProfileV2 | None = None,
     ordered_issues = tuple(sorted(
         issues, key=lambda item: (item.code, item.path, item.message),
     ))
-    gate = _decision(len(ordered_issues), len(incomplete), active)['gate']
+    gate = _decision(len(ordered_issues), len(incomplete), active, len(paths))['gate']
     payload = {
         'version': IOS_PACK_VERSION,
         'format': IOS_PACK_FORMAT,
@@ -600,7 +605,7 @@ def ios_pack_report(plans: Iterable[IOSPackPlanV2],
         'incomplete_count': incomplete_count,
         'error_count': error_count,
         'plans': [item.to_dict() for item in items],
-        'gate': _decision(error_count, incomplete_count, active)['gate'],
+        'gate': _decision(error_count, incomplete_count, active, app_count)['gate'],
     }
     payload['digest'] = _report_digest(payload)
     return payload
@@ -649,7 +654,7 @@ def ios_pack_gate(report: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         issues.append('profile')
         profile = DEFAULT_IOS_PROFILE
-    expected = _decision(error_count, incomplete_count, profile)
+    expected = _decision(error_count, incomplete_count, profile, int(report.get('app_count', 1)))
     if report.get('gate') != expected['gate']:
         issues.append('gate')
     issues.extend(expected['issues'])

@@ -180,12 +180,17 @@ class DocEntryV2:
 
 
 def _decision(error_count: int, drift_count: int,
-              profile: DocsProfileV2) -> dict[str, Any]:
+              profile: DocsProfileV2, plan_count: int = 1) -> dict[str, Any]:
     issues: list[str] = []
     if error_count:
         issues.append('errors')
     if profile.fail_on_drift and drift_count:
         issues.append('drift')
+    strict = (getattr(profile, 'fail_on_incomplete', False)
+              or getattr(profile, 'fail_on_dirty', False)
+              or getattr(profile, 'fail_on_drift', False))
+    if strict and plan_count == 0:
+        issues.append('no-evidence')
     return {'gate': 'FAIL' if issues else 'PASS', 'issues': issues}
 
 
@@ -292,7 +297,7 @@ def plan_docs_v2(root: str | Path, profile: DocsProfileV2 | None = None,
     ordered_issues = tuple(sorted(
         issues, key=lambda item: (item.code, item.path, item.message),
     ))
-    gate = _decision(len(ordered_issues), len(drift), active)['gate']
+    gate = _decision(len(ordered_issues), len(drift), active, len(paths))['gate']
     payload = {
         'version': VERSIONED_DOCS_VERSION,
         'format': VERSIONED_DOCS_FORMAT,
@@ -426,7 +431,7 @@ def docs_v2_report(plans: Iterable[DocsPlanV2],
         'drift_count': drift_count,
         'error_count': error_count,
         'plans': [item.to_dict() for item in items],
-        'gate': _decision(error_count, drift_count, active)['gate'],
+        'gate': _decision(error_count, drift_count, active, doc_count)['gate'],
     }
     payload['digest'] = _report_digest(payload)
     return payload
@@ -475,7 +480,7 @@ def docs_v2_gate(report: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         issues.append('profile')
         profile = DEFAULT_DOCS_PROFILE
-    expected = _decision(error_count, drift_count, profile)
+    expected = _decision(error_count, drift_count, profile, int(report.get('doc_count', 1)))
     if report.get('gate') != expected['gate']:
         issues.append('gate')
     issues.extend(expected['issues'])

@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Install TypeScript SDK dependencies
-        run: npm install
+        run: npm ci
         working-directory: typescript-sdk
       - run: npm run build --if-present
         working-directory: typescript-sdk
@@ -54,7 +54,7 @@ jobs:
           name: typescript-report-${{ matrix.node }}
           path: typescript-sdk/typescript-report.txt
       - name: Install React SDK dependencies
-        run: npm install
+        run: npm ci
         working-directory: react-sdk
       - run: npm run build --if-present
         working-directory: react-sdk
@@ -68,4 +68,10 @@ jobs:
           name: react-report-${{ matrix.node }}
           path: react-sdk/react-report.txt
       - name: Check browser SDK module
-        run: node --input-type=module -e "import('./browser-sdk/pealang-wasm.js').then(m => { if (typeof m.loadPeaWasm !== 'function') process.exit(1) })"
+        run: node --input-type=module -e "import('./browser-sdk/pealang-wasm.js').then(m => { if (typeof m.loadPeaWasm !== 'function') process.exit(1) })" > browser-report.txt 2>&1
+      - name: Upload browser report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-report-${{ matrix.node }}
+          path: browser-report.txt

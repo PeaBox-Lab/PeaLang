@@ -205,12 +205,17 @@ class TemplateNodeV2:
 
 
 def _decision(error_count: int, drift_count: int,
-              profile: TemplateProfileV2) -> dict[str, Any]:
+              profile: TemplateProfileV2, plan_count: int = 1) -> dict[str, Any]:
     issues: list[str] = []
     if error_count:
         issues.append('errors')
     if profile.fail_on_drift and drift_count:
         issues.append('drift')
+    strict = (getattr(profile, 'fail_on_incomplete', False)
+              or getattr(profile, 'fail_on_dirty', False)
+              or getattr(profile, 'fail_on_drift', False))
+    if strict and plan_count == 0:
+        issues.append('no-evidence')
     return {'gate': 'FAIL' if issues else 'PASS', 'issues': issues}
 
 
@@ -392,7 +397,7 @@ def plan_project_templates_v2(root: str | Path,
     ordered_issues = tuple(sorted(
         issues, key=lambda item: (item.code, item.path, item.message),
     ))
-    gate = _decision(len(ordered_issues), len(drift), active)['gate']
+    gate = _decision(len(ordered_issues), len(drift), active, len(paths))['gate']
     payload = {
         'version': PROJECT_TEMPLATES_V2_VERSION,
         'format': PROJECT_TEMPLATES_V2_FORMAT,
@@ -529,7 +534,7 @@ def templates_v2_report(plans: Iterable[TemplatePlanV2],
         'drift_count': drift_count,
         'error_count': error_count,
         'plans': [item.to_dict() for item in items],
-        'gate': _decision(error_count, drift_count, active)['gate'],
+        'gate': _decision(error_count, drift_count, active, template_count)['gate'],
     }
     payload['digest'] = _report_digest(payload)
     return payload
@@ -578,7 +583,7 @@ def templates_v2_gate(report: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         issues.append('profile')
         profile = DEFAULT_TEMPLATE_PROFILE
-    expected = _decision(error_count, drift_count, profile)
+    expected = _decision(error_count, drift_count, profile, int(report.get('template_count', 1)))
     if report.get('gate') != expected['gate']:
         issues.append('gate')
     issues.extend(expected['issues'])

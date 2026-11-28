@@ -324,6 +324,7 @@ tests/test_formatter_v120.py
 tests/test_formatter_v3_v283.py
 tests/test_frameworks_v150.py
 tests/test_ga_evidence_handoff_v322.py
+tests/test_ga_handoff_hardening_v328.py
 tests/test_game_delivery_v310.py
 tests/test_game_pack_v296.py
 tests/test_generics_v2.py

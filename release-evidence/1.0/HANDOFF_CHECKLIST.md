@@ -1,8 +1,11 @@
 # GA evidence handoff checklist
 
+Current release: 5.28.0.
+
 Status: **NO-GO until populated with genuine verified evidence**.
 
 - [ ] Real CI matrix and pytest reports retained.
+- [ ] Strict validator runs with empty discovery return FAIL, not PASS.
 - [ ] Scanner reports retained.
 - [ ] Signed wheel, sdist, container, SBOM, provenance, and reproducibility
       records retained.
