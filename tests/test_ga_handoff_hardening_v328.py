@@ -5,8 +5,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-VERSION = json.loads(
-    (ROOT / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))['version']
+MANIFEST = json.loads(
+    (ROOT / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
+VERSION = MANIFEST['version']
+PREVIOUS_VERSION = MANIFEST['previous_version']
 
 STRICT_COMMANDS = (
     'devex-v2', 'finance-pack', 'data-pack', 'web-pack', 'android-pack',
@@ -69,7 +71,7 @@ def test_performance_gate_uses_pinned_baseline_job():
         encoding='utf-8')
     assert text.count('--save-baseline') == 1
     assert 'perf-baseline' in text
-    assert 'v5.27.0' in text
+    assert f'v{PREVIOUS_VERSION}' in text
     assert 'Download pinned performance baseline' in text
     assert '--baseline baseline.json' in text
     assert 'perf_report.json' in text

@@ -433,6 +433,7 @@ tests/test_readiness_v041.py
 tests/test_registry_index_v033.py
 tests/test_release_candidate_v313.py
 tests/test_release_governance_v305.py
+tests/test_release_integrity_boundary_v329.py
 tests/test_release_packaging_alignment_v327.py
 tests/test_release_readiness_v096.py
 tests/test_release_rehearsal_v098.py

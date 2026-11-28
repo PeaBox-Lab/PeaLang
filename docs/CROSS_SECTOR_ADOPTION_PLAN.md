@@ -503,6 +503,8 @@ release evidence reviewable and reproducible in CI through
 
 **Phase 128 — GA handoff and CI evidence hardening** continues Wave 11 with ga handoff and ci evidence hardening and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
+**Phase 129 — Release integrity and evidence boundary consolidation** continues Wave 12 with release integrity and evidence boundary consolidation and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
+
 ## Sector packs
 
 | Sector | Current PeaLang evidence | Required additions | Acceptance gate |

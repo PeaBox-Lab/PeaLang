@@ -1,6 +1,6 @@
 # PeaLang GA evidence handoff
 
-Current release: 5.28.0. Phase 128 maintains the handoff boundary
+Current release: 5.29.0. Phase 129 maintains the handoff boundary
 between deterministic gates and real external evidence. The gates validate
 evidence shape and fail closed; they do not produce evidence.
 
@@ -49,12 +49,12 @@ synthetic PASS records; synthetic fixtures in tests validate gate logic only.
 
 ## Retained CI report contract
 
-Wave 10 and Wave 11 workflows retain `pytest-report.xml`, `baseline.json`,
+Wave 10, Wave 11, and Wave 12 workflows retain `pytest-report.xml`, `baseline.json`,
 `perf_report.json`, `conformance_report.json`, Java `surefire-reports`,
 `typescript-report.txt`, `react-report.txt`, `browser-report.txt`,
 `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, and
 `secrets.json`. The performance baseline is produced by the pinned
-`v5.27.0` `perf-baseline` job and only consumed by the compare job. Node
+`v5.28.0` `perf-baseline` job and only consumed by the compare job. Node
 installs are lockfile-backed with `npm ci`. These are genuine CI artifacts,
 never synthetic PASS records. Manual evidence and named approvals are still
 required.

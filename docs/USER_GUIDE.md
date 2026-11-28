@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.28.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.29.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1251,6 +1251,12 @@ for release metadata and evidence handoff as described in `spec/70-release-packa
 Phase 128 at `5.28.0` is a Wave 11 maintenance release. It
 preserves the stable language surface and existing gates while adding checks
 for release metadata and evidence handoff as described in `spec/71-ga-handoff-evidence-hardening.md`.
+
+### Release integrity and evidence boundary consolidation
+
+Phase 129 at `5.29.0` is a Wave 12 maintenance release. It
+preserves the stable language surface and existing gates while adding checks
+for release metadata and evidence handoff as described in `spec/72-release-integrity-evidence-boundary.md`.
 
 ### Optional chaining and null coalescing
 ```pea

@@ -1,3 +1,8 @@
+## 5.29.0 - Phase 129: Release integrity and evidence boundary consolidation (2026-11-28)
+- Continue Wave 12 with release integrity and evidence boundary consolidation
+- Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
+- Add regression checks for the maintenance invariants defined by this phase
+
 ## 5.28.0 - Phase 128: GA handoff and CI evidence hardening (2026-11-28)
 - Continue Wave 11 with ga handoff and ci evidence hardening
 - Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
