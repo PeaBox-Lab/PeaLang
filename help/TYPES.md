@@ -52,3 +52,4 @@ missing-release-checklist detection.
  Phase 124 continues Wave 10 with ci evidence retention and performance gate repair while preserving the frozen core surface.
  Phase 125 continues Wave 10 with sdk contract and documentation reconciliation while preserving the frozen core surface.
  Phase 126 continues Wave 10 with verification stability and release metadata hygiene while preserving the frozen core surface.
+ Phase 127 continues Wave 11 with release packaging and sdk metadata alignment while preserving the frozen core surface.

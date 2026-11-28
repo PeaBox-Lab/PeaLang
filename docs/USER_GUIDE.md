@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.26.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.27.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1239,6 +1239,12 @@ Phase 126 at `5.26.0` is a Wave 10 maintenance release. It
 preserves the stable language surface and existing gates while adding checks for
 evidence retention, SDK contracts, or metadata hygiene as described in
 `spec/69-release-metadata-hygiene.md`.
+
+### Release packaging and SDK metadata alignment
+
+Phase 127 at `5.27.0` is a Wave 11 maintenance release. It
+preserves the stable language surface and existing gates while adding checks
+for release metadata and evidence handoff as described in `spec/70-release-packaging-alignment.md`.
 
 ### Optional chaining and null coalescing
 ```pea

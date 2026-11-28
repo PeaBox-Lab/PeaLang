@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from . import __version__ as _sdk_version
+
 
 # ---------------------------------------------------------------------------
 # Bidirectional FFI helpers
@@ -184,7 +186,7 @@ export default PeaClient;
 ''', encoding="utf-8")
     (root / "package.json").write_text(json.dumps({
         "name": "pealang-node-sdk",
-        "version": "1.0.0",
+        "version": _sdk_version,
         "main": "dist/index.js",
         "types": "dist/index.d.ts",
         "scripts": {"build": "tsc", "test": "jest"},
@@ -236,7 +238,7 @@ class PeaClient:
 __all__ = ["PeaClient"]
 ''', encoding="utf-8")
     (root / "pyproject.toml").write_text(
-        "[project]\nname = \"pealang-python-sdk\"\nversion = \"1.0.0\"\n\n"
+        f"[project]\nname = \"pealang-python-sdk\"\nversion = \"{_sdk_version}\"\n\n"
         "[project.scripts]\npea = \"pealang.client:PeaClient\"\n\n"
         "[tool.setuptools.packages.find]\ninclude = [\"pealang*\"]\n",
         encoding="utf-8",
@@ -282,7 +284,7 @@ def scaffold_browser_sdk(target_dir: str = "browser-sdk") -> dict[str, Any]:
     (root / "package.json").write_text(
         json.dumps({
             "name": "pealang-browser-sdk",
-            "version": "1.0.0",
+            "version": _sdk_version,
             "main": "src/browserClient.ts",
             "types": "src/browserClient.ts",
             "scripts": {"build": "tsc", "test": "jest"},
@@ -588,7 +590,7 @@ def scaffold_rust_sdk(target_dir: str = "rust-sdk") -> dict[str, Any]:
     (root / "Cargo.toml").write_text(
         "[package]\\n"
         "name = \"pealang-rust-sdk\"\\n"
-        "version = \"1.0.0\"\\n"
+        f"version = \"{_sdk_version}\"\\n"
         "edition = \"2021\"\\n\\n"
         "[dependencies]\\n"
         "reqwest = { version = \"0.11\", features = [\"json\"] }\\n"
@@ -718,7 +720,7 @@ def scaffold_php_sdk(target_dir: str = "php-sdk") -> dict[str, Any]:
         encoding="utf-8",
     )
     (root / "composer.json").write_text(
-        '{ "name": "pealang/php-sdk", "version": "1.0.0", "require": { "guzzlehttp/guzzle": "^7.0" } }\\n',
+        '{ "name": "pealang/php-sdk", "version": "%s", "require": { "guzzlehttp/guzzle": "^7.0" } }\n' % _sdk_version,
         encoding="utf-8",
     )
     (root / "README.md").write_text(
@@ -959,7 +961,7 @@ def generate_sdk_from_source(source: str, language: str, target_dir: str | None 
         (root / "src" / "client.ts").write_text(client_content, encoding="utf-8")
         (root / "package.json").write_text(
             json.dumps(
-                {"name": f"pealang-{language}-sdk", "version": "1.0.0", "main": "src/client.ts"},
+                {"name": f"pealang-{language}-sdk", "version": _sdk_version, "main": "src/client.ts"},
                 indent=2,
             ),
             encoding="utf-8",
@@ -1073,7 +1075,7 @@ def generate_sdk_from_source(source: str, language: str, target_dir: str | None 
         client_content = "\n".join(lines) + "\n"
         (root / "pealang" / "client.py").write_text(client_content, encoding="utf-8")
         (root / "pyproject.toml").write_text(
-            f'[project]\nname = "pealang-{language}-sdk"\nversion = "1.0.0"\n',
+            f'[project]\nname = "pealang-{language}-sdk"\nversion = "{_sdk_version}"\n',
             encoding="utf-8",
         )
         (root / "README.md").write_text(
@@ -1288,7 +1290,7 @@ def generate_sdk_from_source(source: str, language: str, target_dir: str | None 
         client_content = "\n".join(lines) + "\n"
         (root / "src" / "main.rs").write_text(client_content, encoding="utf-8")
         (root / "Cargo.toml").write_text(
-            '[package]\nname = "pealang-rust-sdk"\nversion = "1.0.0"\nedition = "2021"\n\n[dependencies]\nreqwest = { version = "0.11", features = ["json"] }\nserde = { version = "1.0", features = ["derive"] }\ntokio = { version = "1", features = ["full"] }\n',
+            ('[package]\nname = "pealang-rust-sdk"\nversion = "1.0.0"\nedition = "2021"\n\n[dependencies]\nreqwest = { version = "0.11", features = ["json"] }\nserde = { version = "1.0", features = ["derive"] }\ntokio = { version = "1", features = ["full"] }\n').replace("1.0.0", _sdk_version),
             encoding="utf-8",
         )
         (root / "README.md").write_text(
@@ -1391,7 +1393,7 @@ def generate_sdk_from_source(source: str, language: str, target_dir: str | None 
         client_content = "\\n".join(lines) + "\\n"
         (root / "src" / "PeaClient.php").write_text(client_content, encoding="utf-8")
         (root / "composer.json").write_text(
-            '{ "name": "pealang/php-sdk", "version": "1.0.0", "require": { "guzzlehttp/guzzle": "^7.0" } }\\n',
+            '{ "name": "pealang/php-sdk", "version": "%s", "require": { "guzzlehttp/guzzle": "^7.0" } }\n' % _sdk_version,
             encoding="utf-8",
         )
         (root / "README.md").write_text(
