@@ -23,7 +23,7 @@ pip install -e .
 
 ```bash
 pea doctor            # reports environment diagnostics
-pea cheatsheet        # developer cheat sheet (if available in your build)
+pea help              # lists language help topics
 ```
 
 You can also evaluate a snippet directly:

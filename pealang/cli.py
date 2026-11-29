@@ -75,6 +75,13 @@ def main(argv=None):
 
     if argv[0] in ('--version','-V'):print(f'PeaLang {__version__}');return 0
 
+    if argv[0] in ('--help','-h'):
+        print(f'PeaLang {__version__}')
+        print('usage: pea <command> [args]')
+        print('start: pea help | pea info | pea doctor | pea run FILE | pea eval -e CODE')
+        print('roadmap: docs/ONE_LANGUAGE_ROADMAP.md')
+        return 0
+
     c=argv[0]
 
     try:

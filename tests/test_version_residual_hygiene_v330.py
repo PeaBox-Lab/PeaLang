@@ -81,8 +81,9 @@ def test_packaging_and_artifacts_track_only_current_release():
         ROOT / 'java-sdk/pom.xml').read_text(encoding='utf-8')
     assert f'version = "{VERSION}"' in (
         ROOT / 'rust-sdk/Cargo.toml').read_text(encoding='utf-8')
-    assert f'COPY pealang-{VERSION}-py3-none-any.whl' in (
+    assert f'COPY dist/pealang-{VERSION}-py3-none-any.whl' in (
         ROOT / 'Containerfile').read_text(encoding='utf-8')
+    assert (ROOT / f'dist/pealang-{VERSION}-py3-none-any.whl').is_file()
     assert [path.name for path in (ROOT / 'dist').glob(
         'pealang-*-py3-none-any.whl')] == [
             f'pealang-{VERSION}-py3-none-any.whl']

@@ -12,7 +12,7 @@ PeaLang is designed to complement existing ecosystems such as Python, FastAPI, J
 
 `5.33.0` is the unified release identifier for the tagged v5.33.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
 
-See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
+See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, `docs/ONE_LANGUAGE_ROADMAP.md` for the one-language adoption program, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
 
 ### Design Principles
 
@@ -241,9 +241,9 @@ or:
 
 ### Install the wheel
 
-If you have the v0.99.6 wheel:
+If you have the current wheel:
 
-    pip install pealang-0.99.6-py3-none-any.whl
+    pip install dist/pealang-5.33.0-py3-none-any.whl
 
 ## Your First PeaLang Program
 

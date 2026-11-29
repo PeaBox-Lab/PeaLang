@@ -86,7 +86,7 @@ def test_current_packaging_metadata_is_aligned():
     pyproject = (ROOT / 'pyproject.toml').read_text(encoding='utf-8')
     assert f'version="{VERSION}"' in pyproject
     container = (ROOT / 'Containerfile').read_text(encoding='utf-8')
-    assert f'COPY pealang-{VERSION}-py3-none-any.whl' in container
+    assert f'COPY dist/pealang-{VERSION}-py3-none-any.whl' in container
     assert f'image.version="{VERSION}"' in container
     package_info = (ROOT / 'pealang.egg-info/PKG-INFO').read_text(
         encoding='utf-8')

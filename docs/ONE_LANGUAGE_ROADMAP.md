@@ -1,0 +1,124 @@
+# One-language roadmap
+
+Goal: make PeaLang the one runtime for workflows, services, data, UI, and
+systems work — simple enough that one install command and one run command cover
+every workload that previously needed Python, Java, Rust, TypeScript, or Go.
+
+This is a multi-year program, not a `5.x` maintenance phase. R1-R2 change only
+distribution and tooling. R3 onward requires an explicit decision to unfreeze
+the 3.0 core; that decision is requested before any language-surface change.
+
+## Ground rules
+
+- One install: `pip install pealang` today, a single `pea` binary after R3.
+- One run: `pea run <file|project>` for every workload.
+- One toolchain: `pea new`, `pea build`, `pea test`, `pea run`,
+  `pea package`, `pea publish`.
+- Compatibility first: existing Python/Java/TypeScript/Rust code runs through
+  bridges before anyone has to rewrite it.
+- Every phase ends with a copy-paste command that proves the phase works.
+- No synthetic PASS records. The GA decision stays `NO-GO` until real retained
+  evidence and named approvals exist.
+
+## Phases
+
+### R1 - One-command install and run (started here)
+
+Fix the obstacles that stop a new user from running PeaLang in one command:
+working `pea --help`, a correct wheel path in the container build, current
+install documentation, and a regression check that runs a real program.
+
+Check: `python -m pealang.cli --help` and
+`python -m pealang.cli run examples/getting_started/hello.pea`.
+
+### R2 - Published, signed distribution
+
+Publish the wheel, sdist, container, SBOM, provenance, signatures, and SDK
+packages to PyPI, npm, Maven, and GitHub Releases. Make `pea doctor` a clean
+post-install check.
+
+Check: `pip install pealang==<version>` on a clean machine, then `pea doctor`.
+
+### R3 - Standalone runtime (core unfreeze decision required)
+
+Produce one binary that runs PeaLang without a Python installation. This is
+the boundary between a hosted DSL and a language people can adopt on its own.
+
+Check: `pea run hello.pea` with Python uninstalled.
+
+### R4 - Python bridge
+
+Import CPython modules and expose a C-API compatibility shim so existing Python
+libraries and frameworks work before migration.
+
+Check: a PeaLang program imports and uses `numpy` and `fastapi` through `pea run`.
+
+### R5 - JVM bridge
+
+Load jars, provide class/object/inheritance semantics in PeaLang, and support
+JVM service integration.
+
+Check: a PeaLang service invokes a real jar through `pea run`.
+
+### R6 - JavaScript/TypeScript bridge
+
+Run npm modules, provide a real JS engine boundary, and finish browser/WASM
+execution so the same source runs on server and browser.
+
+Check: a PeaLang app uses an npm package through `pea run`.
+
+### R7 - Rust/C bridge
+
+Consume Rust crates through a stable C ABI, add ownership/linear types and a
+no-GC profile for systems work.
+
+Check: `pea build` produces a static binary that calls a Rust crate.
+
+### R8 - Language parity
+
+Add classes/objects, enforce static types at compile time, make `await` work in
+the interpreter, complete bytecode parity, and define a memory model.
+
+Check: a conformance suite of 500 distinct semantic cases passes.
+
+### R9 - Unified toolchain
+
+Make `pea new`, `pea build`, `pea test`, `pea run`, `pea package`, and
+`pea publish` real end-to-end tools instead of plan/report generators.
+
+Check: `pea new app && cd app && pea test && pea run`.
+
+### R10 - Framework compatibility
+
+Provide Spring-style dependency injection, a React component model, a
+FastAPI-style server, and game/embedded profiles so sector applications can be
+ported without rewriting their architecture.
+
+Check: one reference app per sector runs through `pea run`.
+
+### R11 - Migration tooling
+
+Automatically translate Python, Java, and TypeScript sources to PeaLang with
+reviewable diffs and compatibility reports.
+
+Check: `pea migrate ./legacy --target pea` produces a reviewable diff.
+
+### R12 - Performance and GA
+
+Real JIT/native code generation, GC, published benchmarks, retained evidence,
+and named approvals.
+
+Check: the evidence handoff flips from `NO-GO` to `GO` only with genuine
+evidence.
+
+## Sequencing
+
+R1-R2 can proceed under the current freeze. R3 is the explicit unfreeze gate.
+R4-R7 are parallel bridge programs after R3. R8-R12 follow and converge on one
+runnable, adoptable language.
+
+## Definition of done
+
+A new user downloads one artifact, writes one PeaLang file, and runs workloads
+that previously required Python, Java, TypeScript, or Rust — with none of
+those languages installed.
