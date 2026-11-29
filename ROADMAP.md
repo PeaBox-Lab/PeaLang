@@ -1,3 +1,109 @@
+# Forward roadmap: remaining work to GA
+
+Defined 2026-11-29 at `5.33.0` (Phase 133). This section is the statement of
+what is left; the phase entries below it remain the historical record.
+
+## Current position
+
+- The implementation surface is complete and frozen. Phases 106-133 added the
+  release and evidence gates; GA does not need another feature family, CLI
+  command, flag, or public API symbol.
+- Local line: `v5.33.0`, seven commits/tags ahead of `origin/master`; nothing
+  pushed. Full local suite: `2139 passed, 1 skipped`.
+- Invariants are immovable: fixed manifest metrics `436`/`500`/`250`/`0`/`PASS`,
+  `SECTIONS == 13`, frozen 3.0 digest
+  `2e9f93e8506331d00131a33c3b99d799c3893d5f3ea1680acd3d2458327d461d`,
+  pinned component versions, and the unchanged public API snapshot.
+- Status is **NO-GO** for one reason only: genuine retained evidence and three
+  named approvals do not exist yet. Another cosmetic `5.3x` release does not
+  change that.
+
+## Explicitly out of scope
+
+- No routine “build next” version bump. A future numbered phase must close a
+  real invariant or evidence gap in a track below, not resweep metadata.
+- No new CLI command, flag, alias, public API symbol, or feature family. The
+  nine `python -m` gates remain fail-closed documentation pins.
+- No synthetic PASS records, fabricated digests, or invented approvals.
+- No push of the local commits/tags without an explicit human decision.
+
+## Track E1 - CI and test evidence (owner: CI/release engineering)
+
+Retain real CI output under `release-evidence/1.0/` and wrap it in the
+validated `*.ci.json` manifests that `ci-evidence` discovers:
+
+- 12 OS/Python cells (Windows/Linux/macOS x Python 3.10-3.13) with
+  `pytest-report.xml` from `os-python-matrix.yml`.
+- Java 17/21 `surefire-reports` and Node 20/22/24 TypeScript, React and browser
+  reports (`typescript-report.txt`, `react-report.txt`, `browser-report.txt`)
+  from `java-node-matrix.yml`.
+- `conformance_report.json`, `baseline.json` from the pinned `v5.32.0`
+  `perf-baseline` job, and `perf_report.json` from `performance-gate.yml`.
+- `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, `secrets.json`
+  from `security-scanners.yml`.
+
+Exit: `pea ci-evidence . --check --fail-on-incomplete` reports `PASS` from
+genuine discovery; an empty root still reports `NO-GO`/`FAIL`.
+
+## Track E2 - Artifact integrity (owner: release engineering)
+
+Retain real artifacts and their `*.attestation.json` manifests:
+
+- Version `1.0.0` wheel and sdist with SHA-256 (the `5.33.0` dist artifacts are
+  the internal line, not the GA artifacts), container manifest/digest, SBOM,
+  provenance, and verified signature.
+- Reproducibility record, plus clean-install, offline-install, upgrade, and
+  rollback drill records.
+
+Exit: `pea artifact-attestation . --check --fail-on-incomplete` reports `PASS`.
+
+## Track E3 - Manual reviews and live systems (owner: security + integration)
+
+Retain the real human/system evidence and its gate manifests:
+
+- `*.license.json`: third-party license inventory, policy, reviewer decision,
+  approved licenses, exception records, review evidence.
+- `*.integration.json`: live database, cloud store, SharePoint, SFTP and Redis
+  results with redacted endpoints and fixture results.
+- `*.soak.json`: independent security review, threat model, fuzz corpus,
+  remediation log, multi-hour soak/load report and SLO adherence.
+- `*.support.json`: support policy, incident runbook, rollback playbook, owner
+  assignment, drill evidence, SLA/RTO target and escalation policy.
+
+Exit: `license-review`, `live-integration`, `security-soak`, and
+`support-operations` all report `PASS` under strict `--fail-on-incomplete`.
+
+## Track E4 - Governance and named approvals (owner: release owner)
+
+Retain the `*.declaration.json` evidence plus:
+
+- Verified 0.98 rehearsal evidence; no unresolved critical/high item and no
+  waiver without an expiry.
+- Reviewed README, user guide, basics, API reference, upgrade guide, support
+  policy, security notes, release notes and cumulative changelog.
+- Signed approvals from `release-owner`, `security-owner`, and
+  `operations-owner`.
+
+Exit: `pea stable-declaration . --check --fail-on-incomplete` reports `PASS`.
+
+## Track E5 - Final decision (owner: release owner)
+
+- Populate `release-evidence/1.0/EVIDENCE_TEMPLATE.json` with references to the
+  genuine artifacts above and tick `HANDOFF_CHECKLIST.md` only when each item
+  is actually retained.
+- Run the seven strict CLI validators, then `final_go_no_go()` and
+  `pre_v1_gate()` with the real dossier and named approvals.
+- Only then flip the handoff from `NO-GO` to `GO` / `READY-FOR-1.0` and cut the
+  `1.0.0` artifacts. Until then the template stays `NO-GO`.
+
+## Sequencing
+
+E1 and E2 can run in parallel; E3 depends on real systems and reviewers; E4
+depends on E1-E3; E5 is last and is the only step that may change the decision.
+Pushing the seven local commits/tags remains a separate human decision.
+
+---
+
 ## 5.33.0 - Phase 133: Historical gate interface boundary hardening (2026-11-29)
 - Continue Wave 12 with historical gate interface boundary hardening
 - Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
