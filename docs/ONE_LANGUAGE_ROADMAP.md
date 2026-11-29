@@ -31,13 +31,21 @@ install documentation, and a regression check that runs a real program.
 Check: `python -m pealang.cli --help` and
 `python -m pealang.cli run examples/getting_started/hello.pea`.
 
-### R2 - Published, signed distribution
+### R2 - Published, signed distribution (pipeline prepared; not published)
 
-Publish the wheel, sdist, container, SBOM, provenance, signatures, and SDK
-packages to PyPI, npm, Maven, and GitHub Releases. Make `pea doctor` a clean
-post-install check.
+Build a byte-identical wheel and sdist bundle with checksums, CycloneDX SBOM,
+source provenance, and optional Ed25519 signing. A guarded workflow publishes
+only after real secrets, a matching tag, a `release` environment approval, and
+signature verification are present. No registry artifacts or GA approval are
+claimed by this phase.
 
-Check: `pip install pealang==<version>` on a clean machine, then `pea doctor`.
+Check: `python scripts/build_release_bundle.py --outdir dist/release-r2` then
+`python scripts/verify_release_bundle.py dist/release-r2`. See
+`docs/RELEASE_BUNDLE.md`.
+
+Remaining publication work: real PyPI/npm/Maven/container credentials, a pushed
+release tag, retained post-install evidence, and `pea doctor` output from a
+clean machine. GA stays `NO-GO`.
 
 ### R3 - Standalone runtime
 
