@@ -3,6 +3,6 @@
   "target": "1.0.0",
   "status": "NO-GO until populated with genuine verified evidence",
   "required": "see docs/project/PRE_V1_EVIDENCE_0992.md",
-  "current_release": "5.32.0",
+  "current_release": "5.33.0",
   "validator_policy": "strict --fail-on-incomplete; zero discovery fails closed"
 }

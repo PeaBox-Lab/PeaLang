@@ -334,6 +334,7 @@ tests/test_go_interop_v113.py
 tests/test_hardening_v030.py
 tests/test_hardening_v076.py
 tests/test_help_and_catch_frames.py
+tests/test_historical_gate_interface_boundary_v333.py
 tests/test_historical_retention_v0993.py
 tests/test_host_bindings_v190.py
 tests/test_host_integration_v042.py

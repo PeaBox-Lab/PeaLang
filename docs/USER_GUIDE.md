@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.32.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.33.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1275,6 +1275,12 @@ for release metadata and evidence handoff as described in `spec/74-capability-ga
 Phase 132 at `5.32.0` is a Wave 12 maintenance release. It
 preserves the stable language surface and existing gates while adding checks
 for release metadata and evidence handoff as described in `spec/75-fail-closed-gate-output-normalization.md`.
+
+### Historical gate interface boundary hardening
+
+Phase 133 at `5.33.0` is a Wave 12 maintenance release. It
+preserves the stable language surface and existing gates while adding checks
+for release metadata and evidence handoff as described in `spec/76-historical-gate-interface-boundary.md`.
 
 ### Optional chaining and null coalescing
 ```pea

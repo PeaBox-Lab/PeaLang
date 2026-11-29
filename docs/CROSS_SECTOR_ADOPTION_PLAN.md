@@ -511,6 +511,8 @@ release evidence reviewable and reproducible in CI through
 
 **Phase 132 — Fail-closed gate output normalization** continues Wave 12 with fail-closed gate output normalization and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
+**Phase 133 — Historical gate interface boundary hardening** continues Wave 12 with historical gate interface boundary hardening and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
+
 ## Sector packs
 
 | Sector | Current PeaLang evidence | Required additions | Acceptance gate |

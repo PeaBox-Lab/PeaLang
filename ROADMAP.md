@@ -1,3 +1,8 @@
+## 5.33.0 - Phase 133: Historical gate interface boundary hardening (2026-11-29)
+- Continue Wave 12 with historical gate interface boundary hardening
+- Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
+- Add regression checks for the maintenance invariants defined by this phase
+
 ## 5.32.0 - Phase 132: Fail-closed gate output normalization (2026-11-28)
 - Continue Wave 12 with fail-closed gate output normalization
 - Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
