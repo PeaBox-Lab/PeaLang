@@ -245,6 +245,17 @@ If you have the current wheel:
 
     pip install dist/pealang-5.33.0-py3-none-any.whl
 
+### Build a single-file launcher
+
+To get one executable that runs on a machine without Python installed:
+
+    pip install PyInstaller==6.11.1
+    python scripts/build_standalone.py
+    build\standalone\pea.exe run examples\getting_started\hello.pea
+
+See `docs/STANDALONE.md` for Linux/macOS commands and details. This launcher
+bundles Python; it does not change the frozen language core.
+
 ## Your First PeaLang Program
 
 Create:

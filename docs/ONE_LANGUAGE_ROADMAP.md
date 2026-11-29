@@ -4,8 +4,8 @@ Goal: make PeaLang the one runtime for workflows, services, data, UI, and
 systems work — simple enough that one install command and one run command cover
 every workload that previously needed Python, Java, Rust, TypeScript, or Go.
 
-This is a multi-year program, not a `5.x` maintenance phase. R1-R2 change only
-distribution and tooling. R3 onward requires an explicit decision to unfreeze
+This is a multi-year program, not a `5.x` maintenance phase. R1-R3a change only
+distribution and tooling. R3b onward requires an explicit decision to unfreeze
 the 3.0 core; that decision is requested before any language-surface change.
 
 ## Ground rules
@@ -39,12 +39,24 @@ post-install check.
 
 Check: `pip install pealang==<version>` on a clean machine, then `pea doctor`.
 
-### R3 - Standalone runtime (core unfreeze decision required)
+### R3 - Standalone runtime
 
-Produce one binary that runs PeaLang without a Python installation. This is
-the boundary between a hosted DSL and a language people can adopt on its own.
+**R3a - Packaged launcher (done here):** bundle the current Python runtime and
+the `pealang` package into one file. The target machine needs no Python
+installation, but the artifact still contains Python. The frozen language core
+is unchanged.
 
-Check: `pea run hello.pea` with Python uninstalled.
+Check: `python scripts/build_standalone.py`, then
+`build\standalone\pea.exe run examples/getting_started/hello.pea` on Windows or
+`./build/standalone/pea run examples/getting_started/hello.pea` elsewhere.
+
+**R3b - Native standalone runtime (core unfreeze decision required):** replace
+the bundled Python runtime with a native PeaLang runtime and single-binary
+compiler. This is the boundary between a packaged DSL and a language people can
+adopt on its own.
+
+Check: a single native `pea` binary runs a PeaLang program with no Python
+runtime bundled or installed.
 
 ### R4 - Python bridge
 
@@ -113,12 +125,13 @@ evidence.
 
 ## Sequencing
 
-R1-R2 can proceed under the current freeze. R3 is the explicit unfreeze gate.
-R4-R7 are parallel bridge programs after R3. R8-R12 follow and converge on one
+R1-R3a can proceed under the current freeze. R3b is the explicit unfreeze gate.
+R4-R7 are parallel bridge programs after R3b. R8-R12 follow and converge on one
 runnable, adoptable language.
 
 ## Definition of done
 
 A new user downloads one artifact, writes one PeaLang file, and runs workloads
 that previously required Python, Java, TypeScript, or Rust — with none of
-those languages installed.
+those languages installed. R3a already satisfies the no-install part by
+bundling Python; R3b removes the bundled runtime.

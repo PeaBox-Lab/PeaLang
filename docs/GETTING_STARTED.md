@@ -40,6 +40,18 @@ pealang run examples/getting_started/hello.pea
 
 Expected output includes: `Hello from PeaLang!` and `x + 1 = 6`.
 
+### Optional: build a single-file launcher
+
+If you want one executable that needs no Python install on the target machine:
+
+```bash
+pip install PyInstaller==6.11.1
+python scripts/build_standalone.py
+./build/standalone/pea run examples/getting_started/hello.pea
+```
+
+On Windows use `build\standalone\pea.exe`. See `docs/STANDALONE.md` for details.
+
 ## 4. Aggregate project health
 
 ```bash
