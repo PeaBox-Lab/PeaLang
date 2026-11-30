@@ -1,0 +1,28 @@
+let xs = [10, 20, 30]
+let total = 0
+for x in xs {
+    total = total + x
+    print x
+}
+print total
+
+for x in [1, 2, 3] {
+    if x == 2 { continue }
+    print x
+}
+
+for x in [1, 2, 3] {
+    if x == 2 { break }
+    print x
+}
+
+let d = {"a": 1, "b": 2}
+for k in d {
+    print k
+}
+for v in d {
+    print d[v]
+}
+for c in "ab" {
+    print c
+}

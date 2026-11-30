@@ -138,6 +138,15 @@ complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_call_prototype.py`.
 
+**R3b-4 - Private iterator/for-loop prototype (done here):** add an
+underscore-prefixed lowering prototype for `ITER`, `ITER_NEXT`, and
+`CLOSE_ITER`. It compares the standard VM and the private prototype on list,
+dict, and ASCII string sources plus `break`/`continue` cleanup. It produces no
+native binary and does not change the public native backend, API snapshot,
+versions, or frozen digest. R3b is not complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_iterator_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python
