@@ -53,6 +53,13 @@ jobs:
             --source examples/native/iterators.pea \
             --evidence reports/native-r3b/iterators-iter.json
 
+      - name: Verify the private string-throw/catch prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_throw_prototype.py \
+            --source examples/native/exceptions.pea \
+            --evidence reports/native-r3b/exceptions-throw.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -60,6 +67,7 @@ jobs:
             tests/test_native_collection_prototype_r3b.py \
             tests/test_native_call_prototype_r3b.py \
             tests/test_native_iterator_prototype_r3b.py \
+            tests/test_native_throw_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

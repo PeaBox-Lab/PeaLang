@@ -147,6 +147,17 @@ versions, or frozen digest. R3b is not complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_iterator_prototype.py`.
 
+**R3b-5 - Private string-throw prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level string-constant
+`RAISE` with untyped, unbound `PUSH_HANDLER`/`POP_HANDLER` catch control flow.
+It checks real VM parity for thrown-string/catch output and handler cleanup.
+It produces no native binary, does not model structured error values, typed
+catch, or `finally`, and does not change the public native backend, API
+snapshot, versions, or frozen digest. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_throw_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

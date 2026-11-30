@@ -1,0 +1,14 @@
+print "start"
+try {
+    print "try"
+} catch {
+    print "wrong"
+}
+try {
+    print "before"
+    throw "boom"
+    print "unreachable"
+} catch {
+    print "caught"
+}
+print "done"
