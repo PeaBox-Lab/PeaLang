@@ -43,6 +43,15 @@ Check: `python scripts/build_release_bundle.py --outdir dist/release-r2` then
 `python scripts/verify_release_bundle.py dist/release-r2`. See
 `docs/RELEASE_BUNDLE.md`.
 
+**R2b - One-command local start (done here):** `start.bat` for Windows and
+`start.sh` for Linux/macOS create `.venv`, install the tracked wheel (or fall
+back to source), and forward arguments to `pea`.
+No new CLI command or language surface is added.
+
+Check: `start.bat run examples\getting_started\hello.pea` on Windows or
+`./start.sh run examples/getting_started/hello.pea` elsewhere. See
+`docs/LOCAL_START.md`.
+
 Remaining publication work: real PyPI/npm/Maven/container credentials, a pushed
 release tag, retained post-install evidence, and `pea doctor` output from a
 clean machine. GA stays `NO-GO`.

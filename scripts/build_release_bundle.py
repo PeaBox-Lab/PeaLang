@@ -44,8 +44,9 @@ from pealang import __version__ as VERSION  # noqa: E402
 DEFAULT_EPOCH = '1700000000'  # 2023-11-14, safely after ZIP's 1980 minimum
 WHEEL_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 GENERATED_PARTS = {
-    '.git', '.pytest_cache', '.pea_test_index', '__pycache__', 'build',
-    'dist', 'extension-lifecycle', 'marketplace-storage', 'reports',
+    '.git', '.pytest_cache', '.pea_test_index', '.venv', '__pycache__',
+    'build', 'dist', 'extension-lifecycle', 'marketplace-storage',
+    'node_modules', 'reports',
 }
 
 

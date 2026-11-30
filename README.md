@@ -207,6 +207,21 @@ The target is:
 
 PeaLang requires Python 3.10 or newer.
 
+### Fastest start from a clone
+
+Windows:
+
+    start.bat
+    start.bat run examples\getting_started\hello.pea
+
+Linux/macOS:
+
+    ./start.sh
+    ./start.sh run examples/getting_started/hello.pea
+
+The scripts create `.venv`, install the tracked wheel (or source fallback), and
+forward all remaining arguments to `pea`. See `docs/LOCAL_START.md`.
+
 ### Install from source
 
 Clone the repository:

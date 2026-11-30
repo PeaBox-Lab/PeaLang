@@ -15,6 +15,23 @@ self-contained — no documentation beyond this file is required.
 
 ## 1. Install PeaLang
 
+Fastest from a clone:
+
+```bat
+start.bat                                      :: Windows
+start.bat run examples\getting_started\hello.pea
+```
+
+```sh
+./start.sh                                     # Linux/macOS
+./start.sh run examples/getting_started/hello.pea
+```
+
+Both scripts create `.venv`, install the tracked wheel (or source fallback), and
+forward arguments to `pea`. See `docs/LOCAL_START.md`.
+
+Manual install:
+
 ```bash
 pip install -e .
 ```
