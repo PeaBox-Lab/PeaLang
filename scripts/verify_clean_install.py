@@ -164,6 +164,16 @@ def main(argv: list[str] | None = None) -> int:
                 'stdout': '',
                 'stderr': 'installed pea console script was not found',
             }
+        alias = venv / ('Scripts/pe.exe' if os.name == 'nt' else 'bin/pe')
+        if alias.is_file():
+            alias_record = run_command([str(alias), '--help'], work)
+        else:
+            alias_record = {
+                'argv': [scrub(str(alias), work), '--help'],
+                'returncode': 127,
+                'stdout': '',
+                'stderr': 'installed pe console script was not found',
+            }
 
         doctor_ok, doctor_report = check_doctor(doctor_record)
         checks = {
@@ -171,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
             'pip_install': pip_record['returncode'] == 0,
             'module_help': check_help(help_record),
             'console_script': check_help(console_record),
+            'pe_alias': check_help(alias_record),
             'doctor': doctor_ok,
             'hello_program': check_hello(hello_record),
         }
@@ -200,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
                 'pip_install': pip_record,
                 'module_help': help_record,
                 'console_script': console_record,
+                'pe_alias': alias_record,
                 'doctor': doctor_record,
                 'hello_program': hello_record,
             },

@@ -81,8 +81,9 @@ def test_retained_evidence_is_genuine_and_scoped():
         assert all(payload['checks'].values())
         assert set(payload['commands']) == {
             'venv', 'pip_install', 'module_help', 'console_script',
-            'doctor', 'hello_program',
+            'pe_alias', 'doctor', 'hello_program',
         }
+        assert payload['checks']['pe_alias'] is True
         assert payload['doctor_report']['pealang'] == VERSION
 
 

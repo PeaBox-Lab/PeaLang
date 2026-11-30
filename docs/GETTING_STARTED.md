@@ -49,6 +49,10 @@ You can also evaluate a snippet directly:
 pea eval -e 'print 1 + 2'
 ```
 
+Run `pea` with no arguments for the interactive REPL. Type `help` or `?` to see
+commands, `help variables` for a language topic, and `exit` to leave. See
+`docs/REPL_GUIDE.md`.
+
 ## 3. Quick sanity check — run a source file
 
 ```bash

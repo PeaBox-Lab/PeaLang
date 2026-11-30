@@ -20,7 +20,8 @@ The script:
 1. creates a fresh virtual environment;
 2. installs `dist/pealang-<version>-py3-none-any.whl`;
 3. runs `python -m pealang.cli --help`;
-4. runs the installed `pea` console script with `--help`;
+4. runs the installed `pea` console script and the `pe` short alias with
+   `--help`;
 5. parses `pea doctor` and requires the correct version plus the required
    `cryptography` dependency;
 6. runs `examples/getting_started/hello.pea` and checks the real output.

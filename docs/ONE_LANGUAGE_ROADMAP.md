@@ -62,6 +62,16 @@ claim.
 Check: `python scripts/verify_clean_install.py`. See
 `docs/CLEAN_INSTALL_EVIDENCE.md`.
 
+**R2d - First-contact help UX (done here):** review of the reported first-run
+transcript found that `help` and `?` were silently treated as language
+expressions in the REPL while the banner only mentioned `:help`. The REPL now
+accepts `help`, `?`, and `help <topic>`, echoes expression results, and explains
+shell commands in its help text. A `pe` console alias is added for the short
+form users tried. This changes presentation only, not language or public API.
+
+Check: pipe `help`, `?`, `help variables`, `print 1 + 2`, and `exit` into `pea`,
+then run `pe --help`. See `docs/REPL_GUIDE.md`.
+
 Remaining publication work: real PyPI/npm/Maven/container credentials, a pushed
 release tag, retained post-install evidence, and `pea doctor` output from a
 clean machine. GA stays `NO-GO`.

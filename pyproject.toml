@@ -13,6 +13,7 @@ dependencies=["cryptography>=42", "tomli>=2.0; python_version < '3.11'"]
 pea-ml = "pealang.mlops_portable:cli"
 pea-serve = "pealang.mlops_portable:serving_cli"
 pea="pealang.cli:main"
+pe="pealang.cli:main"
 pealang="pealang.cli:main"
 [tool.pytest.ini_options]
 testpaths=["tests"]

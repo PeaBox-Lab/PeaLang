@@ -254,6 +254,10 @@ or:
 
     pealang --help
 
+`pe` is a short alias, so `pe --help` works too. Running `pea` with no arguments
+opens the interactive REPL; type `help` or `?` there for commands. See
+`docs/REPL_GUIDE.md`.
+
 ### Install the wheel
 
 If you have the current wheel:

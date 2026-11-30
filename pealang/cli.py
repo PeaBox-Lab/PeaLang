@@ -25,9 +25,69 @@ def _print_error(e):
         print(f"Error: {e}", file=sys.stderr)
 
 
+_REPL_HELP = '''PeaLang REPL
+  help, ?, :help          show this help
+  help <topic>            show a language topic (for example: help variables)
+  :vars                   list variables in this session
+  :clear                  reset this session
+  exit, quit              leave the REPL
+
+Try it
+  print 1 + 2
+  let x = 5
+  x * 2
+  help cli
+
+From the shell
+  pea run FILE.pea        run a program
+  pea quickstart          first-run guide
+  pea help <topic>        the same language topics
+'''
+
+
+def _repl_meta(line):
+    """Return (action, topic) for REPL-only commands, otherwise None.
+
+    Calls with parentheses, such as help() and help("match"), stay in the
+    language so the builtin help function still works as documented.
+    """
+    text=line.strip()
+    if not text or '(' in text:return None
+    if text in ('help',':help','?',':?'):return 'help',None
+    if text.startswith(':help '):
+        topic=text[len(':help '):].strip().strip('"\'')
+        return ('topic',topic) if topic else ('help',None)
+    if text.startswith('help '):
+        topic=text[len('help '):].strip().strip('"\'')
+        return ('topic',topic) if topic else ('help',None)
+    if text.startswith('?'):
+        topic=text[1:].strip().strip('"\'')
+        return ('topic',topic) if topic else ('help',None)
+    if text==':vars':return 'vars',None
+    if text==':clear':return 'clear',None
+    return None
+
+
+def _repl_help_text():
+    """Return the concise REPL help shown by help, ?, and :help."""
+    return _REPL_HELP
+
+
+def _repl_run_source(source,vm):
+    from .ast_nodes import ExprStmt
+    from .runtime import compile_source
+    try:
+        program=compile_source(source,'<repl>')
+        echo=bool(program.statements) and isinstance(program.statements[-1],ExprStmt)
+        result=vm.run(program,'<repl>')
+        if echo and result is not None:print(vm.stringify(result))
+    except PeaError as e:_print_error(e)
+
+
 def repl():
 
-    print(f'PeaLang {__version__} - type :help for help or exit to quit');vm=Interpreter();buf=''
+    print(f'PeaLang {__version__} interactive REPL - type help or ? for commands, exit to quit')
+    vm=Interpreter();buf=''
 
     while True:
 
@@ -35,23 +95,45 @@ def repl():
 
         except (EOFError,KeyboardInterrupt):print();break
 
-        if line.strip() in ('exit','quit') and not buf:break
+        if buf:
 
-        if line.strip()==':help' and not buf:print(':help  :vars  :clear  exit');continue
+            buf+=line+'\n'
 
-        if line.strip()==':clear' and not buf:vm=Interpreter();print('State cleared.');continue
+            if buf.count('{')>buf.count('}'):continue
 
-        if line.strip()==':vars' and not buf:print(', '.join(sorted(k for k in vm.global_env.values if not k.startswith('_'))));continue
+            _repl_run_source(buf,vm);buf='';continue
 
-        buf+=line+'\n'
+        if line.strip() in ('exit','quit'):break
+
+        meta=_repl_meta(line)
+
+        if meta:
+
+            action,topic=meta
+
+            if action=='help':print(_REPL_HELP)
+
+            elif action=='topic':
+
+                from .help import help as pea_help
+
+                print(pea_help(topic))
+
+            elif action=='vars':
+
+                names=sorted(k for k in vm.global_env.values if not k.startswith('_'))
+
+                print(', '.join(names) if names else '(none)')
+
+            elif action=='clear':vm=Interpreter();print('State cleared.')
+
+            continue
+
+        buf=line+'\n'
 
         if buf.count('{')>buf.count('}'):continue
 
-        try:execute(buf,interpreter=vm,source_name='<repl>')
-
-        except PeaError as e:_print_error(e)
-
-        buf=''
+        _repl_run_source(buf,vm);buf=''
 
 def run_file(path,allow_process=False):
 
