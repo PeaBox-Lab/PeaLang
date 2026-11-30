@@ -52,6 +52,16 @@ Check: `start.bat run examples\getting_started\hello.pea` on Windows or
 `./start.sh run examples/getting_started/hello.pea` elsewhere. See
 `docs/LOCAL_START.md`.
 
+**R2c - Isolated clean-install evidence (done here):** refresh the tracked
+wheel so it matches current source, then install it in a fresh virtual
+environment and retain real command output from the module CLI, console script,
+`pea doctor`, and a runnable example. CI repeats this across OS/Python versions.
+This is isolated-environment evidence, not a public-index or clean-machine
+claim.
+
+Check: `python scripts/verify_clean_install.py`. See
+`docs/CLEAN_INSTALL_EVIDENCE.md`.
+
 Remaining publication work: real PyPI/npm/Maven/container credentials, a pushed
 release tag, retained post-install evidence, and `pea doctor` output from a
 clean machine. GA stays `NO-GO`.

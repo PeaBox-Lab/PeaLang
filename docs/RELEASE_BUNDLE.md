@@ -70,6 +70,9 @@ bundle to a GitHub Release.
   Maven, container-registry, or GitHub Release artifact is claimed.
 - SDK and container publication still need validated artifacts, registry
   credentials, and retained clean-machine evidence.
+- Isolated clean-venv install evidence is recorded in
+  `release-evidence/1.0/install/`; it is not a public-index or clean-machine
+  claim. See `docs/CLEAN_INSTALL_EVIDENCE.md`.
 - `pip install pealang==<version>` from a public index and `pea doctor` on a
   clean machine remain forward evidence tasks.
 - GA remains `NO-GO` until genuine retained evidence and named approvals exist.

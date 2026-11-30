@@ -5,6 +5,8 @@ Current release: 5.33.0.
 Status: **NO-GO until populated with genuine verified evidence**.
 
 - [ ] Real CI matrix and pytest reports retained.
+- [ ] Public-index clean-machine install plus `pea doctor` retained (isolated
+      clean-venv evidence is necessary but not sufficient).
 - [ ] Strict validator runs with empty discovery return FAIL, not PASS.
 - [ ] Scanner reports retained.
 - [ ] Signed wheel, sdist, container, SBOM, provenance, and reproducibility
