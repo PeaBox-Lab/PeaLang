@@ -118,6 +118,17 @@ example still fall back to the Python VM. R3b is not complete. See
 Check: `python -m pip install ziglang==0.13.0`, then
 `python scripts/build_native_binary.py`.
 
+**R3b-2 - Private collection/index prototype (done here):** add an
+underscore-prefixed lowering prototype for `LIST`, `DICT`, `GET_INDEX`,
+`GET_PROPERTY`, `SET_INDEX`, and `SET_PROPERTY`. It builds a real Python-free
+binary from a private C emitter with pinned `ziglang==0.13.0`, compares output
+with the Python VM, and rejects binaries with Python runtime markers. The public
+native path continues to fall back to the VM for these programs; no public API,
+version, or freeze surface changes. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python scripts/build_native_collection_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

@@ -63,17 +63,51 @@ incomplete, or unsuitable for release. No approval or GA claim is created here.
 Unsupported programs fail closed: the script removes stale binary and evidence
 files and reports `status: FAIL` with `reason: unsupported-native-subset`.
 
+## R3b-2: private collection/index prototype
+
+R3b-2 adds `pealang/_r3b_collection_prototype.py`, a private module that is not
+in the public API snapshot or any analysis namespace. It lowers `LIST`, `DICT`,
+`GET_INDEX`, `GET_PROPERTY`, `SET_INDEX`, and `SET_PROPERTY` into a separate
+`pea-native-collection-prototype-v1` IR, checks Python VM parity, and emits a
+private C source artifact. The public native path continues to fall back to the
+VM for these programs; no public backend version, `NATIVE_FORMAT`, snapshot, or
+frozen digest changed.
+
+Build the real prototype binary:
+
+```bash
+python scripts/build_native_collection_prototype.py
+```
+
+The builder compiles `examples/native/collections.pea` with `ziglang==0.13.0`,
+runs it with an empty `PATH`, and compares its output to the Python VM. It writes
+`reports/native-r3b/collections-native.json` only when the private parity check,
+native parity check, and Python-marker scan all pass. The evidence says:
+
+- `status: PASS` only after a real build and run;
+- `native_status: COLLECTION-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `public_native.public_runtime_mode: "vm"`;
+- `native_execution_environment.PATH: ""`;
+- `python_marker_scan.markers: []`.
+
+Unsupported programs and non-dict property access fail closed. The prototype
+remains private and incomplete: calls, imports, exceptions, iterators, async,
+resource scopes, and stdlib bindings are still outside it.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
-Windows, and macOS with `ziglang==0.13.0`, builds the subset binary, runs the
-tests, and uploads the binary and evidence. It does not publish or sign
-anything.
+Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
+private collection prototype binary, runs the tests, and uploads the binaries
+and evidence. It does not publish or sign anything.
 
 ## What remains before R3b is complete
 
-- full bytecode coverage: calls, closures, imports, exceptions, iterators,
-  object/index operations, async, resource scopes, and stdlib bindings;
+- full public bytecode coverage: calls, closures, imports, exceptions,
+  iterators, async, resource scopes, and stdlib bindings. Collection/index
+  operations are privately prototyped in R3b-2 but are not public native yet;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;
