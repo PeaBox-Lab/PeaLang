@@ -1,0 +1,44 @@
+name: native r3b subset build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pinned runtime and compiler
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . ziglang==0.13.0 pytest==9.2.0
+
+      - name: Build and run the subset native binary
+        shell: bash
+        run: |
+          python scripts/build_native_binary.py \
+            --source examples/native/loop.pea \
+            --output build/native-r3b/loop \
+            --evidence reports/native-r3b/loop-native.json
+
+      - name: Run R3b subset tests
+        run: python -m pytest tests/test_native_binary_r3b.py -q
+
+      - name: Upload native subset evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-r3b-${{ matrix.os }}
+          path: |
+            build/native-r3b
+            reports/native-r3b
+          if-no-files-found: error

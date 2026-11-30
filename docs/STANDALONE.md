@@ -51,6 +51,8 @@ required by the OS.
 
 ## Roadmap position
 
-This is **R3a** in `docs/ONE_LANGUAGE_ROADMAP.md`. **R3b** — a native runtime
-with no bundled Python — requires an explicit unfreeze of the frozen 3.0 core
-and is not implemented here.
+This is **R3a** in `docs/ONE_LANGUAGE_ROADMAP.md`. The **R3b** core unfreeze was
+granted by the user on 2026-11-30. The PyInstaller launcher described here
+still contains Python and is not the native runtime. **R3b-1** builds a separate
+subset native binary at `build/native-r3b/`; see `docs/NATIVE_R3B.md`. The full
+native runtime is not implemented here.

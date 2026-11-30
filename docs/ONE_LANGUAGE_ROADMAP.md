@@ -104,6 +104,20 @@ adopt on its own.
 Check: a single native `pea` binary runs a PeaLang program with no Python
 runtime bundled or installed.
 
+Core unfreeze decision: granted by the user on 2026-11-30. It permits R3b work
+to change the 3.0 core when a phase needs to. This phase deliberately leaves the
+frozen digest, public API snapshot, `SECTIONS`, and release metrics unchanged.
+
+**R3b-1 - Native subset executable (done here):** compile the existing native IR
+C emitter with pinned `ziglang==0.13.0` into a real executable, run it, compare
+its output with the Python VM, and reject binaries containing Python runtime
+markers. This is a subset: calls, imports, modules, and the current `hello.pea`
+example still fall back to the Python VM. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python -m pip install ziglang==0.13.0`, then
+`python scripts/build_native_binary.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python
