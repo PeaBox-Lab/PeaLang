@@ -182,6 +182,18 @@ See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_resource_scope_prototype.py`.
 
+**R3b-8 - Private scalar-bindings prototype (done here):** add an
+underscore-prefixed lowering prototype for the six scalar VM host builtins
+`len`, `str`, `int`, `number`, `upper`, and `lower`. It reuses the compiled
+`LOAD`/`CALL` shape and checks real VM parity for output and result with strict
+type, arity, and call-shape validation. It produces no native binary, rejects
+collections, strings parsed as numbers, non-ASCII text, unknown builtins,
+nested host calls, aliasing, and bare callable exposure, and does not change the
+public native backend, API snapshot, versions, or frozen digest. R3b is not
+complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_scalar_bindings_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

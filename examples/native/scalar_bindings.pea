@@ -1,0 +1,7 @@
+print len("Pea")
+print str(12)
+print str(true)
+print int(3.9)
+print number(7)
+print upper("pea")
+print lower("PEA")

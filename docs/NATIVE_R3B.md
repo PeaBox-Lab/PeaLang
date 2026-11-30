@@ -255,13 +255,49 @@ iterators, imports, async, the `scopes` host namespace, duplicate active scope
 names, and printing resource objects remain outside this prototype. The public
 native path still falls back to the VM for `using` programs.
 
+## R3b-8: private scalar-binding prototype
+
+R3b-8 adds `pealang/_r3b_scalar_bindings_prototype.py`, a private module that
+lowers module-level one-argument calls to the six scalar VM host builtins
+`len`, `str`, `int`, `number`, `upper`, and `lower` into
+`pea-native-scalar-bindings-prototype-v1`. It is not in the public API snapshot
+or any analysis namespace. This phase produces no native binary. It mirrors the
+VM's builtin injection and `CALL` dispatch, but admits only statically known
+scalar operands, arity `1`, and a `LOAD`/operand/`CALL` shape with no nested
+host calls.
+
+Run the check:
+
+```bash
+python scripts/verify_native_scalar_bindings_prototype.py
+```
+
+It executes `examples/native/scalar_bindings.pea` on both runtimes and writes
+`reports/native-r3b/scalar-bindings-call.json` only when output and result match.
+The evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: SCALAR-BINDINGS-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Collections, iterators, exceptions, handlers, scopes, imports, async, branches,
+binary operations, user functions, collection arguments, string-to-number
+parsing, non-ASCII text, non-finite floats, unknown builtins, nested host calls,
+bare callable exposure, callable aliasing, and wrong arity remain outside this
+prototype. The public native path still falls back to the VM for builtin-call
+programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
-throw, structured-error, and resource-scope prototypes, runs the tests, and
-uploads the binaries and evidence. It does not publish or sign anything.
+throw, structured-error, resource-scope, and scalar-binding prototypes, runs
+the tests, and uploads the binaries and evidence. It does not publish or sign
+anything.
 
 ## What remains before R3b is complete
 
