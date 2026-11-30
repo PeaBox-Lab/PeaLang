@@ -72,6 +72,15 @@ form users tried. This changes presentation only, not language or public API.
 Check: pipe `help`, `?`, `help variables`, `print 1 + 2`, and `exit` into `pea`,
 then run `pe --help`. See `docs/REPL_GUIDE.md`.
 
+**R2e - Operational evidence assembly (done here):** add a fail-closed pipeline
+that maps retained CI, scanner, install, and release-bundle artifacts into the
+seven pinned capability gates, hashes every source, runs offline/upgrade/rollback
+install scenarios, and records an honest `GA_DECISION.json`. It never creates a
+PASS record or approval. See `docs/OPERATIONAL_EVIDENCE.md`.
+
+Check: `python scripts/collect_operational_evidence.py --spec release-evidence/1.0/EVIDENCE_SPEC.template.json --outdir release-evidence/1.0/collected --allow-missing`, then
+`python scripts/check_operational_evidence.py --outdir release-evidence/1.0/collected --index release-evidence/1.0/collected/EVIDENCE_INDEX.json --strict`.
+
 Remaining publication work: real PyPI/npm/Maven/container credentials, a pushed
 release tag, retained post-install evidence, and `pea doctor` output from a
 clean machine. GA stays `NO-GO`.

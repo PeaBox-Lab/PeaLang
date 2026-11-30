@@ -20,3 +20,9 @@ out.txt
 
 extension-lifecycle/
 marketplace-storage/
+
+# Generated operational evidence (uploaded by CI, not committed locally)
+release-evidence/1.0/collected/
+release-evidence/1.0/packaging/bundle/
+previous-release/
+staging/

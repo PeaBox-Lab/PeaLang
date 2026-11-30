@@ -1,0 +1,27 @@
+{
+  "format": "pealang-ga-dossier-v1",
+  "version": "5.33.0",
+  "policy": "template only; every section is false until real external evidence and named approvals are supplied",
+  "audit_closure": {
+    "passed": false,
+    "reason": "independent security review and critical/high closure not supplied"
+  },
+  "final_gate": {
+    "passed": false,
+    "reason": "pre-1.0 evidence inventory is incomplete"
+  },
+  "approval_requirements": [
+    "release-owner",
+    "security-owner",
+    "operations-owner"
+  ],
+  "final_sections": {
+    "rehearsal98": {"passed": false, "reason": "not supplied"},
+    "closure": {"passed": false, "reason": "not supplied"},
+    "documentation": {"passed": false, "reason": "not supplied"},
+    "artifacts": {"passed": false, "reason": "not supplied"},
+    "security": {"passed": false, "reason": "not supplied"},
+    "compatibility": {"passed": false, "reason": "not supplied"},
+    "operations": {"passed": false, "reason": "not supplied"}
+  }
+}
