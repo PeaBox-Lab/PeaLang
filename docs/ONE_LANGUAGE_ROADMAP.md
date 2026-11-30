@@ -158,6 +158,18 @@ snapshot, versions, or frozen digest. R3b is not complete. See
 
 Check: `python scripts/verify_native_throw_prototype.py`.
 
+**R3b-6 - Private structured-error prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level `error(...)` values with
+typed or untyped catch binding and stable-field reads. It reuses the real
+`build_error`, `error_value_from_raw`, and `matches_error` helpers and checks
+real VM parity for output, result, and handler cleanup. It produces no native
+binary, does not model `finally`, rethrow, nested handlers, full record output,
+or non-stable error fields, and does not change the public native backend, API
+snapshot, versions, or frozen digest. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_structured_error_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

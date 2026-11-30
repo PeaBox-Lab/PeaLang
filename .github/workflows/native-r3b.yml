@@ -60,6 +60,13 @@ jobs:
             --source examples/native/exceptions.pea \
             --evidence reports/native-r3b/exceptions-throw.json
 
+      - name: Verify the private structured-error/catch prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_structured_error_prototype.py \
+            --source examples/native/structured_errors.pea \
+            --evidence reports/native-r3b/structured-errors-error.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -68,6 +75,7 @@ jobs:
             tests/test_native_call_prototype_r3b.py \
             tests/test_native_iterator_prototype_r3b.py \
             tests/test_native_throw_prototype_r3b.py \
+            tests/test_native_structured_error_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

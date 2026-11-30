@@ -1,0 +1,10 @@
+print "start"
+try {
+    throw error("TypeError", "outer", "E_OUT", error("ValueError", "inner", "E_IN"))
+} catch Exception e {
+    print e["kind"]
+    print e["cause"]["kind"]
+    print e["code"]
+    print e["message"]
+}
+print "done"
