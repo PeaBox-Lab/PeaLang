@@ -67,6 +67,13 @@ jobs:
             --source examples/native/structured_errors.pea \
             --evidence reports/native-r3b/structured-errors-error.json
 
+      - name: Verify the private normal-exit resource-scope prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_resource_scope_prototype.py \
+            --source examples/native/resource_scopes.pea \
+            --evidence reports/native-r3b/resource-scopes-using.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -76,6 +83,7 @@ jobs:
             tests/test_native_iterator_prototype_r3b.py \
             tests/test_native_throw_prototype_r3b.py \
             tests/test_native_structured_error_prototype_r3b.py \
+            tests/test_native_resource_scope_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

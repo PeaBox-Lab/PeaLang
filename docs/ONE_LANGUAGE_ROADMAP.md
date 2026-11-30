@@ -170,6 +170,18 @@ snapshot, versions, or frozen digest. R3b is not complete. See
 
 Check: `python scripts/verify_native_structured_error_prototype.py`.
 
+**R3b-7 - Private resource-scope prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level, straight-line `using`
+blocks that compile to `SCOPE_ENTER`/`SCOPE_EXIT`. It reuses the real
+`ResourceScopeManager` and checks real VM parity for output, result, LIFO scope
+history, and cleanup logs. It produces no native binary, does not model branches
+out of scopes, exception unwinding, `finally`, calls, collections, iterators,
+imports, async, or the `scopes` host namespace, and does not change the public
+native backend, API snapshot, versions, or frozen digest. R3b is not complete.
+See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_resource_scope_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

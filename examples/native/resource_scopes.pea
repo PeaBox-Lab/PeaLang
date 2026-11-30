@@ -1,0 +1,9 @@
+print "start"
+using outer_res = outer {
+    print "outer-in"
+    using inner_res = inner {
+        print "inner-in"
+    }
+    print "outer-after"
+}
+print "done"

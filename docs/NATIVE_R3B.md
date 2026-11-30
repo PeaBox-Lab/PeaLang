@@ -222,22 +222,56 @@ imports, async, resource scopes, and stdlib bindings remain outside this
 prototype. The public native path still falls back to the VM for structured
 exception programs.
 
+## R3b-7: private normal-exit resource-scope prototype
+
+R3b-7 adds `pealang/_r3b_resource_scope_prototype.py`, a private module that
+lowers module-level, straight-line `using` blocks into
+`pea-native-resource-scope-prototype-v1`. It is not in the public API snapshot
+or any analysis namespace. This phase produces no native binary. It reuses the
+real `ResourceScopeManager` and `dispose` helpers, and runs both the standard VM
+and the private prototype with fresh deterministic resource objects.
+
+Run the check:
+
+```bash
+python scripts/verify_native_resource_scope_prototype.py
+```
+
+It executes `examples/native/resource_scopes.pea` on both runtimes and writes
+`reports/native-r3b/resource-scopes-using.json` only when output, result, scope
+history, and cleanup logs match. The evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: SCOPE-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `scope_cleanup.active: []`;
+- `scope_cleanup.dispose_log: ["close inner", "close outer"]`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Branches out of scopes, exception unwinding, `finally`, calls, collections,
+iterators, imports, async, the `scopes` host namespace, duplicate active scope
+names, and printing resource objects remain outside this prototype. The public
+native path still falls back to the VM for `using` programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
-throw, and structured-error prototypes, runs the tests, and uploads the binaries
-and evidence. It does not publish or sign anything.
+throw, structured-error, and resource-scope prototypes, runs the tests, and
+uploads the binaries and evidence. It does not publish or sign anything.
 
 ## What remains before R3b is complete
 
-- full public bytecode coverage: imports, async, resource scopes, and stdlib
-  bindings. Collection/index operations are privately prototyped in R3b-2,
+- full public bytecode coverage: imports, async, and stdlib bindings.
+  Collection/index operations are privately prototyped in R3b-2,
   calls/closures in R3b-3, iterators/for-loops in R3b-4, plain string
-  throw/catch in R3b-5, and structured errors with typed catch binding in R3b-6,
-  but none are public native yet. `finally` and rethrow remain outside the
-  private exception prototypes;
+  throw/catch in R3b-5, structured errors with typed catch binding in R3b-6,
+  and normal-exit resource scopes in R3b-7, but none are public native yet.
+  `finally`, rethrow, and exceptional scope unwinding remain outside the private
+  exception and scope prototypes;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;
