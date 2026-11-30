@@ -96,18 +96,49 @@ Unsupported programs and non-dict property access fail closed. The prototype
 remains private and incomplete: calls, imports, exceptions, iterators, async,
 resource scopes, and stdlib bindings are still outside it.
 
+## R3b-3: private call/return prototype
+
+R3b-3 adds `pealang/_r3b_call_prototype.py`, a private module that lowers
+`FUNCTION`, `CALL`, and `RETURN` into `pea-native-call-prototype-v1`. It is not
+in the public API snapshot or any analysis namespace. This phase produces
+no native binary. It checks the standard VM and the private prototype on
+recursion, literal defaults, and closure capture before writing evidence.
+
+Run the check:
+
+```bash
+python scripts/verify_native_call_prototype.py
+```
+
+It executes `examples/native/calls.pea` on both runtimes and writes
+`reports/native-r3b/calls-call.json` only when output and result match. The
+evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: CALL-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Host calls, imports, exceptions, iterators, async, resource scopes, and stdlib
+bindings remain outside this prototype. The public native path still falls back
+to the VM for function programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
-private collection prototype binary, runs the tests, and uploads the binaries
-and evidence. It does not publish or sign anything.
+private collection prototype binary, verifies the private call prototype, runs
+the tests, and uploads the binaries and evidence. It does not publish or sign
+anything.
 
 ## What remains before R3b is complete
 
-- full public bytecode coverage: calls, closures, imports, exceptions,
-  iterators, async, resource scopes, and stdlib bindings. Collection/index
-  operations are privately prototyped in R3b-2 but are not public native yet;
+- full public bytecode coverage: imports, exceptions, iterators, async,
+  resource scopes, and stdlib bindings. Collection/index operations are
+  privately prototyped in R3b-2, and calls/closures in R3b-3, but none are
+  public native yet;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

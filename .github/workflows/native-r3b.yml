@@ -1,4 +1,4 @@
-name: native r3b subset and collection prototype build
+name: native r3b subset and prototype checks
 
 on:
   workflow_dispatch:
@@ -39,11 +39,19 @@ jobs:
             --output build/native-r3b/collections \
             --evidence reports/native-r3b/collections-native.json
 
+      - name: Verify the private call/return prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_call_prototype.py \
+            --source examples/native/calls.pea \
+            --evidence reports/native-r3b/calls-call.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
             tests/test_native_binary_r3b.py \
             tests/test_native_collection_prototype_r3b.py \
+            tests/test_native_call_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

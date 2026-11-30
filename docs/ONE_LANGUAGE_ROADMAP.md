@@ -129,6 +129,15 @@ version, or freeze surface changes. R3b is not complete. See
 
 Check: `python scripts/build_native_collection_prototype.py`.
 
+**R3b-3 - Private call/return prototype (done here):** add an
+underscore-prefixed lowering prototype for `FUNCTION`, `CALL`, and `RETURN`.
+It compares the standard VM and the private prototype on recursion, literal
+defaults, and closure capture. It produces no native binary and does not change
+the public native backend, API snapshot, versions, or frozen digest. R3b is not
+complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_call_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python
