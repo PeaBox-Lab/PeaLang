@@ -2,7 +2,7 @@ name: OS and Python Matrix
 
 on:
   push:
-    pull_request:
+  pull_request:
 
 permissions:
   contents: read
