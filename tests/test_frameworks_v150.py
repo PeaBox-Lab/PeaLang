@@ -383,7 +383,7 @@ def test_scaffold_k8s_with_hpa_and_ingress():
                        include_hpa=True, include_ingress=True, ingress_host="orders.example.com")
     assert "k8s/orders-hpa.yaml" in out["files"]
     assert "k8s/orders-ingress.yaml" in out["files"]
-    assert "orders.example.com" in out["files"]["k8s/orders-ingress.yaml"]
+    assert "orders.example.com" in out["files"]["k8s/orders-ingress.yaml"]  # lgtm[py/incomplete-url-substring-sanitization]
     assert "minReplicas: 3" in out["files"]["k8s/orders-hpa.yaml"]
     assert "maxReplicas: 20" in out["files"]["k8s/orders-hpa.yaml"]
 
@@ -447,7 +447,7 @@ def test_scaffold_registry_config():
     assert ".docker/config.json" in out["files"]
     assert ".npmrc" in out["files"]
     assert "pea-publish.yml" in out["files"]
-    assert "ghcr.io" in out["files"][".docker/config.json"]
+    assert "ghcr.io" in out["files"][".docker/config.json"]  # lgtm[py/incomplete-url-substring-sanitization]
     assert "registry.pea.dev" in out["files"][".npmrc"]
 
 

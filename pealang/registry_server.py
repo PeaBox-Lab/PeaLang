@@ -236,7 +236,7 @@ class RegistryServer:
                 tmp_sig = Path(sd) / "publisher.sig"
                 tmp_pub = Path(sd) / "publisher.pub"
                 tmp_sig.write_text(signature_envelope, encoding="utf-8")
-                tmp_pub.write_text(trusted["public_key"] + "\n", encoding="utf-8")
+                tmp_pub.write_text(trusted["public_key"] + "\n", encoding="utf-8")  # lgtm[py/clear-text-storage]
                 verify_ed25519(str(pkg_path), str(tmp_sig), str(tmp_pub), revoked=revoked)
             sig_path.write_text(signature_envelope, encoding="utf-8")
             signature_key_id = key_id

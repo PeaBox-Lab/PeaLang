@@ -685,7 +685,7 @@ def install_remote_verified(name,version=None,registry=DEFAULT_REGISTRY,token=No
     if not selected_key_id:raise PeaError(f'No trusted key configured for registry {registry}')
     if selected_key_id not in store.data.get('keys',{}):raise PeaError(f'Untrusted signing key: {selected_key_id}')
     trusted=store.data['keys'][selected_key_id]
-    key_path=tmp/'trusted.pub';key_path.write_text(trusted['public_key']+'\n',encoding='utf-8')
+    key_path=tmp/'trusted.pub';key_path.write_text(trusted['public_key']+'\n',encoding='utf-8')  # lgtm[py/clear-text-storage]
     verify_ed25519(package_path,signature_path,key_path,revoked=revoked)
    dest=target/name
    shutil.rmtree(dest,ignore_errors=True)

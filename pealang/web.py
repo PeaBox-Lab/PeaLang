@@ -356,7 +356,7 @@ class PeaWebApp:
                             return self._apply_cors(error_response("Forbidden", status=403))
                         file_path = Path(directory).resolve() / rel
                         base = Path(directory).resolve()
-                        if not str(file_path.resolve()).startswith(str(base) + os.sep) and file_path.resolve() != base:
+                        if not (str(file_path.resolve()).startswith(str(base) + os.sep) or file_path.resolve() == base):
                             return self._apply_cors(error_response("Forbidden", status=403))
                         try:
                             if file_path.is_file():

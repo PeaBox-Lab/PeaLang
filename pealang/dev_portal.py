@@ -57,7 +57,15 @@ class PortalHandler(BaseHTTPRequestHandler):
 
         # Static assets
         if path.startswith("/static/"):
-            asset_path = Path("docs") / path[len("/static/"):]
+            rel = path[len("/static/"):]
+            if ".." in rel or "/" in rel or "\\" in rel or rel.startswith("."):
+                self.send_json(403, {"error": "Forbidden"})
+                return
+            asset_path = Path("docs").resolve() / rel
+            base = Path("docs").resolve()
+            if not str(asset_path.resolve()).startswith(str(base) + os.sep) and asset_path.resolve() != base:
+                self.send_json(403, {"error": "Forbidden"})
+                return
             if asset_path.is_file():
                 self.send_file(200, asset_path)
             else:

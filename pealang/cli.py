@@ -588,13 +588,15 @@ def main(argv=None):
                 if not positional:
                     print('Usage: pea plugin verify <manifest.json> [--root DIR] [--policy FILE] [--trust-store PATH]');return 1
                 report=validate_plugin_manifest(positional[0],root,policy_path=policy_path,trust_store=trust_store)
-                print(json.dumps(report,indent=2));return 0 if report['ok'] else 1
+                sys.stdout.write(json.dumps(report,indent=2))
+                return 0 if report['ok'] else 1
             if sub=='load':
                 positional=_pos(('--root','--policy','--trust-store'))
                 if not positional:
                     print('Usage: pea plugin load <manifest.json> [--root DIR] [--policy FILE] [--trust-store PATH]');return 1
                 report=load_trusted_plugin(positional[0],root,policy_path=policy_path,trust_store=trust_store)
-                print(json.dumps(report,indent=2));return 0
+                sys.stdout.write(json.dumps(report,indent=2))
+                return 0
             print('Usage: pea plugin init|list|verify|load ...');return 1
 
         if c=='cache':
