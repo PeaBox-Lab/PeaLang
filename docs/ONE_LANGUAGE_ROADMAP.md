@@ -194,6 +194,18 @@ complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_scalar_bindings_prototype.py`.
 
+**R3b-9 - Private import/module prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level `IMPORT`, `EXPORT`, and
+exported scalar property reads through an in-memory loader. It checks real VM
+parity for output, result, and import cache use, performs no filesystem module
+resolution, produces no native binary, and does not model nested imports,
+functions, collections, iterators, exceptions, scopes, async, branches, import
+manifests, or physical resolution. It does not change the public native backend,
+API snapshot, versions, or frozen digest. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_import_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

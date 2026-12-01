@@ -1,0 +1,4 @@
+import "imports_lib.pea" as lib
+import "imports_lib.pea" as again
+print lib.value
+print again.value

@@ -290,14 +290,47 @@ bare callable exposure, callable aliasing, and wrong arity remain outside this
 prototype. The public native path still falls back to the VM for builtin-call
 programs.
 
+## R3b-9: private import/module prototype
+
+R3b-9 adds `pealang/_r3b_import_prototype.py`, a private module that lowers
+module-level `IMPORT`, `EXPORT`, and exported scalar `GET_PROPERTY` reads into
+`pea-native-import-prototype-v1`. It is not in the public API snapshot or any
+analysis namespace. This phase produces no native binary. Child modules are
+supplied through an in-memory loader, so neither runtime performs filesystem
+module resolution. It checks real VM parity for output, result, and import cache
+use before writing evidence.
+
+Run the check:
+
+```bash
+python scripts/verify_native_import_prototype.py
+```
+
+It executes `examples/native/imports.pea` with `examples/native/imports_lib.pea`
+on both runtimes and writes `reports/native-r3b/imports-module.json` only when
+output, result, and loader/cache counts match. The evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: IMPORT-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `candidate.module_loads: 1` for two aliases of the same module;
+- `public_native.public_runtime_mode: "vm"`.
+
+Nested imports, functions, calls, collections, iterators, exceptions, handlers,
+scopes, async, branches, binary operations, import manifests, resolver rules,
+and physical file resolution remain outside this prototype. The public native
+path still falls back to the VM for module programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
-throw, structured-error, resource-scope, and scalar-binding prototypes, runs
-the tests, and uploads the binaries and evidence. It does not publish or sign
-anything.
+throw, structured-error, resource-scope, scalar-binding, and import/module
+prototypes, runs the tests, and uploads the binaries and evidence. It does not
+publish or sign anything.
 
 ## What remains before R3b is complete
 
@@ -305,9 +338,11 @@ anything.
   Collection/index operations are privately prototyped in R3b-2,
   calls/closures in R3b-3, iterators/for-loops in R3b-4, plain string
   throw/catch in R3b-5, structured errors with typed catch binding in R3b-6,
-  and normal-exit resource scopes in R3b-7, but none are public native yet.
+  and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8, and
+  in-memory import/module loading in R3b-9, but none are public native yet.
   `finally`, rethrow, and exceptional scope unwinding remain outside the private
-  exception and scope prototypes;
+  exception and scope prototypes; physical module resolution is outside the
+  private import prototype;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

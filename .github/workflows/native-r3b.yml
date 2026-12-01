@@ -81,6 +81,14 @@ jobs:
             --source examples/native/scalar_bindings.pea \
             --evidence reports/native-r3b/scalar-bindings-call.json
 
+      - name: Verify the private import/module prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_import_prototype.py \
+            --source examples/native/imports.pea \
+            --module-source examples/native/imports_lib.pea \
+            --evidence reports/native-r3b/imports-module.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -92,6 +100,7 @@ jobs:
             tests/test_native_structured_error_prototype_r3b.py \
             tests/test_native_resource_scope_prototype_r3b.py \
             tests/test_native_scalar_bindings_prototype_r3b.py \
+            tests/test_native_import_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence
