@@ -323,14 +323,44 @@ scopes, async, branches, binary operations, import manifests, resolver rules,
 and physical file resolution remain outside this prototype. The public native
 path still falls back to the VM for module programs.
 
+## R3b-10: private append host-call prototype
+
+R3b-10 adds `pealang/_r3b_append_prototype.py`, a private module that lowers
+module-level `append(list, value)` calls into `pea-native-append-prototype-v1`.
+It is not in the public API snapshot or any analysis namespace. This phase
+produces no native binary. It mirrors the VM's `append` builtin --
+`lambda a, x: (a.append(x) or a)` -- and admits only list receivers, exactly two
+arguments, and strict call-shape validation.
+
+Run the check:
+
+```bash
+python scripts/verify_native_append_prototype.py
+```
+
+It executes `examples/native/append.pea` on both runtimes and writes
+`reports/native-r3b/append-module.json` only when output and result match. The
+evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: APPEND-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Other builtins, collection index operations, nested host calls, host-call
+composition, and non-list receivers remain outside this prototype. The public
+native path still falls back to the VM for append programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
-throw, structured-error, resource-scope, scalar-binding, and import/module
-prototypes, runs the tests, and uploads the binaries and evidence. It does not
-publish or sign anything.
+throw, structured-error, resource-scope, scalar-binding, import/module, and
+append prototypes, runs the tests, and uploads the binaries and evidence. It
+does not publish or sign anything.
 
 ## What remains before R3b is complete
 
@@ -338,11 +368,11 @@ publish or sign anything.
   Collection/index operations are privately prototyped in R3b-2,
   calls/closures in R3b-3, iterators/for-loops in R3b-4, plain string
   throw/catch in R3b-5, structured errors with typed catch binding in R3b-6,
-  and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8, and
-  in-memory import/module loading in R3b-9, but none are public native yet.
-  `finally`, rethrow, and exceptional scope unwinding remain outside the private
-  exception and scope prototypes; physical module resolution is outside the
-  private import prototype;
+  and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
+  in-memory import/module loading in R3b-9, and append in R3b-10, but none are
+  public native yet. `finally`, rethrow, and exceptional scope unwinding remain
+  outside the private exception and scope prototypes; physical module resolution
+  is outside the private import prototype;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

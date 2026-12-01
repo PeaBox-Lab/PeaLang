@@ -206,6 +206,16 @@ API snapshot, versions, or frozen digest. R3b is not complete. See
 
 Check: `python scripts/verify_native_import_prototype.py`.
 
+**R3b-10 - Private append host-call prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level `append(list, value)`
+calls into `pea-native-append-prototype-v1`. It mirrors the VM's `append`
+builtin, admits only list receivers with exactly two arguments, checks real VM
+parity for output and result, produces no native binary, and does not change the
+public native backend, API snapshot, versions, or frozen digest. R3b is not
+complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_append_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

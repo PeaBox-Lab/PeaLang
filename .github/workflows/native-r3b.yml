@@ -89,6 +89,13 @@ jobs:
             --module-source examples/native/imports_lib.pea \
             --evidence reports/native-r3b/imports-module.json
 
+      - name: Verify the private append host-call prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_append_prototype.py \
+            --source examples/native/append.pea \
+            --evidence reports/native-r3b/append-module.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -101,6 +108,7 @@ jobs:
             tests/test_native_resource_scope_prototype_r3b.py \
             tests/test_native_scalar_bindings_prototype_r3b.py \
             tests/test_native_import_prototype_r3b.py \
+            tests/test_native_append_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

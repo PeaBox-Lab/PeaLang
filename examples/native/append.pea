@@ -1,0 +1,4 @@
+let xs = [1, 2]
+let y = 3
+append(xs, y)
+print xs
