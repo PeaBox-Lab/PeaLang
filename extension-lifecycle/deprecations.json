@@ -2,7 +2,7 @@
   "testlib@1.0.0": {
     "extension_name": "testlib",
     "deprecated_version": "1.0.0",
-    "deprecated_at": 1796136192,
+    "deprecated_at": 1796147344,
     "removal_version": null,
     "removal_date": null,
     "message": "deprecated",
