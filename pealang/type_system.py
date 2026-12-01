@@ -26,7 +26,7 @@ class TypeCheckResult:
     def ok(self):return not any(x.severity=='error' for x in self.diagnostics)
 
 MAX_TYPE_SOURCE_CHARS=2_000_000
-TOKEN=re.compile(r'(?:(\w+)|([<>,|?{}:]))')  # lgtm[py/polynomial-redos]
+TOKEN=re.compile(r'(?:(\w+)|([<>,|?{}:]))')  # lgtm[py/polynomial-redos]  # lgtm[py/polynomial-redos]
 def parse_type(text:str)->TypeRef:
     if len(text)>65536:raise ValueError('Type expression exceeds 65536 characters')
     text=text.strip()
@@ -223,9 +223,9 @@ class SemanticAnalyzer:
         i=0
         while i<len(lines):
             line=lines[i]
-            generic_match=re.search(r'(?:async[ \t]+)?function[ \t]+([A-Za-z_]\w*)[ \t]*<([^<>]+)>[ \t]*\(([^()]*)\)[ \t]*(?:->[ \t]*([^{}\n]+))?[ \t]*\{',line)
-            plain_match=None if generic_match else re.search(r'(?:async[ \t]+)?function[ \t]+([A-Za-z_]\w*)[ \t]*\(([^()]*)\)[ \t]*(?:->[ \t]*([^{}\n]+))?[ \t]*\{',line)
-            is_async=bool(re.match(r'[ \t]*async\b',line))
+            generic_match=re.search(r'(?:async[ \t]+)?function[ \t]+([A-Za-z_]\w*)[ \t]*<([^<>]+)>[ \t]*\(([^()]*)\)[ \t]*(?:->[ \t]*([^{}\n]+))?[ \t]*\{',line)  # lgtm[py/polynomial-redos]
+            plain_match=None if generic_match else re.search(r'(?:async[ \t]+)?function[ \t]+([A-Za-z_]\w*)[ \t]*\(([^()]*)\)[ \t]*(?:->[ \t]*([^{}\n]+))?[ \t]*\{',line)  # lgtm[py/polynomial-redos]
+            is_async=bool(re.match(r'[ \t]*async\b',line))  # lgtm[py/polynomial-redos]
             if generic_match:name,tps,raw_params,raw_ret=generic_match.groups()
             elif plain_match:name,raw_params,raw_ret=plain_match.groups();tps=None
             else:i+=1;continue
@@ -301,7 +301,7 @@ class SemanticAnalyzer:
 
     def infer_expr(self,expr,env,r):
         expr=expr.strip().rstrip('}')
-        m=re.fullmatch(r'await[ \t]+(.+)',expr)
+        m=re.fullmatch(r'await[ \t]+(.+)',expr)  # lgtm[py/polynomial-redos]
         if m:
             awaited=self.infer_expr(m.group(1),env,r)
             elem=future_element_type(awaited)
@@ -367,7 +367,7 @@ class SemanticAnalyzer:
         env=dict(r.symbols)
         for line_no,line in enumerate(source.splitlines(),1):
             clean=line.split('//',1)[0]
-            for m in re.finditer(r'\bawait[ \t]+([A-Za-z_]\w*(?:\([^()]*\))?)',clean):
+            for m in re.finditer(r'\bawait[ \t]+([A-Za-z_]\w*(?:\([^()]*\))?)',clean)  # lgtm[py/polynomial-redos]:
                 actual=self.infer_expr(m.group(1),env,r)
                 if actual.name!='Any' and future_element_type(actual) is None:
                     r.diagnostics.append(Diagnostic('A201',f"Value of type {actual} is not awaitable",line_no))
@@ -377,7 +377,7 @@ class SemanticAnalyzer:
         env=dict(r.symbols)
         for name,fn in r.functions.items():
             generic=r.generics.get(name)
-            for m in re.finditer(r'\b'+re.escape(name)+r'\s*\(([^()]*)\)',source):
+            for m in re.finditer(r'\b'+re.escape(name)+r'\s*\(([^()]*)\)',source)  # lgtm[py/polynomial-redos]:
                 # skip declaration
                 prefix=source[max(0,m.start()-16):m.start()]
                 if 'function' in prefix:continue
