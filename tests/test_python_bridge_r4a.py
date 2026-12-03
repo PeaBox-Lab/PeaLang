@@ -33,3 +33,15 @@ let m = pyimport("json")
 try { m.loads("bad") } catch e { print e["kind"] }
 """)
     assert out == ['Exception']
+
+
+def test_pyimport_stdlib_roundtrip_and_iter():
+    out, _ = _run("""
+let b = pyimport("builtins")
+let total = 0
+for x in b.range(4) { total = total + x }
+print total
+let p = pyimport("os.path")
+print p.basename("/a/b/c.txt")
+""")
+    assert out == [6, 'c.txt']

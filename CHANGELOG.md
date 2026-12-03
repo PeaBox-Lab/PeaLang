@@ -1,4 +1,9 @@
 # Changelog
+## 5.42.0 - Phase 141: Python interop stdlib coverage (2026-12-03)
+- Expand R4 Python interop coverage with stdlib roundtrip/iteration regressions (builtins range, os.path)
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.42.0
+
 ## 5.41.0 - Phase 140: Python interop exception hardening (2026-12-03)
 - Harden R4a Python interop: map unknown host Python exceptions to PeaLang `Exception` values while preserving original kind in code
 - Add regression coverage for Python exception mapping in `tests/test_python_bridge_r4a.py`

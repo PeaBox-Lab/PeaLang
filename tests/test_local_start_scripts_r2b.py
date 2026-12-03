@@ -96,5 +96,5 @@ def test_release_provenance_excludes_local_virtualenvs():
 
 def test_release_metadata_still_unchanged():
     manifest = json.loads(read('RELEASE_MANIFEST.json'))
-    assert manifest['version'] == '5.41.0'
+    assert manifest['version'] == '5.42.0'
     assert manifest['status'] == 'PASS'
