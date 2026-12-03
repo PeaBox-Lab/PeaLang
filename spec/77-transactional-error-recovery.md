@@ -8,16 +8,17 @@ registry.
 
 ## Transactional rollback
 
-`pealang/error_recovery.py` adds a private `_StateTransaction` undo log and a
-`_transactional` context manager. Callers explicitly snapshot a mapping entry,
+`pealang/error_recovery.py` adds a private `StateTransaction` undo log and a
+`transactional` context manager. Callers explicitly snapshot a mapping entry,
 list item, or attribute before a speculative mutation. `commit()` accepts the
 mutation and drops the undo log; `rollback()` restores every recorded value in
 reverse order and is idempotent. The primitive is exception-agnostic, so the
 same path covers explicit failure, cancellation, timeouts, and a lost
 speculative race.
 
-The module is private: every importable name is underscore-prefixed, so it adds
-no symbol to the public API snapshot or analysis namespaces.
+The module is public: `StateTransaction` and `transactional` are exported from
+`pealang.error_recovery` and `pealang` for production use. Underscore-prefixed
+aliases remain for backward compatibility.
 
 ## Append/index composition prototype
 

@@ -1,4 +1,4 @@
-# PeaLang React SDK (5.35.1)
+# PeaLang React SDK (5.36.0)
 
 ## Shipped exports
 
@@ -7,4 +7,4 @@
 - `usePeaFunction(module, fn)` — invoke with array args and observe state.
 - `PeaUi` — render text, button, and stack nodes.
 
-See `docs/REACT_SDK.md` for the full contract. Version: 5.35.1.
+See `docs/REACT_SDK.md` for the full contract. Version: 5.36.0.

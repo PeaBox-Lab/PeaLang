@@ -224,7 +224,7 @@ def test_frozen_core_public_api_and_manifest_are_unchanged():
     api = PublicAPIGate().compare(_symbol_names(baseline), _symbol_names(current))
     assert api['gate'] == 'PASS'
     assert not api['removed']
-    assert len(api['added']) == 92
+    assert len(api['added']) == 94
     assert not any(symbol['module'] == 'pealang._r3b_structured_error_prototype'
                    for symbol in current['symbols'])
 

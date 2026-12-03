@@ -118,7 +118,7 @@ def test_frozen_core_and_api_snapshot_are_unchanged():
                                   _symbol_names(current))
     assert api['gate'] == 'PASS'
     assert not api['removed']
-    assert len(api['added']) == 92
+    assert len(api['added']) == 94
 
 
 def test_evidence_boundary_stays_no_go():

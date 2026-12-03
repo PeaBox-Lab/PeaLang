@@ -15,7 +15,7 @@ def _json(path):
 def test_runtime_manifest_and_active_metadata_are_aligned():
     manifest = _json('RELEASE_MANIFEST.json')
     assert manifest['version'] == VERSION
-    assert manifest['previous_version'] == '5.33.0'
+    assert manifest['previous_version'] == '5.35.1'
     assert manifest['release_line'] == f'tagged release v{VERSION}'
     pyproject = (ROOT / 'pyproject.toml').read_text(encoding='utf-8')
     assert f'version="{VERSION}"' in pyproject

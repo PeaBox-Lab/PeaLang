@@ -7,6 +7,7 @@ pealang/_r3b_append_prototype.py
 pealang/_r3b_call_prototype.py
 pealang/_r3b_collection_prototype.py
 pealang/_r3b_compose_prototype.py
+pealang/_r3b_finally_prototype.py
 pealang/_r3b_import_prototype.py
 pealang/_r3b_iterator_prototype.py
 pealang/_r3b_resource_scope_prototype.py
@@ -404,6 +405,7 @@ tests/test_native_binary_r3b.py
 tests/test_native_call_prototype_r3b.py
 tests/test_native_collection_prototype_r3b.py
 tests/test_native_compose_prototype_r3b.py
+tests/test_native_finally_prototype_r3b.py
 tests/test_native_import_prototype_r3b.py
 tests/test_native_iterator_prototype_r3b.py
 tests/test_native_resource_scope_prototype_r3b.py

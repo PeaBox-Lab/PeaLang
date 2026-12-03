@@ -386,14 +386,46 @@ exceptions, handlers, scopes, imports, async, branches, binary operations, user
 functions, and callable aliasing remain outside this prototype. The public
 native path still falls back to the VM for composition programs.
 
+## R3b-12: private finally/handler-cleanup prototype
+
+R3b-12 adds `pealang/_r3b_finally_prototype.py`, a private module that lowers
+module-level `PUSH_HANDLER`/`POP_HANDLER`/`RAISE` control flow that includes a
+`finally` target into `pea-native-finally-prototype-v1`. It is not in the public
+API snapshot or any analysis namespace. This phase produces no native binary. It
+supports try/finally and try/catch/finally with untyped, optionally bound catch
+names and string-constant throws, matching current VM handler behavior.
+
+Run the check:
+
+```bash
+python scripts/verify_native_finally_prototype.py
+```
+
+It executes `examples/native/finally.pea` on both runtimes and writes
+`reports/native-r3b/finally-cleanup.json` only when output and result match. The
+evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: FINALLY-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Typed dispatch, structured error field reads, nested handlers, rethrow,
+exceptional scope unwinding, and finally execution for uncaught throws through
+finally-only handlers remain outside this prototype (the prototype matches the
+current VM's behavior for the uncaught finally-only case). The public native
+path still falls back to the VM for finally programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
 throw, structured-error, resource-scope, scalar-binding, import/module, append,
-and append/index composition prototypes, runs the tests, and uploads the
-binaries and evidence. It does not publish or sign anything.
+append/index composition, and finally/handler-cleanup prototypes, runs the tests,
+and uploads the binaries and evidence. It does not publish or sign anything.
 
 ## What remains before R3b is complete
 
@@ -402,11 +434,11 @@ binaries and evidence. It does not publish or sign anything.
   calls/closures in R3b-3, iterators/for-loops in R3b-4, plain string
   throw/catch in R3b-5, structured errors with typed catch binding in R3b-6,
   and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
-  in-memory import/module loading in R3b-9, and append in R3b-10, and
-  append/index composition in R3b-11, but none are public native yet. `finally`,
-  rethrow, and exceptional scope unwinding remain
-  outside the private exception and scope prototypes; physical module resolution
-  is outside the private import prototype;
+  in-memory import/module loading in R3b-9, append in R3b-10,
+  append/index composition in R3b-11, and finally/handler-cleanup in R3b-12,
+  but none are public native yet. Typed finally dispatch, rethrow, and
+  exceptional scope unwinding remain outside the private exception and scope
+  prototypes; physical module resolution is outside the private import prototype;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

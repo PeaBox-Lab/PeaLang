@@ -229,6 +229,20 @@ is not complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_compose_prototype.py`.
 
+**R3b-12 - Private finally/handler-cleanup prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level `PUSH_HANDLER`/
+`POP_HANDLER`/`RAISE` control flow that includes a `finally` target, into
+`pea-native-finally-prototype-v1`. It supports try/finally and
+try/catch/finally with untyped, optionally bound catch names and string-constant
+throws, and checks real VM parity for output and result. It produces no native
+binary, matches current VM behavior where finally-only handlers do not run on an
+uncaught throw, and does not model typed dispatch, structured error field reads,
+nested handlers, rethrow, or exceptional scope unwinding. It does not change the
+public native backend, API snapshot, versions, or frozen digest. R3b is not
+complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_finally_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

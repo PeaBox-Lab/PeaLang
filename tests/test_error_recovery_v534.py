@@ -182,8 +182,17 @@ def test_unsupported_owner_is_rejected():
         _StateTransaction().snapshot(object(), 'x')
 
 
-def test_private_module_adds_no_public_api_symbols():
+def test_public_api_is_exported():
+    from pealang.error_recovery import StateTransaction, transactional
+
+    env = {'x': 1}
+    with transactional() as tx:
+        tx.snapshot(env, 'x')
+        env['x'] = 2
+    assert env['x'] == 2
+    assert tx.state == 'committed'
+
     snapshot = public_api_snapshot(__import__('pealang').__path__[0])
     names = {symbol['name'] for symbol in snapshot['symbols']}
-    assert '_StateTransaction' not in names
-    assert '_transactional' not in names
+    assert 'StateTransaction' in names
+    assert 'transactional' in names

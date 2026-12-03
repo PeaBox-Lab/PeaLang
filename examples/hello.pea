@@ -1,2 +1,2 @@
 let name = "PeaLang"
-print "Hello {name} 5.35.1"
+print "Hello {name} 5.36.0"

@@ -9,7 +9,7 @@ on:
         required: false
         default: false
       tag:
-        description: 'Existing release tag on the checked-out commit, e.g. v5.35.1'
+        description: 'Existing release tag on the checked-out commit, e.g. v5.36.0'
         type: string
         required: false
         default: ''

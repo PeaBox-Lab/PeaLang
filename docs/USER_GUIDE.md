@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.35.1 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.36.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1289,6 +1289,40 @@ back explicit failures, cancellation, timeouts, and lost speculative races,
 plus the private R3b-11 append/index composition prototype. It preserves the
 stable language surface, frozen core, public API snapshot, and fixed release
 metrics, as described in `spec/77-transactional-error-recovery.md`.
+
+### Finally/handler-cleanup prototype
+
+Phase 135 at `5.36.0` adds the private R3b-12 finally/handler-cleanup
+prototype for try/finally and try/catch/finally with untyped, optionally bound
+catch names and string-constant throws. It preserves the stable language
+surface, frozen core, public API snapshot, and fixed release metrics, as
+described in `spec/78-finally-handler-cleanup.md`.
+
+### Transactional error recovery (production API)
+
+`StateTransaction` and `transactional` are production-ready Python APIs for
+speculative mutations that must roll back on failure, cancellation, timeout, or
+a lost speculative race.
+
+```python
+from pealang import StateTransaction, transactional
+
+env = {"balance": 100}
+tx = StateTransaction().snapshot(env, "balance")
+try:
+    env["balance"] -= 40
+    commit_payment()
+    tx.commit()
+except Exception:
+    tx.rollback()
+    raise
+
+# Or as a context manager:
+with transactional() as tx:
+    tx.snapshot(env, "balance")
+    env["balance"] -= 40
+    commit_payment()
+```
 
 ### Optional chaining and null coalescing
 ```pea

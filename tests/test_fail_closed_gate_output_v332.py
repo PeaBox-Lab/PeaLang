@@ -58,7 +58,7 @@ def test_release_metadata_and_frozen_core_are_unchanged():
                                   _symbol_names(current))
     assert api['gate'] == 'PASS'
     assert not api['removed']
-    assert len(api['added']) == 92
+    assert len(api['added']) == 94
     wheels = sorted((ROOT / 'dist').glob('pealang-*-py3-none-any.whl'))
     sdists = sorted((ROOT / 'dist').glob('pealang-*.tar.gz'))
     assert [item.name for item in wheels] == [
@@ -110,7 +110,7 @@ def test_baseline_and_evidence_boundary_track_active_release():
     assert '--baseline baseline.json' in perf
     assert 'perf_report.json' in perf
     handoff = (ROOT / 'docs/GA_EVIDENCE_HANDOFF.md').read_text(encoding='utf-8')
-    assert f'Current release: {VERSION}. Phase 134 maintains' in handoff
+    assert f'Current release: {VERSION}. Phase 135 maintains' in handoff
     assert f'`v{PREVIOUS_VERSION}` `perf-baseline` job' in handoff
     assert 'common fail-closed JSON contract' in handoff
     assert 'empty `approvals` list' in handoff
@@ -129,13 +129,13 @@ def test_baseline_and_evidence_boundary_track_active_release():
     assert VERSION in checklist and 'NO-GO' in checklist
     spec65 = (ROOT / 'spec/65-ga-evidence-handoff.md').read_text(
         encoding='utf-8')
-    assert f'Maintained at {VERSION} by Phase 134.' in spec65
+    assert f'Maintained at {VERSION} by Phase 135.' in spec65
 
 
 def test_prior_invocation_check_tracks_active_release():
     previous = (ROOT / 'tests/test_capability_gate_invocation_v331.py').read_text(
         encoding='utf-8')
-    assert "assert f'Current release: {VERSION}. Phase 134 maintains' in handoff" in previous
+    assert "assert f'Current release: {VERSION}. Phase 135 maintains' in handoff" in previous
     hygiene = (ROOT / 'tests/test_version_residual_hygiene_v330.py').read_text(
         encoding='utf-8')
     assert "MANIFEST['previous_version']" in hygiene

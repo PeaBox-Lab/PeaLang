@@ -1,19 +1,27 @@
-"""Private v5.34.0 transactional state rollback prototype.
+"""Transactional state rollback for speculative execution.
 
-This module is private: every top-level name that callers can import is
-underscore-prefixed, so the module adds no symbols to the public API snapshot,
-frozen core surfaces, or analysis namespaces. It continues the R3b error-handling
-arc after the structured-error, throw, resource-scope, and append prototypes by
-giving speculative execution a small undo log.
+``StateTransaction`` gives speculative code a small explicit undo log. Callers
+snapshot the state they intend to mutate; ``rollback()`` restores the recorded
+state in reverse order, ``commit()`` drops the undo log, and both operations are
+idempotent. The primitive is exception-agnostic, so the same path covers explicit
+failure, cancellation, timeouts, and a lost speculative race.
 
-Callers explicitly snapshot the state they intend to mutate. ``rollback()``
-restores the recorded state in reverse order, ``commit()`` drops the undo log,
-and both operations are idempotent. The primitive is exception-agnostic, so the
-same path covers explicit failure, cancellation, timeouts, and a lost
-speculative race.
+Example::
 
-It does not intercept arbitrary Python objects automatically, produce a native
-binary, or complete R3b. No evidence, approval, or GA claim is created here.
+    from pealang.error_recovery import StateTransaction
+
+    env = {"value": "committed"}
+    tx = StateTransaction().snapshot(env, "value")
+    try:
+        env["value"] = "speculative"
+        ...  # work that may fail
+        tx.commit()
+    except Exception:
+        tx.rollback()
+        raise
+
+The ``transactional()`` context manager commits on success and rolls back on any
+exception, including cancellation and timeout.
 """
 from __future__ import annotations
 
@@ -34,8 +42,8 @@ class _Snapshot:
     previous: Any
 
 
-class _StateTransaction:
-    """A private undo log for speculative state mutations.
+class StateTransaction:
+    """An explicit undo log for speculative state mutations.
 
     Supported owners are mapping-like objects (dicts and compatible mappings),
     list-like sequences (integer indexes), and ordinary objects (attribute
@@ -78,7 +86,7 @@ class _StateTransaction:
     def _is_sequence(owner: Any) -> bool:
         return isinstance(owner, list)
 
-    def snapshot(self, owner: Any, key: Any) -> '_StateTransaction':
+    def snapshot(self, owner: Any, key: Any) -> 'StateTransaction':
         """Record the current value of ``owner[key]`` or ``owner.key``.
 
         The method records the value once; later mutations by the caller are
@@ -130,7 +138,7 @@ class _StateTransaction:
         elif hasattr(owner, key):
             delattr(owner, key)
 
-    def commit(self) -> '_StateTransaction':
+    def commit(self) -> 'StateTransaction':
         """Accept the speculative mutations and discard the undo log."""
         if self._state == 'committed':
             return self
@@ -139,7 +147,7 @@ class _StateTransaction:
         self._state = 'committed'
         return self
 
-    def rollback(self, reason: Any = None) -> '_StateTransaction':
+    def rollback(self, reason: Any = None) -> 'StateTransaction':
         """Restore every recorded value in reverse order.
 
         Idempotent: a second call after a rollback does nothing. Calling
@@ -158,10 +166,10 @@ class _StateTransaction:
 
 
 @contextmanager
-def _transactional() -> Iterator[_StateTransaction]:
+def transactional() -> Iterator[StateTransaction]:
     """Run a block in a transaction, committing on success and rolling back on
     any exception (including cancellation and timeout)."""
-    transaction = _StateTransaction()
+    transaction = StateTransaction()
     try:
         yield transaction
     except BaseException as exc:
@@ -169,3 +177,10 @@ def _transactional() -> Iterator[_StateTransaction]:
         raise
     else:
         transaction.commit()
+
+
+# Backward-compatible aliases for earlier private prototype imports.
+_StateTransaction = StateTransaction
+_transactional = transactional
+
+__all__ = ['StateTransaction', 'transactional']

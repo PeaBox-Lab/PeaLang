@@ -73,7 +73,7 @@ def test_release_integrity_invariants_are_unchanged():
                                   _symbol_names(current))
     assert api['gate'] == 'PASS'
     assert not api['removed']
-    assert len(api['added']) == 92
+    assert len(api['added']) == 94
 
 
 def test_pinned_component_versions_are_unchanged():

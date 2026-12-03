@@ -15,7 +15,7 @@ MANIFEST = json.loads(
     (ROOT / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
 VERSION = pealang.__version__
 PREVIOUS_VERSION = MANIFEST['previous_version']
-PHASE = 134
+PHASE = 135
 
 FROZEN_DIGEST = ('2e9f93e8506331d00131a33c3b99d799c3893d5f3ea1680acd3d245'
                  '8327d461d')
@@ -68,7 +68,7 @@ def test_release_metadata_and_frozen_core_are_unchanged():
                                   _symbol_names(current))
     assert api['gate'] == 'PASS'
     assert not api['removed']
-    assert len(api['added']) == 92
+    assert len(api['added']) == 94
     wheels = sorted((ROOT / 'dist').glob('pealang-*-py3-none-any.whl'))
     sdists = sorted((ROOT / 'dist').glob('pealang-*.tar.gz'))
     assert [item.name for item in wheels] == [
