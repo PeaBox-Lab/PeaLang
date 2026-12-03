@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from .bytecode import BytecodeModule
-from .error_values import error_value_from_raw
+from .error_values import error_value_from_raw, matches_error
 from .native_backend import (
     BINARY_OPS, MAX_NATIVE_INSTRUCTIONS, NATIVE_FORMAT, NATIVE_OPS,
     NativeError, NativeInstruction, _NativeFrame, _binary, _decode_constant,
@@ -55,6 +55,7 @@ class _Handler:
     catch: int
     end: int
     name: str | None
+    catch_type: str | None
     stack_size: int
 
 
@@ -78,7 +79,10 @@ def _handler_regions(module: BytecodeModule) -> list[dict[str, Any]]:
         arg = instruction.arg
         if not isinstance(arg, dict):
             return []
-        if arg.get('finally') is not None or arg.get('catch_type') is not None:
+        if arg.get('finally') is not None:
+            return []
+        catch_type = arg.get('catch_type')
+        if catch_type is not None and not isinstance(catch_type, str):
             return []
         catch = arg.get('catch')
         end = arg.get('end')
@@ -103,7 +107,7 @@ def _handler_regions(module: BytecodeModule) -> list[dict[str, Any]]:
         if pop is None:
             return []
         regions.append({'push': index, 'pop': pop, 'catch': catch, 'end': end,
-                        'name': name})
+                        'name': name, 'catch_type': arg.get('catch_type')})
     return regions
 
 
@@ -125,7 +129,10 @@ def _supported(module: BytecodeModule) -> bool:
             arg = instruction.arg
             if not isinstance(arg, dict):
                 return False
-            if arg.get('finally') is not None or arg.get('catch_type') is not None:
+            if arg.get('finally') is not None:
+                return False
+            ct = arg.get('catch_type')
+            if ct is not None and not isinstance(ct, str):
                 return False
             if not (_valid_jump(arg.get('catch'), size)
                     and _valid_jump(arg.get('end'), size)):
@@ -231,7 +238,7 @@ def _execute(artifact: _NestedHandlerArtifact, frame: _NativeFrame,
             arg = instruction.arg
             state['handlers'].append(_Handler(
                 catch=arg['catch'], end=arg['end'], name=arg.get('name'),
-                stack_size=len(frame.stack)))
+                catch_type=arg.get('catch_type'), stack_size=len(frame.stack)))
         elif op == 'POP_HANDLER':
             if state['handlers']:
                 state['handlers'].pop()
@@ -245,14 +252,20 @@ def _execute(artifact: _NestedHandlerArtifact, frame: _NativeFrame,
             if record.get('line') is None:
                 record['line'] = instruction.line
             state['raised'] += 1
-            if not state['handlers']:
+            handled = False
+            while state['handlers']:
+                handler = state['handlers'].pop()
+                del frame.stack[handler.stack_size:]
+                if not matches_error(record, handler.catch_type):
+                    continue
+                if handler.name is not None:
+                    frame.env[handler.name] = record
+                state['caught'] += 1
+                frame.ip = handler.catch
+                handled = True
+                break
+            if not handled:
                 raise NativeError('uncaught throw outside the prototype')
-            handler = state['handlers'].pop()
-            del frame.stack[handler.stack_size:]
-            if handler.name is not None:
-                frame.env[handler.name] = record
-            state['caught'] += 1
-            frame.ip = handler.catch
             continue
         elif op == 'HALT':
             frame.halted = True
