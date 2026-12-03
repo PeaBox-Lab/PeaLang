@@ -353,14 +353,47 @@ Other builtins, collection index operations, nested host calls, host-call
 composition, and non-list receivers remain outside this prototype. The public
 native path still falls back to the VM for append programs.
 
+## R3b-11: private append/index composition prototype
+
+R3b-11 adds `pealang/_r3b_compose_prototype.py`, a private module that lowers
+module-level programs which `append` to a list and then read or write list
+indexes through `GET_INDEX` and `SET_INDEX` into
+`pea-native-compose-prototype-v1`. It is not in the public API snapshot or any
+analysis namespace. This phase produces no native binary. It composes R3b-10's
+append host call with R3b-2's collection indexes and admits only scalar/list
+constants, a statically known list receiver, exactly two append arguments, and
+integer list indexes.
+
+Run the check:
+
+```bash
+python scripts/verify_native_compose_prototype.py
+```
+
+It executes `examples/native/compose.pea` on both runtimes and writes
+`reports/native-r3b/compose-module.json` only when output and result match. The
+evidence says:
+
+- `status: PASS` only after both real executions;
+- `native_status: COMPOSE-PROTOTYPE`;
+- `ga_status: NO-GO`;
+- `r3b_complete: false`;
+- `no_native_binary: true`;
+- `public_native.public_runtime_mode: "vm"`.
+
+Pure append, pure indexing, dicts, string indexes, nested host calls, iterators,
+exceptions, handlers, scopes, imports, async, branches, binary operations, user
+functions, and callable aliasing remain outside this prototype. The public
+native path still falls back to the VM for composition programs.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
-throw, structured-error, resource-scope, scalar-binding, import/module, and
-append prototypes, runs the tests, and uploads the binaries and evidence. It
-does not publish or sign anything.
+throw, structured-error, resource-scope, scalar-binding, import/module, append,
+and append/index composition prototypes, runs the tests, and uploads the
+binaries and evidence. It does not publish or sign anything.
 
 ## What remains before R3b is complete
 
@@ -369,8 +402,9 @@ does not publish or sign anything.
   calls/closures in R3b-3, iterators/for-loops in R3b-4, plain string
   throw/catch in R3b-5, structured errors with typed catch binding in R3b-6,
   and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
-  in-memory import/module loading in R3b-9, and append in R3b-10, but none are
-  public native yet. `finally`, rethrow, and exceptional scope unwinding remain
+  in-memory import/module loading in R3b-9, and append in R3b-10, and
+  append/index composition in R3b-11, but none are public native yet. `finally`,
+  rethrow, and exceptional scope unwinding remain
   outside the private exception and scope prototypes; physical module resolution
   is outside the private import prototype;
 - a native front end or PEAC loader so source does not need CPython to compile;

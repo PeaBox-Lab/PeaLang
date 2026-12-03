@@ -1,11 +1,11 @@
 {
-  "version": "5.33.0",
-  "previous_version": "5.32.0",
-  "release_line": "tagged release v5.33.0",
+  "version": "5.35.1",
+  "previous_version": "5.33.0",
+  "release_line": "tagged release v5.35.1",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 133 advances release readiness while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 134 advances release readiness with transactional error recovery and the R3b-11 append/index composition prototype while preserving fixed release metrics and the frozen 3.0 core."
 }

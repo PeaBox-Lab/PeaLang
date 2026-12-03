@@ -1,4 +1,4 @@
-# PeaLang Browser SDK (5.33.0)
+# PeaLang Browser SDK (5.35.1)
 
 The shipped `@pealang/browser` package exposes a minimal WebAssembly loader.
 Source-generation helpers are historical tooling and are not part of the
@@ -9,4 +9,4 @@ browser package surface.
 - `loadPeaWasm(url, imports)` — fetch a WebAssembly module, instantiate it with
   the supplied imports, and return the instance result.
 
-Version: 5.33.0.
+Version: 5.35.1.

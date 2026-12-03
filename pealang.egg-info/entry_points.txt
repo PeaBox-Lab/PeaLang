@@ -1,4 +1,5 @@
 [console_scripts]
+pe = pealang.cli:main
 pea = pealang.cli:main
 pea-ml = pealang.mlops_portable:cli
 pea-serve = pealang.mlops_portable:serving_cli

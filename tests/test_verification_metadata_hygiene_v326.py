@@ -39,7 +39,7 @@ def test_manifest_note_and_metadata_are_current():
     manifest = json.loads((ROOT / 'RELEASE_MANIFEST.json').read_text(
         encoding='utf-8'))
     assert manifest['version'] == pealang.__version__
-    assert 'Phase 133' in manifest['note']
+    assert 'Phase 134' in manifest['note']
     assert 'Phase 121' not in manifest['note']
     assert manifest['pytest_tests_passed'] == 436
     assert manifest['conformance_cases_passed'] == 500
@@ -53,7 +53,7 @@ def test_manifest_note_and_metadata_are_current():
         encoding='utf-8')
     assert f"Version: {pealang.__version__}" in package_info
     output = (ROOT / 'pytest_output.txt').read_text(encoding='utf-8')
-    assert 'Phase 133' in output
+    assert 'Phase 134' in output
     assert '1236 passed' not in output
     assert '2075 passed, 1 skipped' not in output
 

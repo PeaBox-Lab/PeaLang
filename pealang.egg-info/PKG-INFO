@@ -1,15 +1,25 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: pealang
-Version: 5.33.0
+Version: 5.35.1
 Summary: Readable automation and AI workflow language
 License: MIT
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
-Provides-Extra: fastapi
-Provides-Extra: jupyter
-Provides-Extra: onnx
-Provides-Extra: torch
 License-File: LICENSE
+Requires-Dist: cryptography>=42
+Requires-Dist: tomli>=2.0; python_version < "3.11"
+Provides-Extra: fastapi
+Requires-Dist: fastapi>=0.110; extra == "fastapi"
+Requires-Dist: pydantic>=2.0; extra == "fastapi"
+Requires-Dist: uvicorn>=0.27; extra == "fastapi"
+Provides-Extra: jupyter
+Requires-Dist: ipykernel>=6.29; extra == "jupyter"
+Provides-Extra: onnx
+Requires-Dist: onnxruntime>=1.18; extra == "onnx"
+Requires-Dist: numpy>=1.26; extra == "onnx"
+Provides-Extra: torch
+Requires-Dist: torch>=2.2; extra == "torch"
+Dynamic: license-file
 
 # PeaLang
 
@@ -21,11 +31,11 @@ PeaLang is designed to complement existing ecosystems such as Python, FastAPI, J
 
 ## Release Status
 
-**Version: 5.33.0** - current tagged release across package, SDK, runtime, and specification metadata.
+**Version: 5.35.1** - current tagged release across package, SDK, runtime, and specification metadata.
 
-`5.33.0` is the unified release identifier for the tagged v5.33.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
+`5.35.1` is the unified release identifier for the tagged v5.35.1 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
 
-See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
+See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, `docs/ONE_LANGUAGE_ROADMAP.md` for the one-language adoption program, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
 
 ### Design Principles
 
@@ -220,6 +230,21 @@ The target is:
 
 PeaLang requires Python 3.10 or newer.
 
+### Fastest start from a clone
+
+Windows:
+
+    start.bat
+    start.bat run examples\getting_started\hello.pea
+
+Linux/macOS:
+
+    ./start.sh
+    ./start.sh run examples/getting_started/hello.pea
+
+The scripts create `.venv`, install the tracked wheel (or source fallback), and
+forward all remaining arguments to `pea`. See `docs/LOCAL_START.md`.
+
 ### Install from source
 
 Clone the repository:
@@ -252,11 +277,26 @@ or:
 
     pealang --help
 
+`pe` is a short alias, so `pe --help` works too. Running `pea` with no arguments
+opens the interactive REPL; type `help` or `?` there for commands. See
+`docs/REPL_GUIDE.md`.
+
 ### Install the wheel
 
-If you have the v0.99.6 wheel:
+If you have the current wheel:
 
-    pip install pealang-0.99.6-py3-none-any.whl
+    pip install dist/pealang-5.35.1-py3-none-any.whl
+
+### Build a single-file launcher
+
+To get one executable that runs on a machine without Python installed:
+
+    pip install PyInstaller==6.11.1
+    python scripts/build_standalone.py
+    build\standalone\pea.exe run examples\getting_started\hello.pea
+
+See `docs/STANDALONE.md` for Linux/macOS commands and details. This launcher
+bundles Python; it does not change the frozen language core.
 
 ## Your First PeaLang Program
 
@@ -1751,6 +1791,14 @@ Phase 133 at **5.33.0** continues Wave 12 with
 historical gate interface boundary hardening. This maintenance release keeps the frozen language core,
 public API snapshot, component pins, and fixed release metrics unchanged while
 adding regression coverage for its invariants.
+
+### Transactional error recovery and append/index composition
+
+Phase 134 at **5.35.1** adds a private speculative-state undo log
+(`_StateTransaction` / `_transactional`) that rolls back explicit failures,
+cancellation, timeouts, and lost speculative races, plus the private R3b-11
+append/index composition prototype. It keeps the frozen language core, public
+API snapshot, component pins, and fixed release metrics unchanged.
 
 ### Project queries
 

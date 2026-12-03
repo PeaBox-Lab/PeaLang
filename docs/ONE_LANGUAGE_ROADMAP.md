@@ -216,6 +216,19 @@ complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_append_prototype.py`.
 
+**R3b-11 - Private append/index composition prototype (done here):** add an
+underscore-prefixed lowering prototype that composes R3b-10's `append(list,
+value)` call with `GET_INDEX` and `SET_INDEX` list reads and writes into
+`pea-native-compose-prototype-v1`. It admits only scalar/list constants, a
+statically known list receiver, exactly two append arguments, and integer list
+indexes, and checks real VM parity for output and result across append, read,
+and write. It produces no native binary, rejects pure append, pure indexing,
+dicts, string indexes, nested host calls, and callable aliasing, and does not
+change the public native backend, API snapshot, versions, or frozen digest. R3b
+is not complete. See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_compose_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

@@ -14,7 +14,7 @@ let d = ux.doctor()
 print d["pealang"]
 """
     out = run(src)
-    assert out[0] == "5.33.0"
+    assert out[0] == "5.35.1"
 
 
 def test_project_templates():

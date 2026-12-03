@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.33.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.35.1 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1281,6 +1281,14 @@ for release metadata and evidence handoff as described in `spec/75-fail-closed-g
 Phase 133 at `5.33.0` is a Wave 12 maintenance release. It
 preserves the stable language surface and existing gates while adding checks
 for release metadata and evidence handoff as described in `spec/76-historical-gate-interface-boundary.md`.
+
+### Transactional error recovery and append/index composition
+
+Phase 134 at `5.35.1` adds a private speculative-state undo log that rolls
+back explicit failures, cancellation, timeouts, and lost speculative races,
+plus the private R3b-11 append/index composition prototype. It preserves the
+stable language surface, frozen core, public API snapshot, and fixed release
+metrics, as described in `spec/77-transactional-error-recovery.md`.
 
 ### Optional chaining and null coalescing
 ```pea

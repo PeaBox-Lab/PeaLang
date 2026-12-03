@@ -1,0 +1,5 @@
+let xs = [1, 2]
+append(xs, 3)
+xs[0] = 9
+print xs[1]
+print xs

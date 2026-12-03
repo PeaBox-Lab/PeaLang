@@ -1,3 +1,3 @@
-Wave 11 Phase 133 release metadata checkpoint
-Full suite is verified after Phase 133 with python -m pytest -q.
+Wave 11 Phase 134 release metadata checkpoint
+Full suite is verified after Phase 134 with python -m pytest -q.
 Historical test-count lines are intentionally omitted to prevent stale evidence.

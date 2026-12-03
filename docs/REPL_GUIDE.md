@@ -20,7 +20,7 @@ always passed to the interpreter, so the builtin `help()` function is unchanged.
 ## Example session
 
 ```text
-PeaLang 5.33.0 interactive REPL - type help or ? for commands, exit to quit
+PeaLang 5.35.1 interactive REPL - type help or ? for commands, exit to quit
 pea> help
 ... short command list ...
 pea> help variables
