@@ -420,7 +420,7 @@ def _execute(artifact: _ImportArtifact, emit: Callable[[Any], Any],
 
 def _run(module: BytecodeModule, modules: dict[str, BytecodeModule],
          output=None, max_instructions: int = MAX_NATIVE_INSTRUCTIONS) -> dict[str, Any]:
-    """Run only the private prototype; never called by the public runtime."""
+    """Run only the private native-lowering module; never called by the public runtime."""
 
     artifact = _lower(module, modules)
     if not artifact.supported:

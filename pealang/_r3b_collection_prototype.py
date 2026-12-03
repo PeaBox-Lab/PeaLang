@@ -301,7 +301,7 @@ def _execute(artifact: _PrototypeArtifact, frame: _NativeFrame,
 
 def _run(module: BytecodeModule, output=None,
          max_instructions: int = MAX_NATIVE_INSTRUCTIONS) -> dict[str, Any]:
-    """Run only the private prototype; never called by the public runtime."""
+    """Run only the private native-lowering module; never called by the public runtime."""
 
     artifact = _lower(module)
     if not artifact.supported:
@@ -359,7 +359,7 @@ def _report(module: BytecodeModule, **kwargs: Any) -> dict[str, Any]:
         'parity': parity,
         'ga_status': 'NO-GO',
         'r3b_complete': False,
-        'policy': 'private prototype; not wired into the public native path',
+        'policy': 'private native-lowering module; not wired into the public native path',
     }
 
 

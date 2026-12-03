@@ -101,7 +101,7 @@ resource scopes, and stdlib bindings are still outside it.
 R3b-3 adds `pealang/_r3b_call_prototype.py`, a private module that lowers
 `FUNCTION`, `CALL`, and `RETURN` into `pea-native-call-prototype-v1`. It is not
 in the public API snapshot or any analysis namespace. This phase produces
-no native binary. It checks the standard VM and the private prototype on
+no native binary. It checks the standard VM and the private native-lowering module on
 recursion, literal defaults, and closure capture before writing evidence.
 
 Run the check:
@@ -130,7 +130,7 @@ to the VM for function programs.
 R3b-4 adds `pealang/_r3b_iterator_prototype.py`, a private module that lowers
 `ITER`, `ITER_NEXT`, and `CLOSE_ITER` into `pea-native-iterator-prototype-v1`.
 It is not in the public API snapshot or any analysis namespace. This phase
-produces no native binary. It checks the standard VM and the private prototype
+produces no native binary. It checks the standard VM and the private native-lowering module
 on list, dict, and printable ASCII string sources, including `break` and
 `continue` cleanup, before writing evidence.
 
@@ -162,7 +162,7 @@ R3b-5 adds `pealang/_r3b_throw_prototype.py`, a private module that lowers
 module-level string-constant `RAISE` with untyped, unbound `PUSH_HANDLER` and
 `POP_HANDLER` into `pea-native-throw-prototype-v1`. It is not in the public API
 snapshot or any analysis namespace. This phase produces no native binary. It
-checks the standard VM and the private prototype on catch control flow and
+checks the standard VM and the private native-lowering module on catch control flow and
 handler cleanup before writing evidence.
 
 Run the check:
@@ -229,7 +229,7 @@ lowers module-level, straight-line `using` blocks into
 `pea-native-resource-scope-prototype-v1`. It is not in the public API snapshot
 or any analysis namespace. This phase produces no native binary. It reuses the
 real `ResourceScopeManager` and `dispose` helpers, and runs both the standard VM
-and the private prototype with fresh deterministic resource objects.
+and the private native-lowering module with fresh deterministic resource objects.
 
 Run the check:
 
@@ -488,7 +488,7 @@ Run: `python scripts/verify_native_typed_nested_prototype.py`.
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
-private collection prototype binary, verifies the private call, iterator,
+collection native-lowering binary, verifies the private call, iterator,
 throw, structured-error, resource-scope, scalar-binding, import/module, append,
 append/index composition, finally/handler-cleanup, rethrow/caught-error, and nested-handler
 prototypes, runs the tests, and uploads the binaries and evidence. It does not

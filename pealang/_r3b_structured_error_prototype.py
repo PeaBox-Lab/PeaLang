@@ -487,7 +487,7 @@ def _execute(artifact: _StructuredErrorArtifact, frame: _NativeFrame,
 
 def _run(module: BytecodeModule, output=None,
          max_instructions: int = MAX_NATIVE_INSTRUCTIONS) -> dict[str, Any]:
-    """Run only the private prototype; never called by the public runtime."""
+    """Run only the private native-lowering module; never called by the public runtime."""
 
     artifact = _lower(module)
     state = {'handlers': [], 'records': [], 'thrown': 0, 'caught': 0}

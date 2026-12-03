@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.45.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.46.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1286,13 +1286,13 @@ for release metadata and evidence handoff as described in `spec/76-historical-ga
 
 Phase 134 at `5.35.1` adds a private speculative-state undo log that rolls
 back explicit failures, cancellation, timeouts, and lost speculative races,
-plus the private R3b-11 append/index composition prototype. It preserves the
+plus the R3b-11 append/index composition prototype. It preserves the
 stable language surface, frozen core, public API snapshot, and fixed release
 metrics, as described in `spec/77-transactional-error-recovery.md`.
 
 ### Finally/handler-cleanup prototype
 
-Phase 135 at `5.36.0` adds the private R3b-12 finally/handler-cleanup
+Phase 135 at `5.36.0` adds the R3b-12 finally/handler-cleanup
 prototype for try/finally and try/catch/finally with untyped, optionally bound
 catch names and string-constant throws. It preserves the stable language
 surface, frozen core, public API snapshot, and fixed release metrics, as
@@ -1300,7 +1300,7 @@ described in `spec/78-finally-handler-cleanup.md`.
 
 ### Rethrow/caught-error prototype
 
-Phase 136 at `5.37.0` adds the private R3b-13 rethrow/caught-error prototype
+Phase 136 at `5.37.0` adds the R3b-13 rethrow/caught-error prototype
 allowing rethrow of a caught bound error name inside a catch body. It preserves
 the stable language surface, frozen core, public API snapshot, and fixed
 release metrics.
@@ -1314,7 +1314,7 @@ external module maps still fall back to the VM.
 
 ### Nested-handler prototype
 
-Phase 138 at `5.39.0` adds the private R3b-14 nested-handler prototype for
+Phase 138 at `5.39.0` adds the R3b-14 nested-handler prototype for
 nested try/catch with simple string throws and untyped, optionally bound catch
 names.
 
@@ -1323,7 +1323,7 @@ names.
 Phase 139 at `5.40.0` adds the R4a minimal Python interop bridge. Use
 `pyimport(name)` to load a host Python module and then access attributes/call
 functions from PeaLang. Phase 140 at `5.41.0` maps unknown host Python exceptions
-to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`. Phase 143 at `5.44.0` adds the R3b-15 exceptional scope-unwind prototype. Phase 144 at `5.45.0` adds the R3b-16 typed nested-handler prototype.
+to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`. Phase 143 at `5.44.0` adds the R3b-15 exceptional scope-unwind prototype. Phase 144 at `5.45.0` adds the R3b-16 typed nested-handler prototype. Phase 145 at `5.46.0` promotes R3b naming to supported native-lowering dispatch where real.
 
 ```pea
 let m = pyimport("math")

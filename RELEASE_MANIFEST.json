@@ -1,11 +1,11 @@
 {
-  "version": "5.45.0",
-  "previous_version": "5.44.0",
-  "release_line": "tagged release v5.45.0",
+  "version": "5.46.0",
+  "previous_version": "5.45.0",
+  "release_line": "tagged release v5.46.0",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 144 advances release readiness with the R3b-16 typed nested-handler prototype while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 145 promotes R3b naming from prototype framing to supported native-lowering dispatch while preserving fixed release metrics and the frozen 3.0 core."
 }

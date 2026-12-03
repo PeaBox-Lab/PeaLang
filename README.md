@@ -8,9 +8,9 @@ PeaLang is designed to complement existing ecosystems such as Python, FastAPI, J
 
 ## Release Status
 
-**Version: 5.45.0** - current tagged release across package, SDK, runtime, and specification metadata.
+**Version: 5.46.0** - current tagged release across package, SDK, runtime, and specification metadata.
 
-`5.45.0` is the unified release identifier for the tagged v5.45.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
+`5.46.0` is the unified release identifier for the tagged v5.46.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
 
 See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, `docs/ONE_LANGUAGE_ROADMAP.md` for the one-language adoption program, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
 
@@ -262,7 +262,7 @@ opens the interactive REPL; type `help` or `?` there for commands. See
 
 If you have the current wheel:
 
-    pip install dist/pealang-5.45.0-py3-none-any.whl
+    pip install dist/pealang-5.46.0-py3-none-any.whl
 
 ### Build a single-file launcher
 
@@ -1773,20 +1773,20 @@ adding regression coverage for its invariants.
 
 Phase 134 at **5.35.1** adds a private speculative-state undo log
 (`_StateTransaction` / `_transactional`) that rolls back explicit failures,
-cancellation, timeouts, and lost speculative races, plus the private R3b-11
+cancellation, timeouts, and lost speculative races, plus the R3b-11
 append/index composition prototype. It keeps the frozen language core, public
 API snapshot, component pins, and fixed release metrics unchanged.
 
 ### Finally/handler-cleanup prototype
 
-Phase 135 at **5.36.0** adds the private R3b-12 finally/handler-cleanup
+Phase 135 at **5.36.0** adds the R3b-12 finally/handler-cleanup
 prototype for try/finally and try/catch/finally with untyped, optionally bound
 catch names and string-constant throws. It keeps the frozen language core,
 public API snapshot, component pins, and fixed release metrics unchanged.
 
 ### Rethrow/caught-error prototype
 
-Phase 136 at **5.37.0** adds the private R3b-13 rethrow/caught-error prototype
+Phase 136 at **5.37.0** adds the R3b-13 rethrow/caught-error prototype
 allowing rethrow of a caught bound error name inside a catch body. It keeps the
 frozen language core, public API snapshot, component pins, and fixed release
 metrics unchanged.
@@ -1802,7 +1802,7 @@ pins, and fixed release metrics unchanged.
 
 ### Nested-handler prototype
 
-Phase 138 at **5.39.0** adds the private R3b-14 nested-handler prototype for
+Phase 138 at **5.39.0** adds the R3b-14 nested-handler prototype for
 nested try/catch with simple string throws and untyped, optionally bound catch
 names. It keeps the frozen language core, public API snapshot, component pins,
 and fixed release metrics unchanged.
@@ -1817,7 +1817,8 @@ values while preserving the original kind in `code`. Phase 141 at **5.42.0**
 adds stdlib roundtrip/iteration regression coverage. Phase 142 at **5.43.0**
 adds interpreter parity for `pyimport`. Phase 143 at **5.44.0** adds the R3b-15
 exceptional scope-unwind prototype. Phase 144 at **5.45.0** adds the R3b-16
-typed nested-handler prototype.
+typed nested-handler prototype. Phase 145 at **5.46.0** promotes R3b naming
+from prototype framing to supported native-lowering dispatch where real.
 
 ```pea
 let m = pyimport("math")

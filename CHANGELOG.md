@@ -1,4 +1,10 @@
 # Changelog
+## 5.46.0 - Phase 145: R3b native-lowering naming promotion (2026-12-03)
+- Promote R3b documentation/naming from "prototype" framing to supported native-lowering dispatch where shapes are already real in the public native backend
+- Keep internal module/IR identifiers stable for compatibility; keep scope boundaries and R3b-incomplete status explicit
+- Keep frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.46.0
+
 ## 5.45.0 - Phase 144: Typed nested-handler prototype (2026-12-03)
 - Add R3b-16 private typed nested-handler prototype (`pea-native-typed-nested-prototype-v1`) for nested handlers with typed/untyped catches and structured error field reads
 - Wire into public native-backend dispatch; add verifier/tests/docs/workflow
