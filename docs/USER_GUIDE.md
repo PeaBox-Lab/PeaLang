@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.36.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.37.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1297,6 +1297,13 @@ prototype for try/finally and try/catch/finally with untyped, optionally bound
 catch names and string-constant throws. It preserves the stable language
 surface, frozen core, public API snapshot, and fixed release metrics, as
 described in `spec/78-finally-handler-cleanup.md`.
+
+### Rethrow/caught-error prototype
+
+Phase 136 at `5.37.0` adds the private R3b-13 rethrow/caught-error prototype
+allowing rethrow of a caught bound error name inside a catch body. It preserves
+the stable language surface, frozen core, public API snapshot, and fixed
+release metrics.
 
 ### Transactional error recovery (production API)
 

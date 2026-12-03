@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: v5.35.1
+          ref: v5.36.0
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:

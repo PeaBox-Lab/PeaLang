@@ -11,6 +11,7 @@ pealang/_r3b_finally_prototype.py
 pealang/_r3b_import_prototype.py
 pealang/_r3b_iterator_prototype.py
 pealang/_r3b_resource_scope_prototype.py
+pealang/_r3b_rethrow_prototype.py
 pealang/_r3b_scalar_bindings_prototype.py
 pealang/_r3b_structured_error_prototype.py
 pealang/_r3b_throw_prototype.py
@@ -409,6 +410,7 @@ tests/test_native_finally_prototype_r3b.py
 tests/test_native_import_prototype_r3b.py
 tests/test_native_iterator_prototype_r3b.py
 tests/test_native_resource_scope_prototype_r3b.py
+tests/test_native_rethrow_prototype_r3b.py
 tests/test_native_scalar_bindings_prototype_r3b.py
 tests/test_native_structured_error_prototype_r3b.py
 tests/test_native_testing_v038.py

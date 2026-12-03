@@ -243,6 +243,18 @@ complete. See `docs/NATIVE_R3B.md`.
 
 Check: `python scripts/verify_native_finally_prototype.py`.
 
+**R3b-13 - Private rethrow/caught-error prototype (done here):** add an
+underscore-prefixed lowering prototype that extends the structured-error/catch
+shape to allow rethrowing the caught bound name inside a catch body
+(`LOAD e; RAISE`) into `pea-native-rethrow-prototype-v1`. It checks real VM
+parity for output, result, and uncaught-rethrow behavior. It produces no native
+binary, does not model nested handlers, typed catch changes, finally, or
+exceptional scope unwinding, and does not change the public native backend, API
+snapshot, versions, or frozen digest. R3b is not complete. See
+`docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_rethrow_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

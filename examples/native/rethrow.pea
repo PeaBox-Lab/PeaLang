@@ -1,0 +1,6 @@
+try {
+  throw error("UserError", "boom")
+} catch e {
+  print e["kind"]
+  throw e
+}

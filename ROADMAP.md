@@ -1,15 +1,15 @@
 # Forward roadmap: remaining work to GA
 
-Defined 2026-12-03 at `5.36.0` (Phase 135). This section is the statement of
+Defined 2026-12-03 at `5.37.0` (Phase 136). This section is the statement of
 what is left; the phase entries below it remain the historical record.
 
 ## Current position
 
-- The implementation surface is complete and frozen. Phases 106-135 added the
+- The implementation surface is complete and frozen. Phases 106-136 added the
   release and evidence gates; GA does not need another feature family, CLI
   command, flag, or public API symbol.
-- Local line: `v5.36.0`, ahead of `origin/master`; nothing
-  pushed. Full local suite: `v5.36.0` release verification pending.
+- Local line: `v5.37.0`, ahead of `origin/master`; nothing
+  pushed. Full local suite: `v5.37.0` release verification pending.
 - Invariants are immovable: fixed manifest metrics `436`/`500`/`250`/`0`/`PASS`,
   `SECTIONS == 13`, frozen 3.0 digest
   `2e9f93e8506331d00131a33c3b99d799c3893d5f3ea1680acd3d2458327d461d`,
@@ -25,7 +25,8 @@ what is left; the phase entries below it remain the historical record.
   `5.35.1` request paired the version line with the R3b-11 composition
   prototype and the transactional rollback primitive rather than resweeping
   metadata alone; `5.36.0` pairs the version line with the R3b-12
-  finally/handler-cleanup prototype.
+  finally/handler-cleanup prototype; `5.37.0` pairs the version line with the R3b-13
+  rethrow/caught-error prototype.
 - No new CLI command, flag, alias, public API symbol, or feature family. The
   nine `python -m` gates remain fail-closed documentation pins.
 - No synthetic PASS records, fabricated digests, or invented approvals.
@@ -41,7 +42,7 @@ validated `*.ci.json` manifests that `ci-evidence` discovers:
 - Java 17/21 `surefire-reports` and Node 20/22/24 TypeScript, React and browser
   reports (`typescript-report.txt`, `react-report.txt`, `browser-report.txt`)
   from `java-node-matrix.yml`.
-- `conformance_report.json`, `baseline.json` from the pinned `v5.35.1`
+- `conformance_report.json`, `baseline.json` from the pinned `v5.36.0`
   `perf-baseline` job, and `perf_report.json` from `performance-gate.yml`.
 - `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, `secrets.json`
   from `security-scanners.yml`.
@@ -53,7 +54,7 @@ genuine discovery; an empty root still reports `NO-GO`/`FAIL`.
 
 Retain real artifacts and their `*.attestation.json` manifests:
 
-- Version `1.0.0` wheel and sdist with SHA-256 (the `5.36.0` dist artifacts are
+- Version `1.0.0` wheel and sdist with SHA-256 (the `5.37.0` dist artifacts are
   the internal line, not the GA artifacts), container manifest/digest, SBOM,
   provenance, and verified signature.
 - Reproducibility record, plus clean-install, offline-install, upgrade, and
@@ -107,6 +108,12 @@ depends on E1-E3; E5 is last and is the only step that may change the decision.
 Pushing the seven local commits/tags remains a separate human decision.
 
 ---
+
+## 5.37.0 - Phase 136: Rethrow/caught-error prototype (2026-12-03)
+- Continue the R3b error-handling arc with the R3b-13 private rethrow/caught-error prototype
+- Allow rethrowing a caught bound error name inside a catch body with VM parity
+- Preserve the frozen 3.0 digest, pinned component versions, and public API snapshot
+- Add regression checks for the rethrow prototype invariants defined by this phase
 
 ## 5.36.0 - Phase 135: Finally/handler-cleanup prototype (2026-12-03)
 - Continue the R3b error-handling arc with the R3b-12 private finally/handler-cleanup prototype

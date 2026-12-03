@@ -27,7 +27,7 @@ on:
         description: 'Genuine previous release tag used for upgrade and rollback'
         type: string
         required: false
-        default: 'v5.35.1'
+        default: 'v5.36.0'
 
 permissions:
   contents: read

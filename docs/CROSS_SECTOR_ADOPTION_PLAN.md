@@ -513,7 +513,7 @@ release evidence reviewable and reproducible in CI through
 
 **Phase 133 — Historical gate interface boundary hardening** continues Wave 12 with historical gate interface boundary hardening and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
-**Phase 135 — Transactional error recovery and append/index composition** continues Wave 12 with a private transactional rollback primitive and the R3b-11 append/index composition prototype, and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
+**Phase 136 — Transactional error recovery and append/index composition** continues Wave 12 with a private transactional rollback primitive and the R3b-11 append/index composition prototype, and preserves the frozen 3.0 surface, pinned component versions, public API snapshot, and fixed release metrics.
 
 ## Sector packs
 

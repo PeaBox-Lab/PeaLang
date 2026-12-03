@@ -1,4 +1,11 @@
 # Changelog
+## 5.37.0 - Phase 136: Rethrow/caught-error prototype (2026-12-03)
+- Continue the R3b error-handling arc with the R3b-13 private rethrow/caught-error prototype
+- Add `pea-native-rethrow-prototype-v1` to allow rethrowing a caught bound error name inside a catch body
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add regression coverage in `tests/test_native_rethrow_prototype_r3b.py`
+- Update current release metadata to 5.37.0
+
 ## 5.36.0 - Phase 135: Finally/handler-cleanup prototype (2026-12-03)
 - Continue the R3b error-handling arc with the R3b-12 private finally/handler-cleanup prototype
 - Add `pea-native-finally-prototype-v1` for try/finally and try/catch/finally with untyped, optionally bound catch names and string-constant throws

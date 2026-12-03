@@ -15,7 +15,7 @@ MANIFEST = json.loads(
     (ROOT / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
 VERSION = pealang.__version__
 PREVIOUS_VERSION = MANIFEST['previous_version']
-PHASE = 135
+PHASE = 136
 
 FROZEN_DIGEST = ('2e9f93e8506331d00131a33c3b99d799c3893d5f3ea1680acd3d245'
                  '8327d461d')
