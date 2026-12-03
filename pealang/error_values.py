@@ -25,9 +25,10 @@ def build_error(kind: str, message: Any = "", code: Any = "", cause: Any = None,
                 context: Any = None) -> ErrorValue:
     """Create a structured error value suitable for `throw` and host APIs."""
     kind = str(kind)
+    original_kind = kind
     if kind not in EXCEPTION_TYPES:
-        raise PeaError(f"Unknown error kind: {kind}")
-    code = str(code) or kind
+        kind = "Exception"
+    code = str(code) or original_kind
     value = ErrorValue({
         "schema": ERROR_VALUE_SCHEMA,
         "kind": kind,

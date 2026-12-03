@@ -1,4 +1,10 @@
 # Changelog
+## 5.41.0 - Phase 140: Python interop exception hardening (2026-12-03)
+- Harden R4a Python interop: map unknown host Python exceptions to PeaLang `Exception` values while preserving original kind in code
+- Add regression coverage for Python exception mapping in `tests/test_python_bridge_r4a.py`
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.41.0
+
 ## 5.40.0 - Phase 139: Minimal Python interop bridge (2026-12-03)
 - Add R4a minimal Python interop bridge: `pyimport(name)` builtin loads host Python modules for attribute access and calls from PeaLang
 - Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged

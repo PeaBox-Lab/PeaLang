@@ -1,4 +1,4 @@
-> Maintained at 5.40.0 by Phase 139. Strict validation now
+> Maintained at 5.41.0 by Phase 140. Strict validation now
 > fails closed on zero discovery; see `spec/71-ga-handoff-evidence-hardening.md`.
 
 # GA evidence ingest and handoff

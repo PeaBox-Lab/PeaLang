@@ -1,6 +1,6 @@
 {
   "format": "pealang-ga-dossier-v1",
-  "version": "5.40.0",
+  "version": "5.41.0",
   "policy": "template only; every section is false until real external evidence and named approvals are supplied",
   "audit_closure": {
     "passed": false,

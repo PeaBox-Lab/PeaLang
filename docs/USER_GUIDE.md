@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.40.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.41.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1322,7 +1322,8 @@ names.
 
 Phase 139 at `5.40.0` adds the R4a minimal Python interop bridge. Use
 `pyimport(name)` to load a host Python module and then access attributes/call
-functions from PeaLang.
+functions from PeaLang. Phase 140 at `5.41.0` maps unknown host Python exceptions
+to PeaLang `Exception` values while preserving the original kind in `code`.
 
 ```pea
 let m = pyimport("math")

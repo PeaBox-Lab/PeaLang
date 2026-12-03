@@ -1,11 +1,11 @@
 {
-  "version": "5.40.0",
-  "previous_version": "5.39.0",
-  "release_line": "tagged release v5.40.0",
+  "version": "5.41.0",
+  "previous_version": "5.40.0",
+  "release_line": "tagged release v5.41.0",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 139 advances release readiness with the R4a minimal Python interop bridge while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 140 hardens the R4a Python interop bridge with robust host exception mapping while preserving fixed release metrics and the frozen 3.0 core."
 }

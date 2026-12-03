@@ -25,3 +25,11 @@ print js.dumps({"a": 1})
 """)
     # json.dumps returns string
     assert out[0] == '{"a": 1}'
+
+
+def test_python_exception_maps_to_pealang_error():
+    out, _ = _run("""
+let m = pyimport("json")
+try { m.loads("bad") } catch e { print e["kind"] }
+""")
+    assert out == ['Exception']
