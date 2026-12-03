@@ -1,17 +1,18 @@
-"""Private R3b-15 exceptional scope-unwind prototype.
+"""Private R3b-15 exceptional scope-unwind native-lowering module.
 
-Private prototype: not in public API snapshot, analysis namespaces, or public
-native backend. Prototypes module-level ``using`` scopes with exceptional
-unwinding through simple string throws and untyped, optionally bound catch
-handlers. Checks real VM parity for output, result, scope state, and dispose
-log. No native binary. R3b not complete.
+Not in the public API snapshot or analysis namespaces. Supported shapes are
+dispatched by the public native backend (Python-native dispatch). Prototypes
+module-level ``using`` scopes with exceptional unwinding through simple string
+throws and typed or untyped, optionally bound catch handlers. Checks real VM
+parity for output, result, scope state, and dispose log. No native binary.
+R3b not complete.
 """
 from __future__ import annotations
 import hashlib, json
 from dataclasses import dataclass
 from typing import Any, Callable
 from .bytecode import BytecodeModule
-from .error_values import error_value_from_raw
+from .error_values import error_value_from_raw, matches_error
 from .native_backend import (BINARY_OPS, MAX_NATIVE_INSTRUCTIONS, NATIVE_FORMAT, NATIVE_OPS,
     NativeError, NativeInstruction, _NativeFrame, _binary, _decode_constant, _encode_constant, native_supported)
 from .resource_scopes import ResourceScopeManager
@@ -32,7 +33,7 @@ class _Artifact:
 
 @dataclass(frozen=True)
 class _Handler:
-    catch:int; end:int; name:str|None; stack_size:int; scope_depth:int
+    catch:int; end:int; name:str|None; catch_type:str|None; stack_size:int; scope_depth:int
 
 def _valid_const(constants,arg): return isinstance(arg,int) and not isinstance(arg,bool) and 0<=arg<len(constants)
 def _valid_jump(arg,size): return isinstance(arg,int) and not isinstance(arg,bool) and 0<=arg<=size
@@ -42,8 +43,10 @@ def _handler_regions(module):
     for i,x in enumerate(ins):
         if x.op!='PUSH_HANDLER': continue
         a=x.arg
-        if not isinstance(a,dict) or a.get('finally') is not None or a.get('catch_type') is not None: return []
+        if not isinstance(a,dict) or a.get('finally') is not None: return []
         catch=a.get('catch'); end=a.get('end'); name=a.get('name')
+        catch_type=a.get('catch_type')
+        if catch_type is not None and not isinstance(catch_type,str): return []
         if name is not None and not isinstance(name,str): return []
         if not (_valid_jump(catch,size) and _valid_jump(end,size) and i<catch<=end): return []
         depth=0; pop=None
@@ -53,7 +56,7 @@ def _handler_regions(module):
                 if depth==0: pop=pos; break
                 depth-=1
         if pop is None: return []
-        regions.append({'push':i,'pop':pop,'catch':catch,'end':end,'name':name})
+        regions.append({'push':i,'pop':pop,'catch':catch,'end':end,'name':name,'catch_type':catch_type})
     return regions
 
 def _supported(module):
@@ -68,7 +71,9 @@ def _supported(module):
         if x.op in ('JUMP','JUMP_IF_FALSE') and not _valid_jump(x.arg,size): return False
         if x.op=='PUSH_HANDLER':
             a=x.arg
-            if not isinstance(a,dict) or a.get('finally') is not None or a.get('catch_type') is not None: return False
+            if not isinstance(a,dict) or a.get('finally') is not None: return False
+            ct=a.get('catch_type')
+            if ct is not None and not isinstance(ct,str): return False
             if not (_valid_jump(a.get('catch'),size) and _valid_jump(a.get('end'),size)): return False
         if x.op=='POP_HANDLER' and x.arg is not None: return False
         if x.op=='SCOPE_ENTER':
@@ -130,7 +135,7 @@ def _execute(artifact, frame, state, manager, max_instructions, emit):
             if not bool(frame.stack.pop()): frame.ip=x.arg; continue
         elif op=='PUSH_HANDLER':
             a=x.arg
-            state['handlers'].append(_Handler(catch=a['catch'],end=a['end'],name=a.get('name'),stack_size=len(frame.stack),scope_depth=len(state['scopes'])))
+            state['handlers'].append(_Handler(catch=a['catch'],end=a['end'],name=a.get('name'),catch_type=a.get('catch_type'),stack_size=len(frame.stack),scope_depth=len(state['scopes'])))
         elif op=='POP_HANDLER':
             if state['handlers']: state['handlers'].pop()
         elif op=='SCOPE_ENTER':
@@ -146,12 +151,19 @@ def _execute(artifact, frame, state, manager, max_instructions, emit):
             if not record.get('source'): record['source']=artifact.source_name or '<input>'
             if record.get('line') is None: record['line']=x.line
             state['raised']+=1
-            if not state['handlers']: raise NativeError('uncaught throw outside the prototype')
-            h=state['handlers'].pop()
-            del frame.stack[h.stack_size:]
-            _close_scopes(state['scopes'], manager, h.scope_depth)
-            if h.name is not None: frame.env[h.name]=record
-            state['caught']+=1; frame.ip=h.catch; continue
+            handled=False
+            while state['handlers']:
+                h=state['handlers'].pop()
+                del frame.stack[h.stack_size:]
+                _close_scopes(state['scopes'], manager, h.scope_depth)
+                if not matches_error(record, h.catch_type):
+                    continue
+                if h.name is not None: frame.env[h.name]=record
+                state['caught']+=1; frame.ip=h.catch; handled=True; break
+            if not handled:
+                _close_scopes(state['scopes'], manager, 0)
+                raise NativeError('uncaught throw outside the prototype')
+            continue
         elif op=='HALT': frame.halted=True
         else: raise NativeError(f'unsupported scope-unwind prototype op: {op}')
         frame.ip+=1

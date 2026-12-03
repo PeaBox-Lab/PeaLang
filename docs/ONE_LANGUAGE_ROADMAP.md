@@ -268,7 +268,7 @@ Check: `python scripts/verify_native_nested_handler_prototype.py`.
 
 **R3b-15 - Private exceptional scope-unwind prototype (done here):** add an
 underscore-prefixed lowering prototype for module-level `using` scopes unwound
-through simple string throws caught by untyped handlers into
+through simple string throws caught by typed or untyped handlers into
 `pea-native-scope-unwind-prototype-v1`. It checks real VM parity for output,
 result, scope state, and dispose log. No native binary. R3b is not complete.
 

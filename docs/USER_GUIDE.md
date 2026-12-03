@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.46.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.47.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1323,7 +1323,7 @@ names.
 Phase 139 at `5.40.0` adds the R4a minimal Python interop bridge. Use
 `pyimport(name)` to load a host Python module and then access attributes/call
 functions from PeaLang. Phase 140 at `5.41.0` maps unknown host Python exceptions
-to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`. Phase 143 at `5.44.0` adds the R3b-15 exceptional scope-unwind prototype. Phase 144 at `5.45.0` adds the R3b-16 typed nested-handler prototype. Phase 145 at `5.46.0` promotes R3b naming to supported native-lowering dispatch where real.
+to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`. Phase 143 at `5.44.0` adds the R3b-15 exceptional scope-unwind prototype. Phase 144 at `5.45.0` adds the R3b-16 typed nested-handler prototype. Phase 145 at `5.46.0` promotes R3b naming to supported native-lowering dispatch where real. Phase 146 at `5.47.0` extends R3b-15 scope-unwind native-lowering with typed catch support.
 
 ```pea
 let m = pyimport("math")

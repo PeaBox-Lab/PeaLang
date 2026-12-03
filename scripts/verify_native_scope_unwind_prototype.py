@@ -13,7 +13,7 @@ from pealang import __version__ as VERSION  # noqa: E402
 from pealang.compiler import compile_source_to_bytecode  # noqa: E402
 from pealang._r3b_scope_unwind_prototype import _FORMAT, _report  # noqa: E402
 NATIVE_STATUS = 'SCOPE-UNWIND-PROTOTYPE'
-SCOPE = 'private exceptional scope-unwind prototype; no native binary'
+SCOPE = 'private exceptional scope-unwind native-lowering; typed/untyped catch; no native binary'
 
 def _failure(evidence, reason, **fields):
     evidence.unlink(missing_ok=True)

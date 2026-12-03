@@ -38,6 +38,24 @@ def test_scope_unwind_verifier_writes_evidence(tmp_path):
     assert payload['native_status']=='SCOPE-UNWIND-PROTOTYPE'
     assert payload['no_native_binary'] is True
 
+def test_scope_unwind_typed_catch_parity():
+    src = """
+try {
+  using r = "res" {
+    throw "boom"
+  }
+} catch Exception e {
+  print "caught"
+}
+"""
+    module = compile_source_to_bytecode(src)
+    assert _supported(module)
+    parity = _verify(module)
+    assert parity['ok'], parity
+    assert parity['candidate']['output'] == ['caught']
+    assert parity['candidate']['scope'] == {'active': [], 'history': ['r']}
+
+
 def test_frozen_core_public_api_and_manifest_are_unchanged():
     freeze = core_freeze_report()
     assert freeze['freeze']['gate'] == 'PASS'

@@ -101,7 +101,7 @@ def test_scenario_evidence_is_written_only_after_real_pass(tmp_path, monkeypatch
     report = {
         'created_utc': '2026-01-01T00:00:00+00:00',
         'environment': {'platform': 'test'},
-        'artifacts': {'current': {'name': 'pealang-5.46.0-py3-none-any.whl',
+        'artifacts': {'current': {'name': 'pealang-5.47.0-py3-none-any.whl',
                                   'sha256': 'a' * 64}},
     }
     evidence_dir = tmp_path / 'install'

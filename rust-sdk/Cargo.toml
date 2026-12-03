@@ -1,6 +1,6 @@
 [package]
 name = "pealang-rust-sdk"
-version = "5.46.0"
+version = "5.47.0"
 edition = "2021"
 
 [dependencies]
