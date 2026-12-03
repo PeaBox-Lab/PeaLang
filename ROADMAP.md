@@ -1,15 +1,15 @@
 # Forward roadmap: remaining work to GA
 
-Defined 2026-12-03 at `5.44.0` (Phase 143). This section is the statement of
+Defined 2026-12-03 at `5.45.0` (Phase 144). This section is the statement of
 what is left; the phase entries below it remain the historical record.
 
 ## Current position
 
-- The implementation surface is complete and frozen. Phases 106-143 added the
+- The implementation surface is complete and frozen. Phases 106-144 added the
   release and evidence gates; GA does not need another feature family, CLI
   command, flag, or public API symbol.
-- Local line: `v5.44.0`, ahead of `origin/master`; nothing
-  pushed. Full local suite: `v5.44.0` release verification pending.
+- Local line: `v5.45.0`, ahead of `origin/master`; nothing
+  pushed. Full local suite: `v5.45.0` release verification pending.
 - Invariants are immovable: fixed manifest metrics `436`/`500`/`250`/`0`/`PASS`,
   `SECTIONS == 13`, frozen 3.0 digest
   `2e9f93e8506331d00131a33c3b99d799c3893d5f3ea1680acd3d2458327d461d`,
@@ -44,7 +44,7 @@ validated `*.ci.json` manifests that `ci-evidence` discovers:
 - Java 17/21 `surefire-reports` and Node 20/22/24 TypeScript, React and browser
   reports (`typescript-report.txt`, `react-report.txt`, `browser-report.txt`)
   from `java-node-matrix.yml`.
-- `conformance_report.json`, `baseline.json` from the pinned `v5.43.0`
+- `conformance_report.json`, `baseline.json` from the pinned `v5.44.0`
   `perf-baseline` job, and `perf_report.json` from `performance-gate.yml`.
 - `bandit.json`, `pip-audit.json`, `semgrep.sarif`, `trivy.sarif`, `secrets.json`
   from `security-scanners.yml`.
@@ -56,7 +56,7 @@ genuine discovery; an empty root still reports `NO-GO`/`FAIL`.
 
 Retain real artifacts and their `*.attestation.json` manifests:
 
-- Version `1.0.0` wheel and sdist with SHA-256 (the `5.44.0` dist artifacts are
+- Version `1.0.0` wheel and sdist with SHA-256 (the `5.45.0` dist artifacts are
   the internal line, not the GA artifacts), container manifest/digest, SBOM,
   provenance, and verified signature.
 - Reproducibility record, plus clean-install, offline-install, upgrade, and
@@ -110,6 +110,11 @@ depends on E1-E3; E5 is last and is the only step that may change the decision.
 Pushing the seven local commits/tags remains a separate human decision.
 
 ---
+
+## 5.45.0 - Phase 144: Typed nested-handler prototype (2026-12-03)
+- Add R3b-16 private typed nested-handler prototype for nested handlers with typed/untyped catches and structured error field reads
+- Wire into public native-backend dispatch; preserve frozen core, API snapshot, and fixed metrics
+- Add regression checks in `tests/test_native_typed_nested_prototype_r3b.py`
 
 ## 5.44.0 - Phase 143: Exceptional scope-unwind prototype (2026-12-03)
 - Add R3b-15 private exceptional scope-unwind prototype for `using` scopes unwound through simple throws

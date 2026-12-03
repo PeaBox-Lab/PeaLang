@@ -1,0 +1,130 @@
+{
+  "artifact": {
+    "name": "pealang-5.45.0-py3-none-any.whl",
+    "sha256": "7ec4ff87dd310a7a7cac9b1a87a7259e47d2e720e1941ccbaf6e0fa26d521252"
+  },
+  "checks": {
+    "console_script": true,
+    "doctor": true,
+    "hello_program": true,
+    "module_help": true,
+    "pe_alias": true,
+    "pip_install": true,
+    "venv": true
+  },
+  "commands": {
+    "console_script": {
+      "argv": [
+        "<work>\\venv\\Scripts\\pea.exe",
+        "--help"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PeaLang 5.45.0\nusage: pea <command> [args]\nstart: pea help | pea info | pea doctor | pea run FILE | pea eval -e CODE\nroadmap: docs/ONE_LANGUAGE_ROADMAP.md\n"
+    },
+    "doctor": {
+      "argv": [
+        "<work>\\venv\\Scripts\\python.exe",
+        "-m",
+        "pealang.cli",
+        "doctor",
+        "<repo>"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"python\": \"3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]\",\n  \"executable\": \"C:\\\\Users\\\\Rajesh\\\\AppData\\\\Local\\\\Temp\\\\pealang-clean-install-ltpnck11\\\\venv\\\\Scripts\\\\python.exe\",\n  \"platform\": \"win32\",\n  \"pealang\": \"5.45.0\",\n  \"optional_dependencies\": {\n    \"cryptography\": \"51.0.0\",\n    \"fastapi\": \"missing\",\n    \"numpy\": \"missing\",\n    \"onnxruntime\": \"missing\",\n    \"torch\": \"missing\",\n    \"polars\": \"missing\",\n    \"pyarrow\": \"missing\"\n  },\n  \"project_health\": {\n    \"files\": 25,\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"infos\": 0,\n    \"ok\": true\n  }\n}\n"
+    },
+    "hello_program": {
+      "argv": [
+        "<work>\\venv\\Scripts\\python.exe",
+        "-m",
+        "pealang.cli",
+        "run",
+        "examples/getting_started/hello.pea"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Hello from PeaLang!\nx + 1 = 6\nlines: 1\n"
+    },
+    "module_help": {
+      "argv": [
+        "<work>\\venv\\Scripts\\python.exe",
+        "-m",
+        "pealang.cli",
+        "--help"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PeaLang 5.45.0\nusage: pea <command> [args]\nstart: pea help | pea info | pea doctor | pea run FILE | pea eval -e CODE\nroadmap: docs/ONE_LANGUAGE_ROADMAP.md\n"
+    },
+    "pe_alias": {
+      "argv": [
+        "<work>\\venv\\Scripts\\pe.exe",
+        "--help"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PeaLang 5.45.0\nusage: pea <command> [args]\nstart: pea help | pea info | pea doctor | pea run FILE | pea eval -e CODE\nroadmap: docs/ONE_LANGUAGE_ROADMAP.md\n"
+    },
+    "pip_install": {
+      "argv": [
+        "<work>\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "<repo>\\dist\\pealang-5.45.0-py3-none-any.whl"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Processing c:\\users\\rajesh\\documents\\my apps\\github\\pealang\\dist\\pealang-5.45.0-py3-none-any.whl\nCollecting tomli>=2.0\n  Using cached tomli-2.5.0-py3-none-any.whl (14 kB)\nCollecting cryptography>=42\n  Using cached cryptography-51.0.0-cp39-abi3-win_amd64.whl (4.0 MB)\nCollecting typing-extensions>=4.13.2\n  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nCollecting cffi>=2.0.0\n  Using cached cffi-2.1.1-cp310-cp310-win_amd64.whl (185 kB)\nCollecting pycparser\n  Using cached pycparser-3.11-py3-none-any.whl (51 kB)\nInstalling collected packages: typing-extensions, tomli, pycparser, cffi, cryptography, pealang\nSuccessfully installed cffi-2.1.1 cryptography-51.0.0 pealang-5.45.0 pycparser-3.11 tomli-2.5.0 typing-extensions-4.16.0\n"
+    },
+    "venv": {
+      "argv": [
+        "C:\\Users\\Rajesh\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-m",
+        "venv",
+        "<work>\\venv"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "created_utc": "2026-12-03T19:30:57.890290+00:00",
+  "doctor_report": {
+    "executable": "<work>\\venv\\Scripts\\python.exe",
+    "optional_dependencies": {
+      "cryptography": "51.0.0",
+      "fastapi": "missing",
+      "numpy": "missing",
+      "onnxruntime": "missing",
+      "polars": "missing",
+      "pyarrow": "missing",
+      "torch": "missing"
+    },
+    "pealang": "5.45.0",
+    "platform": "win32",
+    "project_health": {
+      "errors": 0,
+      "files": 25,
+      "infos": 0,
+      "ok": true,
+      "warnings": 0
+    },
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "environment": {
+    "github_run": "",
+    "host_executable": "C:\\Users\\Rajesh\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "host_python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "requested_python": "C:\\Users\\Rajesh\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "runner": "local"
+  },
+  "format": "pealang-clean-install-evidence-v1",
+  "ga_status": "NO-GO",
+  "scope": "isolated virtual environment on this machine; not a public-index or clean-machine claim",
+  "status": "PASS",
+  "version": "5.45.0"
+}

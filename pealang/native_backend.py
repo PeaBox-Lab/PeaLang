@@ -40,6 +40,7 @@ def _r3b_prototypes():
         _r3b_scope_unwind_prototype,
         _r3b_structured_error_prototype,
         _r3b_throw_prototype,
+        _r3b_typed_nested_prototype,
     )
     return (
         _r3b_call_prototype,
@@ -56,6 +57,7 @@ def _r3b_prototypes():
         _r3b_finally_prototype,
         _r3b_rethrow_prototype,
         _r3b_scope_unwind_prototype,
+        _r3b_typed_nested_prototype,
     )
 
 

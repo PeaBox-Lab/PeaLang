@@ -1,4 +1,10 @@
 # Changelog
+## 5.45.0 - Phase 144: Typed nested-handler prototype (2026-12-03)
+- Add R3b-16 private typed nested-handler prototype (`pea-native-typed-nested-prototype-v1`) for nested handlers with typed/untyped catches and structured error field reads
+- Wire into public native-backend dispatch; add verifier/tests/docs/workflow
+- Keep frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.45.0
+
 ## 5.44.0 - Phase 143: Exceptional scope-unwind prototype (2026-12-03)
 - Add R3b-15 private exceptional scope-unwind prototype (`pea-native-scope-unwind-prototype-v1`) for `using` scopes unwound through simple string throws caught by untyped handlers
 - Wire into public native-backend dispatch; add verifier/tests/docs/workflow

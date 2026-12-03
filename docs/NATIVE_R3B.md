@@ -473,7 +473,16 @@ scopes unwound through simple string throws caught by untyped handlers, into
 result, scope state, and dispose log. No native binary.
 
 Run: `python scripts/verify_native_scope_unwind_prototype.py`. Evidence reports
-`SCOPE-UNWIND-PROTOTYPE`, `NO-GO`, `r3b_complete: false`. R3b is not complete.
+`SCOPE-UNWIND-PROTOTYPE`, `NO-GO`, `r3b_complete: false`.
+
+## R3b-16: private typed nested-handler prototype
+
+R3b-16 adds `pealang/_r3b_typed_nested_prototype.py` for nested handlers with
+typed/untyped catches and structured error field reads, into
+`pea-native-typed-nested-prototype-v1`. It checks real VM parity. No native
+binary. R3b is not complete.
+
+Run: `python scripts/verify_native_typed_nested_prototype.py`.
 
 ## CI
 

@@ -131,6 +131,13 @@ jobs:
             --source examples/native/scope_unwind.pea \
             --evidence reports/native-r3b/scope-unwind.json
 
+      - name: Verify the private typed nested-handler prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_typed_nested_prototype.py \
+            --source examples/native/typed_nested.pea \
+            --evidence reports/native-r3b/typed-nested.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -149,6 +156,7 @@ jobs:
             tests/test_native_rethrow_prototype_r3b.py \
             tests/test_native_nested_handler_prototype_r3b.py \
             tests/test_native_scope_unwind_prototype_r3b.py \
+            tests/test_native_typed_nested_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

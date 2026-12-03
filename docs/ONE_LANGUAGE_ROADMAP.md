@@ -274,6 +274,14 @@ result, scope state, and dispose log. No native binary. R3b is not complete.
 
 Check: `python scripts/verify_native_scope_unwind_prototype.py`.
 
+**R3b-16 - Private typed nested-handler prototype (done here):** add an
+underscore-prefixed lowering prototype for nested handlers with typed/untyped
+catches and structured error field reads into
+`pea-native-typed-nested-prototype-v1`. It checks real VM parity. No native
+binary. R3b is not complete.
+
+Check: `python scripts/verify_native_typed_nested_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

@@ -17,6 +17,7 @@ pealang/_r3b_scalar_bindings_prototype.py
 pealang/_r3b_scope_unwind_prototype.py
 pealang/_r3b_structured_error_prototype.py
 pealang/_r3b_throw_prototype.py
+pealang/_r3b_typed_nested_prototype.py
 pealang/advanced_ml.py
 pealang/agent_governance.py
 pealang/agent_safety.py
@@ -419,6 +420,7 @@ tests/test_native_scope_unwind_prototype_r3b.py
 tests/test_native_structured_error_prototype_r3b.py
 tests/test_native_testing_v038.py
 tests/test_native_throw_prototype_r3b.py
+tests/test_native_typed_nested_prototype_r3b.py
 tests/test_notebook_ide_v180.py
 tests/test_notebook_v129.py
 tests/test_numerics_v114.py

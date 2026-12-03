@@ -1,0 +1,3 @@
+try {
+  try { throw error("ValueError","bad") } catch ValueError e { print e["kind"] }
+} catch Exception e { print e["kind"] }
