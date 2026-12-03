@@ -8,9 +8,9 @@ PeaLang is designed to complement existing ecosystems such as Python, FastAPI, J
 
 ## Release Status
 
-**Version: 5.38.0** - current tagged release across package, SDK, runtime, and specification metadata.
+**Version: 5.39.0** - current tagged release across package, SDK, runtime, and specification metadata.
 
-`5.38.0` is the unified release identifier for the tagged v5.38.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
+`5.39.0` is the unified release identifier for the tagged v5.39.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
 
 See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, `docs/ONE_LANGUAGE_ROADMAP.md` for the one-language adoption program, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
 
@@ -262,7 +262,7 @@ opens the interactive REPL; type `help` or `?` there for commands. See
 
 If you have the current wheel:
 
-    pip install dist/pealang-5.38.0-py3-none-any.whl
+    pip install dist/pealang-5.39.0-py3-none-any.whl
 
 ### Build a single-file launcher
 
@@ -1799,6 +1799,13 @@ natively (Python-native dispatch, no C binary) instead of falling back to the
 VM. Import-module prototypes that require external module maps still fall back
 to the VM. It keeps the frozen language core, public API snapshot, component
 pins, and fixed release metrics unchanged.
+
+### Nested-handler prototype
+
+Phase 138 at **5.39.0** adds the private R3b-14 nested-handler prototype for
+nested try/catch with simple string throws and untyped, optionally bound catch
+names. It keeps the frozen language core, public API snapshot, component pins,
+and fixed release metrics unchanged.
 
 ### Project queries
 

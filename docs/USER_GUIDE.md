@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.38.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.39.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1311,6 +1311,12 @@ Phase 137 at `5.38.0` promotes supported R3b prototype shapes into the public
 native backend dispatch path. `NativeRuntime` executes supported R3b shapes
 natively instead of falling back to the VM; import-module prototypes requiring
 external module maps still fall back to the VM.
+
+### Nested-handler prototype
+
+Phase 138 at `5.39.0` adds the private R3b-14 nested-handler prototype for
+nested try/catch with simple string throws and untyped, optionally bound catch
+names.
 
 ### Transactional error recovery (production API)
 

@@ -1,7 +1,7 @@
-# PeaLang Browser SDK (5.38.0)
+# PeaLang Browser SDK (5.39.0)
 
 ## Shipped export
 
 - `loadPeaWasm(url, imports)` — fetch and instantiate a WebAssembly module.
 
-See `docs/WEB_SDK.md` for the full contract. Version: 5.38.0.
+See `docs/WEB_SDK.md` for the full contract. Version: 5.39.0.

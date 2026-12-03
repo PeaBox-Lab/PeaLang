@@ -443,8 +443,27 @@ evidence says:
 - `public_native.public_runtime_mode: "vm"`.
 
 Nested handlers, typed catch changes, finally, and exceptional scope unwinding
-remain outside this prototype. The public native path still falls back to the
-VM for rethrow programs.
+remain outside this prototype. The public native backend now supports rethrow programs via R3b native dispatch.
+
+## R3b-14: private nested-handler prototype
+
+R3b-14 adds `pealang/_r3b_nested_handler_prototype.py`, a private module that
+lowers module-level nested `PUSH_HANDLER`/`POP_HANDLER`/`RAISE` control flow for
+simple string throws with untyped, optionally bound catch names into
+`pea-native-nested-handler-prototype-v1`. It checks real VM parity for output,
+result, and handler cleanup. It produces no native binary.
+
+Run the check:
+
+```bash
+python scripts/verify_native_nested_handler_prototype.py
+```
+
+Evidence says `status: PASS` only after real parity, `native_status:
+NESTED-HANDLER-PROTOTYPE`, `ga_status: NO-GO`, `r3b_complete: false`,
+`no_native_binary: true`, and `public_runtime_mode: "native"`. Typed catch
+changes, finally-with-nesting interactions outside scope, and exceptional scope
+unwinding remain outside this prototype.
 
 ## CI
 
@@ -452,7 +471,7 @@ VM for rethrow programs.
 Windows, and macOS with `ziglang==0.13.0`, builds both the subset binary and the
 private collection prototype binary, verifies the private call, iterator,
 throw, structured-error, resource-scope, scalar-binding, import/module, append,
-append/index composition, finally/handler-cleanup, and rethrow/caught-error
+append/index composition, finally/handler-cleanup, rethrow/caught-error, and nested-handler
 prototypes, runs the tests, and uploads the binaries and evidence. It does not
 publish or sign anything.
 
@@ -465,11 +484,10 @@ publish or sign anything.
   and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
   in-memory import/module loading in R3b-9, append in R3b-10,
   append/index composition in R3b-11, finally/handler-cleanup in R3b-12, and
-  rethrow/caught-error in R3b-13. Supported R3b shapes are now dispatched by the
+  rethrow/caught-error in R3b-13, and nested handlers in R3b-14. Supported R3b shapes are now dispatched by the
   public native backend (Python-native execution, no C binary); unsupported shapes
-  still fall back to the VM. Nested handlers, typed catch changes, exceptional
-  scope unwinding, and external module-map imports remain outside the public
-  native dispatch;
+  still fall back to the VM. Typed catch changes, exceptional scope unwinding, and external module-map
+  imports remain outside the public native dispatch;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

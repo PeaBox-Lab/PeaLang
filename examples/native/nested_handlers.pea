@@ -1,0 +1,10 @@
+try {
+  try {
+    throw "inner"
+  } catch e {
+    print e
+  }
+  print "after"
+} catch e {
+  print "outer"
+}

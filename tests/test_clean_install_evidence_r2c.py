@@ -10,7 +10,7 @@ if str(SCRIPTS) not in sys.path:
 
 import verify_clean_install as evidence  # noqa: E402
 
-VERSION = '5.38.0'
+VERSION = '5.39.0'
 WHEEL = ROOT / 'dist' / f'pealang-{VERSION}-py3-none-any.whl'
 
 

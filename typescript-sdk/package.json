@@ -1,6 +1,6 @@
 {
   "name": "@pealang/client",
-  "version": "5.38.0",
+  "version": "5.39.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

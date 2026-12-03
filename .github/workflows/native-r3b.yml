@@ -117,6 +117,13 @@ jobs:
             --source examples/native/rethrow.pea \
             --evidence reports/native-r3b/rethrow-caught.json
 
+      - name: Verify the private nested-handler prototype
+        shell: bash
+        run: |
+          python scripts/verify_native_nested_handler_prototype.py \
+            --source examples/native/nested_handlers.pea \
+            --evidence reports/native-r3b/nested-handlers.json
+
       - name: Run R3b subset and prototype tests
         run: |
           python -m pytest \
@@ -133,6 +140,7 @@ jobs:
             tests/test_native_compose_prototype_r3b.py \
             tests/test_native_finally_prototype_r3b.py \
             tests/test_native_rethrow_prototype_r3b.py \
+            tests/test_native_nested_handler_prototype_r3b.py \
             -q
 
       - name: Upload native subset and prototype evidence

@@ -255,6 +255,17 @@ snapshot, versions, or frozen digest. R3b is not complete. See
 
 Check: `python scripts/verify_native_rethrow_prototype.py`.
 
+**R3b-14 - Private nested-handler prototype (done here):** add an
+underscore-prefixed lowering prototype for module-level nested
+`PUSH_HANDLER`/`POP_HANDLER`/`RAISE` control flow for simple string throws with
+untyped, optionally bound catch names into `pea-native-nested-handler-prototype-v1`.
+It checks real VM parity for output, result, and handler cleanup. It produces no
+native binary, does not model typed catch changes, finally-with-nesting
+interactions outside scope, or exceptional scope unwinding. R3b is not complete.
+See `docs/NATIVE_R3B.md`.
+
+Check: `python scripts/verify_native_nested_handler_prototype.py`.
+
 ### R4 - Python bridge
 
 Import CPython modules and expose a C-API compatibility shim so existing Python

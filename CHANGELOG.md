@@ -1,4 +1,11 @@
 # Changelog
+## 5.39.0 - Phase 138: Nested-handler prototype (2026-12-03)
+- Continue the R3b error-handling arc with the R3b-14 private nested-handler prototype
+- Add `pea-native-nested-handler-prototype-v1` for nested try/catch with simple string throws and untyped, optionally bound catch names
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add regression coverage in `tests/test_native_nested_handler_prototype_r3b.py`
+- Update current release metadata to 5.39.0
+
 ## 5.38.0 - Phase 137: R3b native-backend dispatch promotion (2026-12-03)
 - Promote supported R3b prototype shapes into the public native backend dispatch path
 - `pealang.native_supported`/`NativeRuntime` now execute supported R3b shapes natively (Python-native dispatch, no C binary) instead of falling back to VM
