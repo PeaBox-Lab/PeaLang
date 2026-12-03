@@ -1,4 +1,10 @@
 # Changelog
+## 5.40.0 - Phase 139: Minimal Python interop bridge (2026-12-03)
+- Add R4a minimal Python interop bridge: `pyimport(name)` builtin loads host Python modules for attribute access and calls from PeaLang
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add regression coverage in `tests/test_python_bridge_r4a.py`
+- Update current release metadata to 5.40.0
+
 ## 5.39.0 - Phase 138: Nested-handler prototype (2026-12-03)
 - Continue the R3b error-handling arc with the R3b-14 private nested-handler prototype
 - Add `pea-native-nested-handler-prototype-v1` for nested try/catch with simple string throws and untyped, optionally bound catch names

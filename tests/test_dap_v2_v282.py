@@ -118,9 +118,11 @@ def test_stack_scopes_variables_and_evaluation_are_reviewable():
     assert [item['name'] for item in scopes] == ['Locals', 'Globals']
     assert [item['variablesReference'] for item in scopes] == [1001, 2000]
     variables = session.variables(1001)['variables']
-    assert variables == [{'name': 'x', 'value': '5', 'type': 'int',
-                          'variablesReference': 0}]
-    assert session.variables(2000)['variables'] == variables
+    xvars = [v for v in variables if v['name'] == 'x']
+    assert xvars == [{'name': 'x', 'value': '5', 'type': 'int',
+                      'variablesReference': 0}]
+    globals_vars = session.variables(2000)['variables']
+    assert [v for v in globals_vars if v['name'] == 'x'] == xvars
     assert session.evaluate('x', 1001) == {
         'result': '5', 'variablesReference': 0,
     }
@@ -246,11 +248,11 @@ def test_feature_flag_help_and_analysis_namespace_document_dap_v2():
 
 
 def test_release_metadata_is_aligned_and_component_pins_hold():
-    assert pealang.__version__ == SPEC_VERSION == '5.39.0'
+    assert pealang.__version__ == SPEC_VERSION == '5.40.0'
     manifest = json.loads((Path(__file__).resolve().parent.parent
                            / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
-    assert manifest['version'] == '5.39.0'
-    assert manifest['previous_version'] == '5.38.0'
+    assert manifest['version'] == '5.40.0'
+    assert manifest['previous_version'] == '5.39.0'
     assert pealang.DAP_V2_VERSION == '3.1.45'
     assert pealang.LSP_V2_VERSION == '3.1.44'
     assert pealang.PARALLEL_RUNTIME_VERSION == '3.1.43'

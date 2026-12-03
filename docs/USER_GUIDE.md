@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.39.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.40.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1317,6 +1317,17 @@ external module maps still fall back to the VM.
 Phase 138 at `5.39.0` adds the private R3b-14 nested-handler prototype for
 nested try/catch with simple string throws and untyped, optionally bound catch
 names.
+
+### Minimal Python interop bridge
+
+Phase 139 at `5.40.0` adds the R4a minimal Python interop bridge. Use
+`pyimport(name)` to load a host Python module and then access attributes/call
+functions from PeaLang.
+
+```pea
+let m = pyimport("math")
+print m.sqrt(9)
+```
 
 ### Transactional error recovery (production API)
 

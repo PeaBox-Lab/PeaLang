@@ -455,6 +455,7 @@ tests/test_pre_v1_evidence_v0992.py
 tests/test_production_ml_v054.py
 tests/test_project_templates_v2_v289.py
 tests/test_protocols_traits_v2.py
+tests/test_python_bridge_r4a.py
 tests/test_quality_gate_v229.py
 tests/test_rc_acceptance_v095.py
 tests/test_rc_hardening_v089.py

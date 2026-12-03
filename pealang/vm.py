@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass,field
 from pathlib import Path
+import importlib
 from .bytecode import BytecodeModule,Op
 from .error_values import build_error, error_value_from_raw, matches_error
 from .iterators import make_iterator,iterator_next,has_next,peek,close_iterator,ITER_EXHAUSTED
@@ -29,7 +30,7 @@ class VirtualMachine:
   self.output=output or print;self.max_instructions=max_instructions;self.debug_hook=debug_hook;self.module_loader=module_loader;self.instrumentation=instrumentation;self.module_resolver=module_resolver;self.scope_manager=scope_manager or ResourceScopeManager();self.reset()
  def reset(self):self.instructions=0;self.stack=[];self.frames=[];self.exports={};self.paused=False;self.breakpoints=set();self.last_event=None;self.module_cache={};self.module_loading=set()
  def run(self,module,globals=None):
-  self.module=module;env=dict(globals or {});env.update({'len':len,'str':str,'int':int,'number':float,'upper':lambda x:str(x).upper(),'lower':lambda x:str(x).lower(),'append':lambda a,x:(a.append(x) or a),'iter':make_iterator,'next':iterator_next,'has_next':has_next,'peek':peek,'error':build_error,'scopes':{'current':lambda:scope_summary(self.scope_manager.current()),'snapshot':lambda:scope_summary(self.scope_manager),'dispose':dispose}})
+  self.module=module;env=dict(globals or {});env.update({'len':len,'str':str,'int':int,'number':float,'upper':lambda x:str(x).upper(),'lower':lambda x:str(x).lower(),'append':lambda a,x:(a.append(x) or a),'iter':make_iterator,'next':iterator_next,'has_next':has_next,'peek':peek,'error':build_error,'pyimport':lambda name:importlib.import_module(str(name)),'scopes':{'current':lambda:scope_summary(self.scope_manager.current()),'snapshot':lambda:scope_summary(self.scope_manager),'dispose':dispose}})
   self.frames=[Frame(module.code,env,name='<module>')];return self.loop()
  def pop(self):
   if not self.stack:raise VMError('Stack underflow')
