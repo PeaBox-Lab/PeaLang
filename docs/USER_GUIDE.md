@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.43.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.44.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1323,7 +1323,7 @@ names.
 Phase 139 at `5.40.0` adds the R4a minimal Python interop bridge. Use
 `pyimport(name)` to load a host Python module and then access attributes/call
 functions from PeaLang. Phase 140 at `5.41.0` maps unknown host Python exceptions
-to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`.
+to PeaLang `Exception` values while preserving the original kind in `code`. Phase 141 at `5.42.0` adds stdlib roundtrip/iteration coverage. Phase 142 at `5.43.0` adds interpreter parity for `pyimport`. Phase 143 at `5.44.0` adds the R3b-15 exceptional scope-unwind prototype.
 
 ```pea
 let m = pyimport("math")

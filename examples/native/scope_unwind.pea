@@ -1,0 +1,8 @@
+try {
+  using r = "res" {
+    print "in"
+    throw "boom"
+  }
+} catch e {
+  print "caught"
+}

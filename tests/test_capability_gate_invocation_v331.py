@@ -108,7 +108,7 @@ def test_baseline_and_evidence_boundary_track_active_release():
     assert '--baseline baseline.json' in perf
     assert 'perf_report.json' in perf
     handoff = (ROOT / 'docs/GA_EVIDENCE_HANDOFF.md').read_text(encoding='utf-8')
-    assert f'Current release: {VERSION}. Phase 142 maintains' in handoff
+    assert f'Current release: {VERSION}. Phase 143 maintains' in handoff
     assert f'`v{PREVIOUS_VERSION}` `perf-baseline` job' in handoff
     assert 'exit `NO-GO`/`FAIL`' in handoff
     for name in CAPABILITY_GATES:

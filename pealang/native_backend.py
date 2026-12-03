@@ -37,6 +37,7 @@ def _r3b_prototypes():
         _r3b_resource_scope_prototype,
         _r3b_rethrow_prototype,
         _r3b_scalar_bindings_prototype,
+        _r3b_scope_unwind_prototype,
         _r3b_structured_error_prototype,
         _r3b_throw_prototype,
     )
@@ -54,6 +55,7 @@ def _r3b_prototypes():
         _r3b_compose_prototype,
         _r3b_finally_prototype,
         _r3b_rethrow_prototype,
+        _r3b_scope_unwind_prototype,
     )
 
 

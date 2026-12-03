@@ -465,6 +465,16 @@ NESTED-HANDLER-PROTOTYPE`, `ga_status: NO-GO`, `r3b_complete: false`,
 changes, finally-with-nesting interactions outside scope, and exceptional scope
 unwinding remain outside this prototype.
 
+## R3b-15: private exceptional scope-unwind prototype
+
+R3b-15 adds `pealang/_r3b_scope_unwind_prototype.py` for module-level `using`
+scopes unwound through simple string throws caught by untyped handlers, into
+`pea-native-scope-unwind-prototype-v1`. It checks real VM parity for output,
+result, scope state, and dispose log. No native binary.
+
+Run: `python scripts/verify_native_scope_unwind_prototype.py`. Evidence reports
+`SCOPE-UNWIND-PROTOTYPE`, `NO-GO`, `r3b_complete: false`. R3b is not complete.
+
 ## CI
 
 `.github/workflows/native-r3b.yml` runs by `workflow_dispatch` on Ubuntu,
@@ -484,10 +494,10 @@ publish or sign anything.
   and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
   in-memory import/module loading in R3b-9, append in R3b-10,
   append/index composition in R3b-11, finally/handler-cleanup in R3b-12, and
-  rethrow/caught-error in R3b-13, and nested handlers in R3b-14. Supported R3b shapes are now dispatched by the
+  rethrow/caught-error in R3b-13, nested handlers in R3b-14, and exceptional scope unwind in R3b-15. Supported R3b shapes are now dispatched by the
   public native backend (Python-native execution, no C binary); unsupported shapes
-  still fall back to the VM. Typed catch changes, exceptional scope unwinding, and external module-map
-  imports remain outside the public native dispatch;
+  still fall back to the VM. Typed catch changes and external module-map imports remain outside the public
+  native dispatch;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

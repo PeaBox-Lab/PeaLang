@@ -1,4 +1,10 @@
 # Changelog
+## 5.44.0 - Phase 143: Exceptional scope-unwind prototype (2026-12-03)
+- Add R3b-15 private exceptional scope-unwind prototype (`pea-native-scope-unwind-prototype-v1`) for `using` scopes unwound through simple string throws caught by untyped handlers
+- Wire into public native-backend dispatch; add verifier/tests/docs/workflow
+- Keep frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.44.0
+
 ## 5.43.0 - Phase 142: Python interop interpreter parity (2026-12-03)
 - Add `pyimport` builtin to the interpreter for parity with the VM Python bridge
 - Add regression coverage for interpreter pyimport in `tests/test_python_bridge_r4a.py`

@@ -1,11 +1,11 @@
 {
-  "version": "5.43.0",
-  "previous_version": "5.42.0",
-  "release_line": "tagged release v5.43.0",
+  "version": "5.44.0",
+  "previous_version": "5.43.0",
+  "release_line": "tagged release v5.44.0",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 142 adds pyimport interpreter parity for the R4 Python interop bridge while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 143 advances release readiness with the R3b-15 exceptional scope-unwind prototype while preserving fixed release metrics and the frozen 3.0 core."
 }

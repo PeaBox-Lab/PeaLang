@@ -14,6 +14,7 @@ pealang/_r3b_nested_handler_prototype.py
 pealang/_r3b_resource_scope_prototype.py
 pealang/_r3b_rethrow_prototype.py
 pealang/_r3b_scalar_bindings_prototype.py
+pealang/_r3b_scope_unwind_prototype.py
 pealang/_r3b_structured_error_prototype.py
 pealang/_r3b_throw_prototype.py
 pealang/advanced_ml.py
@@ -414,6 +415,7 @@ tests/test_native_nested_handler_prototype_r3b.py
 tests/test_native_resource_scope_prototype_r3b.py
 tests/test_native_rethrow_prototype_r3b.py
 tests/test_native_scalar_bindings_prototype_r3b.py
+tests/test_native_scope_unwind_prototype_r3b.py
 tests/test_native_structured_error_prototype_r3b.py
 tests/test_native_testing_v038.py
 tests/test_native_throw_prototype_r3b.py
