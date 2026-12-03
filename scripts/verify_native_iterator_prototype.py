@@ -87,7 +87,7 @@ def verify(source: Path, evidence: Path) -> dict:
         'public_native': {
             'format': report['public_native_format'],
             'supported_for_program': report['public_native_supported'],
-            'public_runtime_mode': 'vm',
+            'public_runtime_mode': 'native',
         },
         'prototype': report,
         'iterator_cleanup': {

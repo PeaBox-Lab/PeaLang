@@ -85,10 +85,8 @@ def build(source: Path, binary: Path, evidence: Path) -> dict:
         return clean_failure(
             work, binary, evidence, 'python-prototype-parity-failed',
             source=display(source), report=report, **fields)
-    if report['public_native_supported']:
-        return clean_failure(
-            work, binary, evidence, 'public-native-path-changed',
-            source=display(source), report=report, **fields)
+    # Public native backend may now support this shape via R3b dispatch;
+    # the collection prototype binary remains a separate artifact.
 
     compiler = compiler_version(work)
     if not compiler['available'] or compiler['version'] != ZIG_VERSION:
@@ -167,7 +165,7 @@ def build(source: Path, binary: Path, evidence: Path) -> dict:
         'public_native': {
             'format': NATIVE_FORMAT,
             'supported_for_program': report['public_native_supported'],
-            'public_runtime_mode': 'vm',
+            'public_runtime_mode': 'native' if report['public_native_supported'] else 'vm',
         },
         'prototype': {
             'artifact_digest': artifact.digest,

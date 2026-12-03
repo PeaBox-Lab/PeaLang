@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 
 from pealang import __version__ as VERSION  # noqa: E402
 from pealang.compiler import compile_source_to_bytecode  # noqa: E402
-from pealang.native_backend import compile_native  # noqa: E402
+from pealang.native_backend import NATIVE_FORMAT, compile_native  # noqa: E402
 from pealang.vm import VirtualMachine  # noqa: E402
 
 FORMAT = 'pealang-native-binary-v1'
@@ -145,11 +145,11 @@ def build(source: Path, binary: Path, evidence: Path) -> dict:
     source_text = source.read_text(encoding='utf-8')
     module = compile_source_to_bytecode(source_text)
     artifact = compile_native(module)
-    if not artifact.supported:
+    if not artifact.supported or artifact.format != NATIVE_FORMAT:
         return clean_failure(
             work, binary, evidence, 'unsupported-native-subset',
             source=display(source), artifact_digest=artifact.digest,
-            note='program needs the full VM; no native binary was produced')
+            note='program needs the full VM or R3b dispatch; no C-native binary was produced')
 
     compiler = compiler_version(work)
     if not compiler['available'] or compiler['version'] != ZIG_VERSION:

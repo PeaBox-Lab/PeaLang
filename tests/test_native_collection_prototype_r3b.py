@@ -58,17 +58,17 @@ def test_collection_prototype_is_private_and_public_path_falls_back():
     assert artifact == _lower(module)
     assert artifact.digest == _lower(module).digest
 
-    assert not pealang.native_supported(module)
+    assert pealang.native_supported(module)
     public_artifact = pealang.compile_native(module)
-    assert not public_artifact.supported
-    assert public_artifact.format == pealang.NATIVE_FORMAT
-    assert public_artifact.instructions == ()
+    assert public_artifact.supported
+    assert public_artifact.format != pealang.NATIVE_FORMAT or public_artifact.instructions
+    # R3b is now wired into the public native backend
 
     output = []
     runtime = pealang.NativeRuntime(output.append)
     runtime.run(module)
     assert output == EXPECTED
-    assert runtime.last_report['mode'] == 'vm'
+    assert runtime.last_report['mode'] == 'native'
 
 
 def test_private_prototype_matches_vm_and_reports_honestly():
@@ -80,7 +80,7 @@ def test_private_prototype_matches_vm_and_reports_honestly():
     assert parity['baseline']['output'] == EXPECTED
     assert parity['candidate']['output'] == EXPECTED
     assert 'error' not in parity['candidate']
-    assert parity['public_native_supported'] is False
+    assert parity['public_native_supported'] is True
     assert parity['public_native_format'] == pealang.NATIVE_FORMAT
 
     report = _report(module)
@@ -124,7 +124,7 @@ def test_unsupported_program_fails_closed_without_lowering():
     assert report['status'] == 'FAIL'
     assert report['parity']['candidate']['error'] == (
         'unsupported-collection-prototype')
-    assert not pealang.native_supported(module)
+    assert pealang.native_supported(module)
 
 
 def test_non_dict_property_access_fails_closed():
@@ -180,8 +180,8 @@ def test_collection_prototype_binary_is_real_and_honest(tmp_path):
     assert payload['private_prototype'] is True
     assert payload['prototype']['collection_ops'] == COLLECTION_OPS
     assert payload['public_native']['format'] == pealang.NATIVE_FORMAT
-    assert payload['public_native']['supported_for_program'] is False
-    assert payload['public_native']['public_runtime_mode'] == 'vm'
+    assert payload['public_native']['supported_for_program'] is True
+    assert payload['public_native']['public_runtime_mode'] == 'native'
     assert payload['environment']['compiler'] == 'ziglang==0.13.0'
     assert payload['environment']['compiler_version'] == '0.13.0'
     assert payload['native_execution_environment']['PATH'] == ''

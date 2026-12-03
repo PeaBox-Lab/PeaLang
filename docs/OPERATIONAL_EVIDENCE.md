@@ -65,7 +65,7 @@ lists `approval_requirements` but contains no approvals object and always yields
 
 ```sh
 python scripts/verify_install_scenarios.py \
-  --previous-wheel dist/pealang-5.36.0-py3-none-any.whl
+  --previous-wheel dist/pealang-5.37.0-py3-none-any.whl
 ```
 
 The harness creates isolated virtual environments and runs checks from outside

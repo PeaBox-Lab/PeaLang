@@ -1,4 +1,12 @@
 # Changelog
+## 5.38.0 - Phase 137: R3b native-backend dispatch promotion (2026-12-03)
+- Promote supported R3b prototype shapes into the public native backend dispatch path
+- `pealang.native_supported`/`NativeRuntime` now execute supported R3b shapes natively (Python-native dispatch, no C binary) instead of falling back to VM
+- Keep import-module prototypes requiring external module maps on the VM fallback path
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Add regression coverage in `tests/test_native_backend_v274.py` and updated R3b prototype tests
+- Update current release metadata to 5.38.0
+
 ## 5.37.0 - Phase 136: Rethrow/caught-error prototype (2026-12-03)
 - Continue the R3b error-handling arc with the R3b-13 private rethrow/caught-error prototype
 - Add `pea-native-rethrow-prototype-v1` to allow rethrowing a caught bound error name inside a catch body

@@ -186,7 +186,7 @@ cleanup match. The evidence says:
 Structured error values, bound or typed catch, `finally`, nested handlers,
 rethrow, calls, collections, iterators, imports, async, resource scopes, and
 stdlib bindings remain outside this prototype. The public native path still
-falls back to the VM for exception programs.
+supports exception programs via R3b native dispatch.
 
 ## R3b-6: private structured-error/catch prototype
 
@@ -320,8 +320,7 @@ output, result, and loader/cache counts match. The evidence says:
 
 Nested imports, functions, calls, collections, iterators, exceptions, handlers,
 scopes, async, branches, binary operations, import manifests, resolver rules,
-and physical file resolution remain outside this prototype. The public native
-path still falls back to the VM for module programs.
+and physical file resolution remain outside this prototype. The public native backend still falls back to the VM for module programs that require external module maps.
 
 ## R3b-10: private append host-call prototype
 
@@ -415,8 +414,7 @@ evidence says:
 Typed dispatch, structured error field reads, nested handlers, rethrow,
 exceptional scope unwinding, and finally execution for uncaught throws through
 finally-only handlers remain outside this prototype (the prototype matches the
-current VM's behavior for the uncaught finally-only case). The public native
-path still falls back to the VM for finally programs.
+current VM's behavior for the uncaught finally-only case). The public native backend now supports finally programs via R3b native dispatch.
 
 ## R3b-13: private rethrow/caught-error prototype
 
@@ -467,10 +465,11 @@ publish or sign anything.
   and normal-exit resource scopes in R3b-7, scalar builtins in R3b-8,
   in-memory import/module loading in R3b-9, append in R3b-10,
   append/index composition in R3b-11, finally/handler-cleanup in R3b-12, and
-  rethrow/caught-error in R3b-13, but none are public native yet. Nested
-  handlers, typed catch changes, and exceptional scope unwinding remain outside
-  the private exception and scope prototypes; physical module resolution is
-  outside the private import prototype;
+  rethrow/caught-error in R3b-13. Supported R3b shapes are now dispatched by the
+  public native backend (Python-native execution, no C binary); unsupported shapes
+  still fall back to the VM. Nested handlers, typed catch changes, exceptional
+  scope unwinding, and external module-map imports remain outside the public
+  native dispatch;
 - a native front end or PEAC loader so source does not need CPython to compile;
 - CLI parity for `pea run`, `pea build`, and diagnostics in the native binary;
 - cross-OS differential tests against the Python runtime;

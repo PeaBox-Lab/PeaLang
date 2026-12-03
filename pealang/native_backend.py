@@ -22,6 +22,62 @@ from typing import Any, Callable
 from .bytecode import BytecodeModule
 from .fast_interpreter import BINARY_OPS, fast_path_supported
 
+
+def _r3b_prototypes():
+    """Lazily load R3b prototype modules (avoid circular imports)."""
+    from . import (
+        _r3b_append_prototype,
+        _r3b_call_prototype,
+        _r3b_collection_prototype,
+        _r3b_compose_prototype,
+        _r3b_finally_prototype,
+        _r3b_import_prototype,
+        _r3b_iterator_prototype,
+        _r3b_resource_scope_prototype,
+        _r3b_rethrow_prototype,
+        _r3b_scalar_bindings_prototype,
+        _r3b_structured_error_prototype,
+        _r3b_throw_prototype,
+    )
+    return (
+        _r3b_call_prototype,
+        _r3b_scalar_bindings_prototype,
+        _r3b_collection_prototype,
+        _r3b_iterator_prototype,
+        _r3b_throw_prototype,
+        _r3b_structured_error_prototype,
+        _r3b_resource_scope_prototype,
+        _r3b_import_prototype,
+        _r3b_append_prototype,
+        _r3b_compose_prototype,
+        _r3b_finally_prototype,
+        _r3b_rethrow_prototype,
+    )
+
+
+def _r3b_supported(module: BytecodeModule) -> bool:
+    for proto in _r3b_prototypes():
+        try:
+            if proto._supported(module):
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def _run_r3b(module: BytecodeModule, output, max_instructions: int):
+    for proto in _r3b_prototypes():
+        try:
+            if not proto._supported(module):
+                continue
+        except Exception:
+            continue
+        result = proto._run(module, output=output,
+                            max_instructions=max_instructions)
+        result['_r3b_format'] = getattr(proto, '_FORMAT', 'pea-native-r3b-v1')
+        return result
+    return None
+
 NATIVE_BACKEND_VERSION = '3.1.41'
 NATIVE_FORMAT = 'pea-native-ir-v1'
 MAX_NATIVE_INSTRUCTIONS = 100_000
@@ -101,11 +157,12 @@ def _decode_constant(encoded: dict[str, Any]) -> Any:
 
 
 def native_supported(module: BytecodeModule) -> bool:
-    """Return whether *module* can be lowered to native IR."""
+    """Return whether *module* can be executed by the native backend."""
 
-    if not fast_path_supported(module):
-        return False
-    return all(_encode_constant(value) is not None for value in module.constants)
+    if fast_path_supported(module) and all(
+            _encode_constant(value) is not None for value in module.constants):
+        return True
+    return _r3b_supported(module)
 
 
 def _digest(source_name: str, instructions: tuple[NativeInstruction, ...],
@@ -121,14 +178,37 @@ def _digest(source_name: str, instructions: tuple[NativeInstruction, ...],
     ).encode('utf-8')).hexdigest()
 
 
+def _r3b_format(module: BytecodeModule) -> str | None:
+    for proto in _r3b_prototypes():
+        try:
+            if proto._supported(module):
+                return getattr(proto, '_FORMAT', 'pea-native-r3b-v1')
+        except Exception:
+            continue
+    return None
+
+
 def compile_native(module: BytecodeModule) -> NativeModule:
     """Lower *module* to native IR, or return an unsupported artifact."""
 
-    if not native_supported(module):
+    ir_supported = fast_path_supported(module) and all(
+        _encode_constant(value) is not None for value in module.constants)
+    if not ir_supported:
+        r3b_fmt = _r3b_format(module)
+        if r3b_fmt is None:
+            return NativeModule(
+                source_name=module.source_name, format=NATIVE_FORMAT,
+                instructions=(), constants=(), digest=_digest(module.source_name, (), ()),
+                supported=False, source='',
+            )
+        digest = hashlib.sha256(
+            f'{module.source_name}:{r3b_fmt}:{module.dumps()}'.encode('utf-8')
+        ).hexdigest()
+        source = f'/* PeaLang native backend {NATIVE_BACKEND_VERSION} r3b:{r3b_fmt} */\n'
         return NativeModule(
-            source_name=module.source_name, format=NATIVE_FORMAT,
-            instructions=(), constants=(), digest=_digest(module.source_name, (), ()),
-            supported=False, source='',
+            source_name=module.source_name, format=r3b_fmt,
+            instructions=(), constants=(), digest=digest,
+            supported=True, source=source,
         )
     instructions: list[NativeInstruction] = []
     constants: list[dict[str, Any]] = []
@@ -387,6 +467,22 @@ class NativeRuntime:
             result = VirtualMachine(
                 self.output, max_instructions=self.max_instructions).run(module, globals)
             mode = 'vm'
+        elif artifact.format != NATIVE_FORMAT:
+            captured: list[Any] = []
+            r3b = _run_r3b(module, captured, self.max_instructions)
+            if r3b is None:
+                result = VirtualMachine(
+                    self.output, max_instructions=self.max_instructions).run(module, globals)
+                mode = 'vm'
+            elif r3b.get('error'):
+                for value in r3b.get('output', captured):
+                    self.output(value)
+                raise NativeError(r3b['error'])
+            else:
+                for value in r3b.get('output', captured):
+                    self.output(value)
+                result = r3b.get('result')
+                mode = 'native'
         else:
             frame = _NativeFrame(dict(globals or {}))
             _execute_native(
@@ -399,6 +495,7 @@ class NativeRuntime:
             'instructions': len(artifact.instructions),
             'digest': artifact.digest,
             'source_name': module.source_name,
+            'format': artifact.format,
         }
         return result
 

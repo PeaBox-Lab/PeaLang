@@ -1,6 +1,6 @@
 # PeaLang User Guide
 
-This guide covers the PeaLang 5.37.0 release (unified versioning; historical phase notes remain below).
+This guide covers the PeaLang 5.38.0 release (unified versioning; historical phase notes remain below).
 
 ## Installation and Setup
 
@@ -1304,6 +1304,13 @@ Phase 136 at `5.37.0` adds the private R3b-13 rethrow/caught-error prototype
 allowing rethrow of a caught bound error name inside a catch body. It preserves
 the stable language surface, frozen core, public API snapshot, and fixed
 release metrics.
+
+### R3b native-backend dispatch
+
+Phase 137 at `5.38.0` promotes supported R3b prototype shapes into the public
+native backend dispatch path. `NativeRuntime` executes supported R3b shapes
+natively instead of falling back to the VM; import-module prototypes requiring
+external module maps still fall back to the VM.
 
 ### Transactional error recovery (production API)
 

@@ -70,16 +70,28 @@ def test_native_runtime_handles_float_and_string_values():
 
 def test_unsupported_modules_fall_back_to_vm():
     module = compile_source_to_bytecode(FUNCTION)
-    assert not pealang.native_supported(module)
+    # R3b-call makes simple function modules natively supported.
+    assert pealang.native_supported(module)
     artifact = pealang.compile_native(module)
-    assert not artifact.supported
-    assert artifact.instructions == ()
+    assert artifact.supported
     output = []
     runtime = pealang.NativeRuntime(output.append)
     runtime.run(module)
     assert output == [4]
+    assert runtime.last_report['mode'] == 'native'
+
+    # Truly unsupported modules still fall back to the VM.
+    unsupported = compile_source_to_bytecode('print len([1])')
+    assert not pealang.native_supported(unsupported)
+    unsupported_artifact = pealang.compile_native(unsupported)
+    assert not unsupported_artifact.supported
+    assert unsupported_artifact.instructions == ()
+    output = []
+    runtime = pealang.NativeRuntime(output.append)
+    runtime.run(unsupported)
+    assert output == [1]
     assert runtime.last_report['mode'] == 'vm'
-    assert runtime.last_report['digest'] == artifact.digest
+    assert runtime.last_report['digest'] == unsupported_artifact.digest
 
 
 def test_native_runtime_enforces_global_instruction_limit():
@@ -153,7 +165,7 @@ def test_cli_native_fallback_and_optimize_flag(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout)
-    assert report['mode'] == 'vm'
+    assert report['mode'] == 'native'
     assert report['parity']['ok']
 
 
@@ -169,11 +181,11 @@ def test_feature_flag_help_and_analysis_namespace_document_native():
 
 
 def test_release_metadata_is_aligned():
-    assert pealang.__version__ == SPEC_VERSION == '5.37.0'
+    assert pealang.__version__ == SPEC_VERSION == '5.38.0'
     manifest = json.loads((Path(__file__).resolve().parent.parent
                            / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
-    assert manifest['version'] == '5.37.0'
-    assert manifest['previous_version'] == '5.36.0'
+    assert manifest['version'] == '5.38.0'
+    assert manifest['previous_version'] == '5.37.0'
     assert pealang.NATIVE_BACKEND_VERSION == '3.1.41'
     assert pealang.BYTECODE_JIT_VERSION == '3.1.40'
     assert pealang.FAST_INTERPRETER_VERSION == '3.1.39'

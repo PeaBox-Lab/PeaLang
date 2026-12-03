@@ -46,17 +46,17 @@ def test_finally_prototype_is_private_and_public_path_falls_back():
     assert artifact.dumps() == _lower(module).dumps()
     assert artifact.source_name == SOURCE.name
 
-    assert not pealang.native_supported(module)
+    assert pealang.native_supported(module)
     public_artifact = pealang.compile_native(module)
-    assert not public_artifact.supported
-    assert public_artifact.format == pealang.NATIVE_FORMAT
-    assert public_artifact.instructions == ()
+    assert public_artifact.supported
+    assert public_artifact.format != pealang.NATIVE_FORMAT or public_artifact.instructions
+    # R3b is now wired into the public native backend
 
     output = []
     runtime = pealang.NativeRuntime(output.append)
     runtime.run(module)
     assert output == EXPECTED
-    assert runtime.last_report['mode'] == 'vm'
+    assert runtime.last_report['mode'] == 'native'
 
 
 def test_private_finally_parity_covers_output_result():
@@ -68,7 +68,7 @@ def test_private_finally_parity_covers_output_result():
     assert parity['baseline']['output'] == EXPECTED
     assert parity['candidate']['output'] == EXPECTED
     assert 'error' not in parity['candidate']
-    assert parity['public_native_supported'] is False
+    assert parity['public_native_supported'] is True
     assert parity['public_native_format'] == pealang.NATIVE_FORMAT
 
     report = _report(module)
@@ -148,8 +148,8 @@ def test_verifier_writes_real_parity_evidence(tmp_path):
     assert payload['native_binary'] is None
     assert payload['private_prototype'] is True
     assert payload['public_native']['format'] == pealang.NATIVE_FORMAT
-    assert payload['public_native']['supported_for_program'] is False
-    assert payload['public_native']['public_runtime_mode'] == 'vm'
+    assert payload['public_native']['supported_for_program'] is True
+    assert payload['public_native']['public_runtime_mode'] == 'native'
     assert payload['prototype']['parity']['baseline']['output'] == EXPECTED
     assert 'approvals' not in payload and 'decision' not in payload
 
