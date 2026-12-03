@@ -467,7 +467,7 @@ combinations remain outside this native-lowering module.
 ## R3b-15: private exceptional scope-unwind prototype
 
 R3b-15 adds `pealang/_r3b_scope_unwind_prototype.py` for module-level `using`
-scopes unwound through simple string throws caught by typed or untyped handlers, into
+scopes unwound through simple string throws caught by typed or untyped handlers (with simple catch-body field reads), into
 `pea-native-scope-unwind-prototype-v1`. It checks real VM parity for output,
 result, scope state, and dispose log. No native binary.
 

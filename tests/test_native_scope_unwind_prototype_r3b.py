@@ -56,6 +56,23 @@ try {
     assert parity['candidate']['scope'] == {'active': [], 'history': ['r']}
 
 
+def test_scope_unwind_typed_catch_field_read():
+    src = """
+try {
+  using r = "res" {
+    throw "boom"
+  }
+} catch Exception e {
+  print e["kind"]
+}
+"""
+    module = compile_source_to_bytecode(src)
+    assert _supported(module)
+    parity = _verify(module)
+    assert parity['ok'], parity
+    assert parity['candidate']['output'] == parity['baseline']['output']
+
+
 def test_frozen_core_public_api_and_manifest_are_unchanged():
     freeze = core_freeze_report()
     assert freeze['freeze']['gate'] == 'PASS'

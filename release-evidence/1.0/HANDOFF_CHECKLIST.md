@@ -1,6 +1,6 @@
 # GA evidence handoff checklist
 
-Current release: 5.47.0.
+Current release: 5.48.0.
 
 Status: **NO-GO until populated with genuine verified evidence**.
 

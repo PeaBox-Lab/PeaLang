@@ -110,7 +110,7 @@ def test_baseline_and_evidence_boundary_track_active_release():
     assert '--baseline baseline.json' in perf
     assert 'perf_report.json' in perf
     handoff = (ROOT / 'docs/GA_EVIDENCE_HANDOFF.md').read_text(encoding='utf-8')
-    assert f'Current release: {VERSION}. Phase 146 maintains' in handoff
+    assert f'Current release: {VERSION}. Phase 147 maintains' in handoff
     assert f'`v{PREVIOUS_VERSION}` `perf-baseline` job' in handoff
     assert 'common fail-closed JSON contract' in handoff
     assert 'empty `approvals` list' in handoff
@@ -129,13 +129,13 @@ def test_baseline_and_evidence_boundary_track_active_release():
     assert VERSION in checklist and 'NO-GO' in checklist
     spec65 = (ROOT / 'spec/65-ga-evidence-handoff.md').read_text(
         encoding='utf-8')
-    assert f'Maintained at {VERSION} by Phase 146.' in spec65
+    assert f'Maintained at {VERSION} by Phase 147.' in spec65
 
 
 def test_prior_invocation_check_tracks_active_release():
     previous = (ROOT / 'tests/test_capability_gate_invocation_v331.py').read_text(
         encoding='utf-8')
-    assert "assert f'Current release: {VERSION}. Phase 146 maintains' in handoff" in previous
+    assert "assert f'Current release: {VERSION}. Phase 147 maintains' in handoff" in previous
     hygiene = (ROOT / 'tests/test_version_residual_hygiene_v330.py').read_text(
         encoding='utf-8')
     assert "MANIFEST['previous_version']" in hygiene

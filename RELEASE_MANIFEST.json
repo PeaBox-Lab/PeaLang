@@ -1,11 +1,11 @@
 {
-  "version": "5.47.0",
-  "previous_version": "5.46.0",
-  "release_line": "tagged release v5.47.0",
+  "version": "5.48.0",
+  "previous_version": "5.47.0",
+  "release_line": "tagged release v5.48.0",
   "pytest_tests_passed": 436,
   "conformance_cases_passed": 500,
   "fuzz_iterations": 250,
   "tests_failed": 0,
   "status": "PASS",
-  "note": "Phase 146 extends the R3b-15 exceptional scope-unwind native-lowering with typed catch support while preserving fixed release metrics and the frozen 3.0 core."
+  "note": "Phase 147 extends R3b-15 scope-unwind native-lowering with typed-catch field reads while preserving fixed release metrics and the frozen 3.0 core."
 }

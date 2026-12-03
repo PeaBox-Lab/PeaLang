@@ -18,7 +18,7 @@ from .native_backend import (BINARY_OPS, MAX_NATIVE_INSTRUCTIONS, NATIVE_FORMAT,
 from .resource_scopes import ResourceScopeManager
 
 _FORMAT = 'pea-native-scope-unwind-prototype-v1'
-_ALLOWED_OPS = frozenset(NATIVE_OPS) | {'PUSH_HANDLER','POP_HANDLER','RAISE','SCOPE_ENTER','SCOPE_EXIT'}
+_ALLOWED_OPS = frozenset(NATIVE_OPS) | {'PUSH_HANDLER','POP_HANDLER','RAISE','SCOPE_ENTER','SCOPE_EXIT','GET_INDEX'}
 
 class _Disposable:
     def __init__(self, name: str, log: list[str]): self.name=name; self.log=log
@@ -130,6 +130,8 @@ def _execute(artifact, frame, state, manager, max_instructions, emit):
             r=frame.stack.pop(); l=frame.stack.pop(); frame.stack.append(_binary(op,l,r))
         elif op=='NEG': frame.stack.append(-frame.stack.pop())
         elif op=='NOT': frame.stack.append(not bool(frame.stack.pop()))
+        elif op=='GET_INDEX':
+            b=frame.stack.pop(); a=frame.stack.pop(); frame.stack.append(a[b])
         elif op=='JUMP': frame.ip=x.arg; continue
         elif op=='JUMP_IF_FALSE':
             if not bool(frame.stack.pop()): frame.ip=x.arg; continue

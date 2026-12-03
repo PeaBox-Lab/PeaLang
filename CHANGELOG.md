@@ -1,4 +1,9 @@
 # Changelog
+## 5.48.0 - Phase 147: Scope-unwind typed-catch field reads (2026-12-03)
+- Extend R3b-15 scope-unwind native-lowering to support simple typed-catch field reads (GET_INDEX) with VM parity
+- Keep frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.48.0
+
 ## 5.47.0 - Phase 146: Scope-unwind typed-catch extension (2026-12-03)
 - Extend R3b-15 exceptional scope-unwind native-lowering to support typed or untyped catches (simple string throws) with VM parity for output, scope state, and dispose log
 - Keep frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
