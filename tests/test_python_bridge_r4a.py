@@ -45,3 +45,12 @@ let p = pyimport("os.path")
 print p.basename("/a/b/c.txt")
 """)
     assert out == [6, 'c.txt']
+
+
+def test_pyimport_works_in_interpreter():
+    from pealang.interpreter import Interpreter
+    from pealang.parser import parse_source
+    out = []
+    i = Interpreter(output=out.append)
+    i.run(parse_source('let m = pyimport("math")\nprint m.sqrt(9)\n'))
+    assert float(out[0]) == 3.0

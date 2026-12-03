@@ -8,9 +8,9 @@ PeaLang is designed to complement existing ecosystems such as Python, FastAPI, J
 
 ## Release Status
 
-**Version: 5.42.0** - current tagged release across package, SDK, runtime, and specification metadata.
+**Version: 5.43.0** - current tagged release across package, SDK, runtime, and specification metadata.
 
-`5.42.0` is the unified release identifier for the tagged v5.42.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
+`5.43.0` is the unified release identifier for the tagged v5.43.0 line. Source version, SDK packages, container image label, runtime health output, registry user agent, release manifest, and language specification now report the same version. Historical release notes are kept in `docs/releases/` for provenance, but they do not define the current version.
 
 See `ROADMAP.md` for the forward-looking plan, `CHANGELOG.md` for per-feature history, `docs/ONE_LANGUAGE_ROADMAP.md` for the one-language adoption program, and `docs/CROSS_SECTOR_ADOPTION_PLAN.md` for the plan to make PeaLang credible across enterprise, data, web, mobile, games, embedded, and cloud sectors. Earlier 0.99.6, 1.0.0-experience, and 5.0.0 sections below are historical notes, not current release claims.
 
@@ -262,7 +262,7 @@ opens the interactive REPL; type `help` or `?` there for commands. See
 
 If you have the current wheel:
 
-    pip install dist/pealang-5.42.0-py3-none-any.whl
+    pip install dist/pealang-5.43.0-py3-none-any.whl
 
 ### Build a single-file launcher
 
@@ -1814,7 +1814,8 @@ Phase 139 at **5.40.0** adds the R4a minimal Python interop bridge. The
 attributes and call Python functions directly. Phase 140 at **5.41.0** hardens
 this bridge by mapping unknown host Python exceptions to PeaLang `Exception`
 values while preserving the original kind in `code`. Phase 141 at **5.42.0**
-adds stdlib roundtrip/iteration regression coverage.
+adds stdlib roundtrip/iteration regression coverage. Phase 142 at **5.43.0**
+adds interpreter parity for `pyimport`.
 
 ```pea
 let m = pyimport("math")

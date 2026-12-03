@@ -1,4 +1,10 @@
 # Changelog
+## 5.43.0 - Phase 142: Python interop interpreter parity (2026-12-03)
+- Add `pyimport` builtin to the interpreter for parity with the VM Python bridge
+- Add regression coverage for interpreter pyimport in `tests/test_python_bridge_r4a.py`
+- Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
+- Update current release metadata to 5.43.0
+
 ## 5.42.0 - Phase 141: Python interop stdlib coverage (2026-12-03)
 - Expand R4 Python interop coverage with stdlib roundtrip/iteration regressions (builtins range, os.path)
 - Keep the frozen 3.0 digest, component pins, public API snapshot, and fixed release metrics unchanged
