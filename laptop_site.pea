@@ -1,0 +1,19 @@
+let app = web.app()
+
+function home(req) {
+  return web.html("<html><head><title>Laptop Companies in India</title></head><body><h1>Laptop Companies in India</h1><p>Top laptop brands available in the Indian market. Pick a company to see its laptops and buy links.</p><ul><li><a href='/companies/apple'>Apple</a> - MacBooks</li><li><a href='/companies/dell'>Dell</a> - XPS and Inspiron</li><li><a href='/companies/hp'>HP</a> - Pavilion and Spectre</li><li><a href='/companies/lenovo'>Lenovo</a> - ThinkPad and Yoga</li></ul></body></html>")
+}
+
+function company(req) {
+  let id = req["params"]["id"]
+  if id == "apple" {
+    return web.html("<html><head><title>Apple in India</title></head><body><h1>Apple Laptops in India</h1><p>MacBook Air and MacBook Pro available via Amazon.in, Flipkart and the Apple India store.</p><ul><li><a href='https://www.amazon.in/s?k=apple+macbook+air'>MacBook Air - Buy on Amazon.in</a></li><li><a href='https://www.flipkart.com/search?q=apple+macbook+air'>MacBook Air - Buy on Flipkart</a></li><li><a href='https://www.amazon.in/s?k=apple+macbook+pro'>MacBook Pro - Buy on Amazon.in</a></li><li><a href='https://www.flipkart.com/search?q=apple+macbook+pro'>MacBook Pro - Buy on Flipkart</a></li><li><a href='https://www.apple.com/in/store'>Apple India Store</a></li></ul><p><a href='/'>Back to all companies</a></p></body></html>")
+  }
+  return web.html("<html><head><title>Not Found</title></head><body><h1>Company Not Found</h1><p>No laptops listed for this company yet.</p><p><a href='/'>Back to all companies</a></p></body></html>", 404)
+}
+
+app.get("/", home)
+app.get("/companies/:id", company)
+
+print "Laptop site listening on http://127.0.0.1:8080"
+app.serve("127.0.0.1", 8080)
