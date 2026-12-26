@@ -1,8 +1,5 @@
 name: Security Scanners
 on:
-  push:
-    branches: [master, main]
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
